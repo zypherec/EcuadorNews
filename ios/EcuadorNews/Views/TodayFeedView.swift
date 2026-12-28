@@ -11,41 +11,90 @@ struct TodayFeedView: View {
     let onOpenBriefing: () -> Void
     let onOpenSettings: () -> Void
 
+    @State private var isSearching = false
+    @FocusState private var searchFocused: Bool
+
     var body: some View {
         @Bindable var bindableStore = store
         let stories = store.filteredStories
 
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 14) {
-                // Apple News Today Header
-                HStack(alignment: .firstTextBaseline) {
+                // Apple News Today Masthead (compact top spacing, no wasted drawer gap)
+                HStack(alignment: .center, spacing: 8) {
                     VStack(alignment: .leading, spacing: 2) {
                         HStack(spacing: 0) {
                             Text("Ecuador")
-                                .font(.system(size: 30, weight: .black))
+                                .font(.system(size: 29, weight: .black))
                             Text("News")
-                                .font(.system(size: 30, weight: .black))
+                                .font(.system(size: 29, weight: .black))
                                 .foregroundStyle(EditorialTheme.crimson)
                         }
                         Text("\(EditorialDateFormatter.todayHeaderEC()) · \(store.lastOrigin)")
-                            .font(.subheadline.weight(.semibold))
+                            .font(.caption.weight(.semibold))
                             .foregroundStyle(.secondary)
+                            .lineLimit(1)
                     }
 
-                    Spacer()
+                    Spacer(minLength: 4)
+
+                    Button {
+                        withAnimation(.snappy(duration: 0.22)) {
+                            isSearching.toggle()
+                            if isSearching {
+                                searchFocused = true
+                            } else {
+                                store.searchText = ""
+                                searchFocused = false
+                            }
+                        }
+                    } label: {
+                        Image(systemName: isSearching ? "xmark" : "magnifyingglass")
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundStyle(isSearching ? EditorialTheme.crimson : .primary)
+                            .frame(width: 34, height: 34)
+                            .background(EditorialTheme.cardSurface, in: Circle())
+                    }
+                    .buttonStyle(.plain)
 
                     Button(action: onOpenSettings) {
                         Image(systemName: "slider.horizontal.3")
-                            .font(.system(size: 16, weight: .semibold))
+                            .font(.system(size: 14, weight: .semibold))
                             .foregroundStyle(.primary)
-                            .frame(width: 36, height: 36)
+                            .frame(width: 34, height: 34)
                             .background(EditorialTheme.cardSurface, in: Circle())
                     }
                     .buttonStyle(.plain)
                 }
-                .padding(.top, 4)
+                .padding(.top, 8)
 
-                // Category Pills
+                // On-demand sleek inline search bar
+                if isSearching {
+                    HStack(spacing: 8) {
+                        Image(systemName: "magnifyingglass")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                        TextField("Buscar noticias, ciudades o medios", text: $bindableStore.searchText)
+                            .font(.subheadline)
+                            .focused($searchFocused)
+                            .submitLabel(.search)
+                        if !store.searchText.isEmpty {
+                            Button {
+                                store.searchText = ""
+                            } label: {
+                                Image(systemName: "xmark.circle.fill")
+                                    .foregroundStyle(.secondary)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 9)
+                    .background(EditorialTheme.cardSurface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .transition(.move(edge: .top).combined(with: .opacity))
+                }
+
+                // Category Pills with silky edge fade mask (never hard-chops text on right edge)
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                         ForEach(store.availableCategories, id: \.self) { category in
@@ -70,6 +119,19 @@ struct TodayFeedView: View {
                     }
                     .padding(.vertical, 2)
                 }
+                .contentMargins(.horizontal, 16, for: .scrollContent)
+                .mask(
+                    LinearGradient(
+                        stops: [
+                            .init(color: .black, location: 0.0),
+                            .init(color: .black, location: 0.90),
+                            .init(color: .clear, location: 1.0),
+                        ],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    )
+                )
+                .padding(.horizontal, -16)
 
                 // Briefing Diario Banner
                 if let briefing = store.briefing, store.searchText.isEmpty {
@@ -133,7 +195,8 @@ struct TodayFeedView: View {
                             isSaved: heroSaved,
                             onToggleSave: {
                                 store.toggleBookmark(story: hero, in: modelContext, existingRecords: savedRecords)
-                            }
+                            },
+                            isSplitMode: isSplitMode
                         )
                     }
                     .buttonStyle(.plain)
@@ -164,10 +227,10 @@ struct TodayFeedView: View {
                 }
             }
             .padding(.horizontal, 16)
-            .padding(.bottom, 24)
+            .padding(.bottom, 28)
         }
         .background(EditorialTheme.pageBackground)
-        .searchable(text: $bindableStore.searchText, prompt: "Buscar noticias, ciudades o medios")
+        .toolbar(.hidden, for: .navigationBar)
         .refreshable {
             await store.refresh()
         }

@@ -6,6 +6,7 @@ struct RootAdaptiveView: View {
 
     @State private var compactPath: [Story] = []
     @State private var showSettings = false
+    @State private var isFocusReading = false
 
     private var isUnfolded: Bool {
         horizontalSizeClass == .regular
@@ -54,6 +55,8 @@ struct RootAdaptiveView: View {
                     store.selectedStoryID = top.storyId
                 }
                 compactPath.removeAll()
+            } else {
+                isFocusReading = false
             }
         }
     }
@@ -70,12 +73,19 @@ struct RootAdaptiveView: View {
         @ViewBuilder primary: @escaping () -> PrimaryContent
     ) -> some View {
         if isUnfolded {
-            // Native iOS 27.1+ ArrangementView(.split) respects the iPhone Duo hinge crease automatically
-            if #available(iOS 27.1, *) {
+            if isFocusReading {
+                NavigationStack {
+                    detailPane
+                }
+            } else if #available(iOS 27.1, *) {
+                // Native iOS 27.1+ ArrangementView(.split) respects the iPhone Duo hinge crease automatically.
+                // Primary (left) pane ignores trailing container safe area so the iOS 27 right vertical tab bar
+                // does not create dead space next to the center hinge.
                 ArrangementView {
                     NavigationStack {
                         primary()
                     }
+                    .ignoresSafeArea(.container, edges: .trailing)
                 } secondary: {
                     NavigationStack {
                         detailPane
@@ -103,8 +113,17 @@ struct RootAdaptiveView: View {
     @ViewBuilder
     private var detailPane: some View {
         if let story = store.selectedStory {
-            StoryDetailView(story: story)
-                .id(story.storyId)
+            StoryDetailView(
+                story: story,
+                isUnfoldedSplit: isUnfolded,
+                isFocusReading: isFocusReading,
+                onToggleFocusReading: isUnfolded ? {
+                    withAnimation(.snappy(duration: 0.25)) {
+                        isFocusReading.toggle()
+                    }
+                } : nil
+            )
+            .id(story.storyId)
         } else {
             ContentUnavailableView(
                 "Selecciona una historia",

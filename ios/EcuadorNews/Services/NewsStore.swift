@@ -87,6 +87,19 @@ final class NewsStore {
                 || $0.leadSource.lowercased().contains(query)
             }
         }
+
+        // Keep Ecuador-focused news leading the "Todas" portada hero slot
+        if selectedCategory == "Todas" && query.isEmpty {
+            result.sort { lhs, rhs in
+                if lhs.isEcuadorFocused != rhs.isEcuadorFocused {
+                    return lhs.isEcuadorFocused
+                }
+                if lhs.importanceScore != rhs.importanceScore {
+                    return lhs.importanceScore > rhs.importanceScore
+                }
+                return lhs.updatedAt > rhs.updatedAt
+            }
+        }
         return result
     }
 
@@ -129,7 +142,7 @@ final class NewsStore {
             self.generatedAtLabel = EditorialDateFormatter.hourStringEC(from: dt)
         }
         if selectedStoryID == nil {
-            selectedStoryID = outcome.feed.stories.first?.storyId
+            selectedStoryID = filteredStories.first?.storyId ?? outcome.feed.stories.first?.storyId
         }
     }
 

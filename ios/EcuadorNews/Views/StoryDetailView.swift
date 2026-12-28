@@ -3,6 +3,10 @@ import SwiftUI
 
 struct StoryDetailView: View {
     let story: Story
+    var isUnfoldedSplit: Bool = false
+    var isFocusReading: Bool = false
+    var onToggleFocusReading: (() -> Void)? = nil
+
     @Environment(NewsStore.self) private var store
     @Environment(\.modelContext) private var modelContext
     @Query private var savedRecords: [SavedStoryRecord]
@@ -15,8 +19,8 @@ struct StoryDetailView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                // Masthead & Badges
+            VStack(alignment: .leading, spacing: 18) {
+                // Masthead, Category & Always-Visible Editorial Action Pills
                 VStack(alignment: .leading, spacing: 10) {
                     HStack(spacing: 8) {
                         if story.isBreaking {
@@ -33,19 +37,53 @@ struct StoryDetailView: View {
                             .font(.caption.weight(.heavy))
                             .foregroundStyle(EditorialTheme.crimson)
 
-                        Text("· \(story.geoTag)")
-                            .font(.caption.weight(.medium))
-                            .foregroundStyle(.secondary)
+                        if story.geoTag.caseInsensitiveCompare(story.category) != .orderedSame && !story.geoTag.isEmpty {
+                            Text("· \(story.geoTag)")
+                                .font(.caption.weight(.medium))
+                                .foregroundStyle(.secondary)
+                        }
 
-                        Spacer()
+                        Spacer(minLength: 4)
 
-                        Text(story.relativeTimeText)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                        // Explicit glass action buttons (always visible on 7.6" unfolded alongside iOS 27 vertical rail)
+                        HStack(spacing: 6) {
+                            if let onToggleFocusReading {
+                                Button(action: onToggleFocusReading) {
+                                    Image(systemName: isFocusReading ? "rectangle.split.2x1" : "arrow.up.left.and.arrow.down.right")
+                                        .font(.system(size: 13, weight: .semibold))
+                                        .foregroundStyle(.primary)
+                                        .frame(width: 32, height: 32)
+                                        .background(EditorialTheme.pageBackground, in: Circle())
+                                }
+                                .buttonStyle(.plain)
+                            }
+
+                            Button {
+                                store.toggleBookmark(story: story, in: modelContext, existingRecords: savedRecords)
+                            } label: {
+                                Image(systemName: isSaved ? "bookmark.fill" : "bookmark")
+                                    .font(.system(size: 13, weight: .semibold))
+                                    .foregroundStyle(isSaved ? EditorialTheme.crimson : .primary)
+                                    .frame(width: 32, height: 32)
+                                    .background(EditorialTheme.pageBackground, in: Circle())
+                            }
+                            .buttonStyle(.plain)
+
+                            if let url = story.resolvedLeadURL {
+                                ShareLink(item: url, subject: Text(story.title)) {
+                                    Image(systemName: "square.and.arrow.up")
+                                        .font(.system(size: 13, weight: .semibold))
+                                        .foregroundStyle(.primary)
+                                        .frame(width: 32, height: 32)
+                                        .background(EditorialTheme.pageBackground, in: Circle())
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
                     }
 
                     Text(story.title)
-                        .font(EditorialTheme.serifTitle(26, weight: .bold))
+                        .font(EditorialTheme.serifTitle(isUnfoldedSplit && !isFocusReading ? 23 : 26, weight: .bold))
                         .foregroundStyle(.primary)
                         .fixedSize(horizontal: false, vertical: true)
 
@@ -60,6 +98,11 @@ struct StoryDetailView: View {
                         PublisherMasthead(sourceName: story.leadSource, fontSize: 12)
                         Text("·")
                             .foregroundStyle(.tertiary)
+                        Text(story.relativeTimeText)
+                            .font(.caption2.weight(.medium))
+                            .foregroundStyle(.secondary)
+                        Text("·")
+                            .foregroundStyle(.tertiary)
                         Text("Score \(Int(story.importanceScore))/100")
                             .font(.caption2.weight(.semibold))
                             .foregroundStyle(.secondary)
@@ -70,7 +113,7 @@ struct StoryDetailView: View {
                 // Magazine Hero Photo
                 ZStack(alignment: .bottomLeading) {
                     StoryArtworkView(imageURL: story.resolvedImageURL, category: story.category)
-                        .frame(height: 230)
+                        .frame(height: isUnfoldedSplit && !isFocusReading ? 196 : 224)
                         .frame(maxWidth: .infinity)
 
                     if story.sourcesCount > 1 {
@@ -211,22 +254,7 @@ struct StoryDetailView: View {
         }
         .background(Color(uiColor: .systemBackground))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItemGroup(placement: .topBarTrailing) {
-                Button {
-                    store.toggleBookmark(story: story, in: modelContext, existingRecords: savedRecords)
-                } label: {
-                    Image(systemName: isSaved ? "bookmark.fill" : "bookmark")
-                        .foregroundStyle(isSaved ? EditorialTheme.crimson : .primary)
-                }
-
-                if let url = story.resolvedLeadURL {
-                    ShareLink(item: url, subject: Text(story.title)) {
-                        Image(systemName: "square.and.arrow.up")
-                    }
-                }
-            }
-        }
+        .toolbar(isUnfoldedSplit ? .hidden : .visible, for: .navigationBar)
         .sheet(item: $readerURL) { url in
             SafariReaderView(url: url)
                 .ignoresSafeArea()

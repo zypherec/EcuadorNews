@@ -6,15 +6,21 @@ struct HeroStoryCard: View {
     let isSaved: Bool
     let onToggleSave: () -> Void
 
+    let isSplitMode: Bool
+
+    private var cardHeight: CGFloat {
+        isSplitMode ? 228 : 244
+    }
+
     var body: some View {
         ZStack(alignment: .bottomLeading) {
             StoryArtworkView(imageURL: story.resolvedImageURL, category: story.category)
-                .frame(height: 256)
+                .frame(height: cardHeight)
                 .frame(maxWidth: .infinity)
 
             LinearGradient(
                 stops: [
-                    .init(color: .black.opacity(0.15), location: 0.0),
+                    .init(color: .black.opacity(0.12), location: 0.0),
                     .init(color: .black.opacity(0.32), location: 0.42),
                     .init(color: .black.opacity(0.92), location: 1.0),
                 ],
@@ -34,9 +40,10 @@ struct HeroStoryCard: View {
                             .background(EditorialTheme.crimson, in: Capsule())
                     }
 
-                    Text("\(story.category) · \(story.geoTag)")
+                    Text(story.categoryAndGeoLabel)
                         .font(.system(size: 11, weight: .semibold))
                         .foregroundStyle(.white)
+                        .lineLimit(1)
                         .padding(.horizontal, 9)
                         .padding(.vertical, 4)
                         .background(.ultraThinMaterial, in: Capsule())
@@ -86,7 +93,8 @@ struct HeroStoryCard: View {
             }
             .padding(16)
         }
-        .frame(height: 256)
+        .frame(height: cardHeight)
+        .frame(maxWidth: .infinity)
         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 24, style: .continuous)

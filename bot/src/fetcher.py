@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -186,6 +187,64 @@ def fetch_source(source: Source, timeout: float = 15.0, max_items: int = 30) -> 
 
     elapsed_ms = int((time.monotonic() - start) * 1000)
     return FetchResult(source=source, articles=articles, ok=True, elapsed_ms=elapsed_ms)
+
+
+_OG_IMAGE_RE = re.compile(
+    r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\'][^>]+content=["\']([^"\']+)["\']',
+    re.IGNORECASE,
+)
+_OG_IMAGE_REV_RE = re.compile(
+    r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\']',
+    re.IGNORECASE,
+)
+
+
+def _fetch_og_image(url: str, timeout: float = 6.0) -> str | None:
+    if not url or "news.google.com" in url:
+        return None
+    try:
+        with httpx.Client(
+            headers={"User-Agent": DEFAULT_HEADERS["User-Agent"], "Accept": "text/html,*/*;q=0.8"},
+            timeout=timeout,
+            follow_redirects=True,
+        ) as client:
+            resp = client.get(url)
+            if resp.status_code >= 400:
+                return None
+            # Only inspect the first 40KB (<head>) for speed
+            head_html = resp.text[:40000]
+            match = _OG_IMAGE_RE.search(head_html) or _OG_IMAGE_REV_RE.search(head_html)
+            if match:
+                img = match.group(1).strip()
+                if img.startswith(("http://", "https://")):
+                    return img
+    except Exception:
+        return None
+    return None
+
+
+def enrich_missing_images(articles: list[Article], max_lookups: int = 25) -> int:
+    """Fetch og:image concurrently for top direct articles missing RSS thumbnails."""
+    targets = [
+        a for a in articles
+        if not a.image_url and a.url and "news.google.com" not in a.url
+    ][:max_lookups]
+    if not targets:
+        return 0
+
+    found = 0
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        future_map = {pool.submit(_fetch_og_image, art.url): art for art in targets}
+        for future in as_completed(future_map):
+            art = future_map[future]
+            try:
+                img = future.result()
+                if img:
+                    art.image_url = img
+                    found += 1
+            except Exception:
+                pass
+    return found
 
 
 def fetch_all_sources(

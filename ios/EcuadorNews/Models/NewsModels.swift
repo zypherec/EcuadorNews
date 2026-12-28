@@ -71,6 +71,15 @@ struct Story: Codable, Identifiable, Hashable, Sendable {
         return EditorialDateFormatter.relativeString(from: date)
     }
 
+    /// Clean badge label avoiding duplicates like "Internacional · Internacional"
+    var categoryAndGeoLabel: String {
+        let trimmedGeo = geoTag.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmedGeo.isEmpty || trimmedGeo.caseInsensitiveCompare(category) == .orderedSame {
+            return category
+        }
+        return "\(category) · \(trimmedGeo)"
+    }
+
     enum CodingKeys: String, CodingKey {
         case storyId = "story_id"
         case title

@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 
 from .clusterer import cluster_articles
-from .fetcher import fetch_all_sources, load_sources
+from .fetcher import enrich_missing_images, fetch_all_sources, load_sources
 from .normalizer import now_ecuador_iso
 from .publisher import publish_static_feed
 from .storage import NewsStorage
@@ -112,6 +112,10 @@ def main() -> int:
                 print(
                     f"[ERR] {res.source.name:<22} Error: {res.error} ({res.elapsed_ms} ms)"
                 )
+
+        img_enriched = enrich_missing_images(all_articles, max_lookups=25)
+        if img_enriched:
+            print(f"[INFO] Imágenes og:image recuperadas: {img_enriched}")
 
         inserted, skipped = storage.save_articles(all_articles)
         finished_at = now_ecuador_iso()
