@@ -199,7 +199,7 @@ _OG_IMAGE_REV_RE = re.compile(
 )
 
 
-def _fetch_og_image(url: str, timeout: float = 6.0) -> str | None:
+def _fetch_og_image(url: str, timeout: float = 7.0) -> str | None:
     if not url or "news.google.com" in url:
         return None
     try:
@@ -211,8 +211,8 @@ def _fetch_og_image(url: str, timeout: float = 6.0) -> str | None:
             resp = client.get(url)
             if resp.status_code >= 400:
                 return None
-            # Only inspect the first 40KB (<head>) for speed
-            head_html = resp.text[:40000]
+            # WordPress sites (El Comercio, TC, Plan V) sometimes place og:image after inline CSS
+            head_html = resp.text[:140000]
             match = _OG_IMAGE_RE.search(head_html) or _OG_IMAGE_REV_RE.search(head_html)
             if match:
                 img = match.group(1).strip()
@@ -223,8 +223,8 @@ def _fetch_og_image(url: str, timeout: float = 6.0) -> str | None:
     return None
 
 
-def enrich_missing_images(articles: list[Article], max_lookups: int = 25) -> int:
-    """Fetch og:image concurrently for top direct articles missing RSS thumbnails."""
+def enrich_missing_images(articles: list[Article], max_lookups: int = 45) -> int:
+    """Fetch og:image concurrently for direct articles missing RSS thumbnails."""
     targets = [
         a for a in articles
         if not a.image_url and a.url and "news.google.com" not in a.url
@@ -233,7 +233,7 @@ def enrich_missing_images(articles: list[Article], max_lookups: int = 25) -> int
         return 0
 
     found = 0
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=10) as pool:
         future_map = {pool.submit(_fetch_og_image, art.url): art for art in targets}
         for future in as_completed(future_map):
             art = future_map[future]
@@ -245,6 +245,29 @@ def enrich_missing_images(articles: list[Article], max_lookups: int = 25) -> int
             except Exception:
                 pass
     return found
+
+
+def backfill_missing_images(rows: list[dict[str, Any]], max_lookups: int = 60) -> dict[str, str]:
+    """Backfill og:image for existing DB rows (returns {article_id: image_url})."""
+    targets = [
+        r for r in rows
+        if not r.get("image_url") and r.get("url") and "news.google.com" not in r["url"]
+    ][:max_lookups]
+    if not targets:
+        return {}
+
+    updates: dict[str, str] = {}
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        future_map = {pool.submit(_fetch_og_image, row["url"]): row for row in targets}
+        for future in as_completed(future_map):
+            row = future_map[future]
+            try:
+                img = future.result()
+                if img:
+                    updates[row["id"]] = img
+            except Exception:
+                pass
+    return updates
 
 
 def fetch_all_sources(

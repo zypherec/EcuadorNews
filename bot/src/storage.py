@@ -111,10 +111,15 @@ class NewsStorage:
                     continue
 
                 dup = conn.execute(
-                    "SELECT 1 FROM articles WHERE url = ? OR normalized_title = ? LIMIT 1",
+                    "SELECT id, image_url FROM articles WHERE url = ? OR normalized_title = ? LIMIT 1",
                     (article.url, article.normalized_title),
                 ).fetchone()
                 if dup:
+                    if not dup["image_url"] and article.image_url:
+                        conn.execute(
+                            "UPDATE articles SET image_url = ? WHERE id = ?",
+                            (article.image_url, dup["id"]),
+                        )
                     skipped += 1
                     continue
 
@@ -285,6 +290,30 @@ class NewsStorage:
                 item["categories"] = []
             results.append(item)
         return results
+
+    def get_articles_missing_images(self, limit: int = 60) -> list[dict[str, Any]]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT id, url, image_url
+                FROM articles
+                WHERE (image_url IS NULL OR image_url = '')
+                  AND url NOT LIKE '%news.google.com%'
+                ORDER BY published_at DESC
+                LIMIT ?
+                """,
+                (limit,),
+            ).fetchall()
+        return [dict(r) for r in rows]
+
+    def update_article_images(self, updates: dict[str, str]) -> None:
+        if not updates:
+            return
+        with self._connect() as conn:
+            conn.executemany(
+                "UPDATE articles SET image_url = ? WHERE id = ?",
+                [(img_url, art_id) for art_id, img_url in updates.items()],
+            )
 
     def total_articles(self) -> int:
         with self._connect() as conn:

@@ -75,8 +75,8 @@
     {
       "id": "plan_v",
       "name": "Plan V",
-      "url": "https://news.google.com/rss/search?q=site:planv.com.ec&hl=es-419&gl=EC&ceid=EC:es-419",
-      "type": "google_news",
+      "url": "https://www.planv.com.ec/feed/",
+      "type": "rss",
       "region": "Nacional",
       "priority": 7,
       "enabled": true
@@ -111,8 +111,8 @@
     {
       "id": "tc_television",
       "name": "TC Televisión",
-      "url": "https://news.google.com/rss/search?q=site:tctelevision.com+when:2d&hl=es-419&gl=EC&ceid=EC:es-419",
-      "type": "google_news",
+      "url": "https://www.tctelevision.com/feed/",
+      "type": "rss",
       "region": "Nacional",
       "priority": 7,
       "enabled": true

@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 
 from .clusterer import cluster_articles
-from .fetcher import enrich_missing_images, fetch_all_sources, load_sources
+from .fetcher import backfill_missing_images, enrich_missing_images, fetch_all_sources, load_sources
 from .normalizer import now_ecuador_iso
 from .publisher import publish_static_feed
 from .storage import NewsStorage
@@ -113,7 +113,7 @@ def main() -> int:
                     f"[ERR] {res.source.name:<22} Error: {res.error} ({res.elapsed_ms} ms)"
                 )
 
-        img_enriched = enrich_missing_images(all_articles, max_lookups=25)
+        img_enriched = enrich_missing_images(all_articles, max_lookups=45)
         if img_enriched:
             print(f"[INFO] Imágenes og:image recuperadas: {img_enriched}")
 
@@ -127,6 +127,13 @@ def main() -> int:
             articles_found=len(all_articles),
             articles_inserted=inserted,
         )
+
+        # Backfill any previously stored direct articles still missing og:image
+        missing_rows = storage.get_articles_missing_images(limit=60)
+        backfilled = backfill_missing_images(missing_rows, max_lookups=60)
+        if backfilled:
+            storage.update_article_images(backfilled)
+            print(f"[INFO] Imágenes og:image completadas en histórico: {len(backfilled)}")
     else:
         print("Modo --skip-fetch: procesando noticias existentes en SQLite...")
 
