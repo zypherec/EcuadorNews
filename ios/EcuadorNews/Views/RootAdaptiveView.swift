@@ -4,7 +4,10 @@ struct RootAdaptiveView: View {
     @Environment(NewsStore.self) private var store
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
-    @State private var compactPath: [Story] = []
+    @State private var todayPath = NavigationPath()
+    @State private var briefingPath = NavigationPath()
+    @State private var sourcesPath = NavigationPath()
+    @State private var activeCompactStory: Story?
     @State private var showSettings = false
     @State private var isFocusReading = false
 
@@ -17,10 +20,10 @@ struct RootAdaptiveView: View {
 
         TabView(selection: $bindableStore.selectedTab) {
             Tab(AppTab.today.rawValue, systemImage: AppTab.today.systemImage, value: AppTab.today) {
-                adaptiveSplitContainer {
+                adaptiveSplitContainer(path: $todayPath) {
                     TodayFeedView(
                         isSplitMode: isUnfolded,
-                        onSelectStory: handleSelectStory,
+                        onSelectStory: { handleSelectStory($0, in: .today) },
                         onOpenBriefing: { store.selectedTab = .briefing },
                         onOpenSettings: { showSettings = true }
                     )
@@ -28,19 +31,22 @@ struct RootAdaptiveView: View {
             }
 
             Tab(AppTab.briefing.rawValue, systemImage: AppTab.briefing.systemImage, value: AppTab.briefing) {
-                adaptiveSplitContainer {
+                adaptiveSplitContainer(path: $briefingPath) {
                     BriefingView(
                         isSplitMode: isUnfolded,
-                        onSelectStory: handleSelectStory
+                        onSelectStory: { handleSelectStory($0, in: .briefing) }
                     )
                 }
             }
 
             Tab(AppTab.sources.rawValue, systemImage: AppTab.sources.systemImage, value: AppTab.sources) {
-                adaptiveSplitContainer {
+                adaptiveSplitContainer(path: $sourcesPath) {
                     SourcesView(
                         isSplitMode: isUnfolded,
-                        onSelectStory: handleSelectStory
+                        onSelectSourceCompact: { source in
+                            sourcesPath.append(source)
+                        },
+                        onSelectStory: { handleSelectStory($0, in: .sources) }
                     )
                 }
             }
@@ -53,26 +59,34 @@ struct RootAdaptiveView: View {
         // Preserve exact reading position across iPhone Duo fold <-> unfold transitions
         .onChange(of: horizontalSizeClass) { _, newSizeClass in
             if newSizeClass == .regular {
-                // Keep the story that was open on the 5.4" outer screen visible in the 7.6" right pane
-                if let top = compactPath.last {
-                    store.selectedStoryID = top.storyId
+                if let story = activeCompactStory {
+                    store.selectedStoryID = story.storyId
                 }
-                compactPath.removeAll()
+                todayPath = NavigationPath()
+                briefingPath = NavigationPath()
+                sourcesPath = NavigationPath()
+                activeCompactStory = nil
             } else {
                 isFocusReading = false
             }
         }
     }
 
-    private func handleSelectStory(_ story: Story) {
+    private func handleSelectStory(_ story: Story, in tab: AppTab) {
         store.selectedStoryID = story.storyId
         if !isUnfolded {
-            compactPath = [story]
+            activeCompactStory = story
+            switch tab {
+            case .today: todayPath.append(story)
+            case .briefing: briefingPath.append(story)
+            case .sources: sourcesPath.append(story)
+            }
         }
     }
 
     @ViewBuilder
     private func adaptiveSplitContainer<PrimaryContent: View>(
+        path: Binding<NavigationPath>,
         @ViewBuilder primary: @escaping () -> PrimaryContent
     ) -> some View {
         if isUnfolded {
@@ -82,8 +96,6 @@ struct RootAdaptiveView: View {
                 }
             } else if #available(iOS 27.1, *) {
                 // Native iOS 27.1+ ArrangementView(.split) respects the iPhone Duo hinge crease automatically.
-                // Avoid wrapping panes in NavigationStack when unfolded so UIKit's UINavigationController
-                // does not inject the TabView's right-edge vertical rail safe area into the left column.
                 ArrangementView {
                     primary()
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -101,11 +113,21 @@ struct RootAdaptiveView: View {
                 }
             }
         } else {
-            // iPhone Duo Outer Display (5.4", compact): single-column one-handed navigation
-            NavigationStack(path: $compactPath) {
+            // iPhone Duo Outer Display (5.4", compact): true NavigationStack with native Back button & swipe-back gesture
+            NavigationStack(path: path) {
                 primary()
+                    .navigationDestination(for: NewsSourceStatus.self) { source in
+                        SourceStoriesListView(
+                            source: source,
+                            isSplitMode: false,
+                            onSelectStory: { story in
+                                handleSelectStory(story, in: .sources)
+                            }
+                        )
+                    }
                     .navigationDestination(for: Story.self) { story in
                         StoryDetailView(story: story)
+                            .toolbar(.visible, for: .navigationBar)
                     }
             }
         }

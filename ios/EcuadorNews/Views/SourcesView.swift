@@ -3,9 +3,10 @@ import SwiftUI
 struct SourcesView: View {
     @Environment(NewsStore.self) private var store
     var isSplitMode: Bool = false
+    var onSelectSourceCompact: ((NewsSourceStatus) -> Void)? = nil
     let onSelectStory: (Story) -> Void
 
-    @State private var selectedSource: NewsSourceStatus?
+    @State private var selectedSourceInSplit: NewsSourceStatus?
     @State private var showAddSheet = false
     @State private var showTokenSheet = false
     @State private var sourcePendingDelete: NewsSourceStatus?
@@ -16,8 +17,17 @@ struct SourcesView: View {
 
     var body: some View {
         Group {
-            if let activeSource = selectedSource {
-                sourceDetailView(for: activeSource)
+            if isSplitMode, let activeSource = selectedSourceInSplit {
+                SourceStoriesListView(
+                    source: activeSource,
+                    isSplitMode: true,
+                    onBackInSplit: {
+                        withAnimation(.snappy(duration: 0.2)) {
+                            selectedSourceInSplit = nil
+                        }
+                    },
+                    onSelectStory: onSelectStory
+                )
             } else {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 14) {
@@ -33,6 +43,7 @@ struct SourcesView: View {
         }
         .ignoresSafeArea(edges: isSplitMode ? .trailing : [])
         .background(EditorialTheme.pageBackground)
+        .navigationTitle("Fuentes")
         .toolbar(.hidden, for: .navigationBar)
         .sheet(isPresented: $showAddSheet) {
             AddSourceSheetView()
@@ -211,8 +222,12 @@ struct SourcesView: View {
 
         HStack(spacing: 12) {
             Button {
-                withAnimation(.snappy(duration: 0.2)) {
-                    selectedSource = source
+                if isSplitMode {
+                    withAnimation(.snappy(duration: 0.2)) {
+                        selectedSourceInSplit = source
+                    }
+                } else {
+                    onSelectSourceCompact?(source)
                 }
             } label: {
                 VStack(alignment: .leading, spacing: 5) {
@@ -279,7 +294,11 @@ struct SourcesView: View {
         .opacity(source.enabled ? 1.0 : 0.60)
         .contextMenu {
             Button {
-                withAnimation(.snappy) { selectedSource = source }
+                if isSplitMode {
+                    withAnimation(.snappy) { selectedSourceInSplit = source }
+                } else {
+                    onSelectSourceCompact?(source)
+                }
             } label: {
                 Label("Ver noticias de \(source.name)", systemImage: "newspaper")
             }
@@ -300,58 +319,78 @@ struct SourcesView: View {
         }
     }
 
-    // MARK: - Filtered Stories for a Single Source (Sticky Header + Independent Scroll)
+}
 
-    @ViewBuilder
-    private func sourceDetailView(for source: NewsSourceStatus) -> some View {
+// MARK: - Filtered Stories for a Single Source (Native NavigationStack push on 5.4" + Pinned Back on 7.6")
+
+struct SourceStoriesListView: View {
+    @Environment(NewsStore.self) private var store
+    let source: NewsSourceStatus
+    var isSplitMode: Bool = false
+    var onBackInSplit: (() -> Void)? = nil
+    let onSelectStory: (Story) -> Void
+
+    var body: some View {
         let items = store.stories(forSource: source)
 
         VStack(spacing: 0) {
-            // Always-visible pinned header with Back button
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(spacing: 10) {
-                    Button {
-                        withAnimation(.snappy(duration: 0.2)) {
-                            selectedSource = nil
+            if isSplitMode {
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack(spacing: 10) {
+                        Button {
+                            onBackInSplit?()
+                        } label: {
+                            Label("Fuentes", systemImage: "chevron.left")
+                                .font(.subheadline.weight(.bold))
+                                .foregroundStyle(.white)
+                                .padding(.horizontal, 13)
+                                .padding(.vertical, 7)
+                                .background(EditorialTheme.crimson, in: Capsule())
                         }
-                    } label: {
-                        Label("Fuentes", systemImage: "chevron.left")
-                            .font(.subheadline.weight(.bold))
-                            .foregroundStyle(.white)
-                            .padding(.horizontal, 13)
-                            .padding(.vertical, 7)
-                            .background(EditorialTheme.crimson, in: Capsule())
+                        .buttonStyle(.plain)
+
+                        Spacer()
+
+                        Text("\(items.count) noticias")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 5)
+                            .background(EditorialTheme.cardSurface, in: Capsule())
                     }
-                    .buttonStyle(.plain)
 
-                    Spacer()
-
-                    Text("\(items.count) noticias")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 5)
-                        .background(EditorialTheme.cardSurface, in: Capsule())
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(source.name)
+                            .font(.system(size: 24, weight: .black))
+                        Text("\(source.region.replacingOccurrences(of: " / Nacional", with: "")) · \(source.typeBadge) · \(source.cleanDomain)")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
                 }
+                .padding(.horizontal, 16)
+                .padding(.top, 10)
+                .padding(.bottom, 12)
+                .background(EditorialTheme.pageBackground)
 
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(source.name)
-                        .font(.system(size: 24, weight: .black))
-                    Text("\(source.region.replacingOccurrences(of: " / Nacional", with: "")) · \(source.typeBadge) · \(source.cleanDomain)")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                }
+                Divider()
             }
-            .padding(.horizontal, 16)
-            .padding(.top, 10)
-            .padding(.bottom, 12)
-            .background(EditorialTheme.pageBackground)
-
-            Divider()
 
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 12) {
+                    if !isSplitMode {
+                        HStack {
+                            Text("\(source.region.replacingOccurrences(of: " / Nacional", with: "")) · \(source.typeBadge)")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.secondary)
+                            Spacer()
+                            Text("\(items.count) noticias")
+                                .font(.caption.weight(.bold))
+                                .foregroundStyle(EditorialTheme.crimson)
+                        }
+                        .padding(.bottom, 2)
+                    }
+
                     if items.isEmpty {
                         ContentUnavailableView(
                             "Sin noticias recientes",
@@ -382,6 +421,11 @@ struct SourcesView: View {
                 await store.refresh()
             }
         }
+        .ignoresSafeArea(edges: isSplitMode ? .trailing : [])
+        .background(EditorialTheme.pageBackground)
+        .navigationTitle(source.name)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(isSplitMode ? .hidden : .visible, for: .navigationBar)
     }
 }
 

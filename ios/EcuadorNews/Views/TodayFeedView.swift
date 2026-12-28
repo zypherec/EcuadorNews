@@ -226,6 +226,7 @@ struct TodayFeedView: View {
         }
         .ignoresSafeArea(edges: isSplitMode ? .trailing : [])
         .background(EditorialTheme.pageBackground)
+        .navigationTitle("Portada")
         .toolbar(.hidden, for: .navigationBar)
         .refreshable {
             await store.refresh()

@@ -356,6 +356,7 @@ struct BriefingView: View {
         }
         .ignoresSafeArea(edges: isSplitMode ? .trailing : [])
         .background(EditorialTheme.pageBackground)
+        .navigationTitle("Briefing")
         .toolbar(.hidden, for: .navigationBar)
         .refreshable {
             await store.refresh()
