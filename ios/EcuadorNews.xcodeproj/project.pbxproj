@@ -14,6 +14,7 @@
 		B00100050000000000000001 /* NewsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100050000000000000001 /* NewsStore.swift */; };
 		B00100180000000000000001 /* BriefingAudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100180000000000000001 /* BriefingAudioPlayer.swift */; };
 		B00100190000000000000001 /* GitHubSourcesSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100190000000000000001 /* GitHubSourcesSyncService.swift */; };
+		B00100200000000000000001 /* BriefingNotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100200000000000000001 /* BriefingNotificationManager.swift */; };
 		B00100060000000000000001 /* EditorialTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100060000000000000001 /* EditorialTheme.swift */; };
 		B00100070000000000000001 /* StoryArtworkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100070000000000000001 /* StoryArtworkView.swift */; };
 		B00100080000000000000001 /* PublisherMasthead.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100080000000000000001 /* PublisherMasthead.swift */; };
@@ -41,6 +42,7 @@
 		F00100050000000000000001 /* NewsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsStore.swift; sourceTree = "<group>"; };
 		F00100180000000000000001 /* BriefingAudioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BriefingAudioPlayer.swift; sourceTree = "<group>"; };
 		F00100190000000000000001 /* GitHubSourcesSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubSourcesSyncService.swift; sourceTree = "<group>"; };
+		F00100200000000000000001 /* BriefingNotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BriefingNotificationManager.swift; sourceTree = "<group>"; };
 		F00100060000000000000001 /* EditorialTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorialTheme.swift; sourceTree = "<group>"; };
 		F00100070000000000000001 /* StoryArtworkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryArtworkView.swift; sourceTree = "<group>"; };
 		F00100080000000000000001 /* PublisherMasthead.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublisherMasthead.swift; sourceTree = "<group>"; };
@@ -118,6 +120,7 @@
 				F00100050000000000000001 /* NewsStore.swift */,
 				F00100180000000000000001 /* BriefingAudioPlayer.swift */,
 				F00100190000000000000001 /* GitHubSourcesSyncService.swift */,
+				F00100200000000000000001 /* BriefingNotificationManager.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -246,6 +249,7 @@
 				B00100050000000000000001 /* NewsStore.swift in Sources */,
 				B00100180000000000000001 /* BriefingAudioPlayer.swift in Sources */,
 				B00100190000000000000001 /* GitHubSourcesSyncService.swift in Sources */,
+				B00100200000000000000001 /* BriefingNotificationManager.swift in Sources */,
 				B00100060000000000000001 /* EditorialTheme.swift in Sources */,
 				B00100070000000000000001 /* StoryArtworkView.swift in Sources */,
 				B00100080000000000000001 /* PublisherMasthead.swift in Sources */,

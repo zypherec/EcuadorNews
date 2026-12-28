@@ -3,6 +3,7 @@ import SwiftUI
 struct VisualStoryRowCard: View {
     let story: Story
     let isSelected: Bool
+    var isRead: Bool = false
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
@@ -21,13 +22,17 @@ struct VisualStoryRowCard: View {
 
                 Text(story.title)
                     .font(.system(size: 15, weight: .bold))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(isRead ? .secondary : .primary)
                     .lineLimit(3)
                     .multilineTextAlignment(.leading)
 
                 Spacer(minLength: 2)
 
                 HStack(spacing: 6) {
+                    if isRead {
+                        Image(systemName: "checkmark.circle.fill")
+                            .foregroundStyle(.green.opacity(0.85))
+                    }
                     Text(story.relativeTimeText)
                         .foregroundStyle(.secondary)
 
@@ -47,6 +52,7 @@ struct VisualStoryRowCard: View {
             StoryArtworkView(imageURL: story.resolvedImageURL, category: story.category)
                 .frame(width: 88, height: 88)
                 .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .opacity(isRead ? 0.72 : 1.0)
         }
         .padding(13)
         .background(EditorialTheme.cardSurface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))

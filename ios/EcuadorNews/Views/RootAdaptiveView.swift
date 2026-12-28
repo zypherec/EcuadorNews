@@ -34,7 +34,8 @@ struct RootAdaptiveView: View {
                 adaptiveSplitContainer(path: $briefingPath) {
                     BriefingView(
                         isSplitMode: isUnfolded,
-                        onSelectStory: { handleSelectStory($0, in: .briefing) }
+                        onSelectStory: { handleSelectStory($0, in: .briefing) },
+                        onOpenSettings: { showSettings = true }
                     )
                 }
             }
@@ -56,6 +57,11 @@ struct RootAdaptiveView: View {
         .sheet(isPresented: $showSettings) {
             SettingsSheetView()
         }
+        .onAppear {
+            BriefingNotificationManager.shared.onOpenBriefingRequested = {
+                store.selectedTab = .briefing
+            }
+        }
         // Preserve exact reading position across iPhone Duo fold <-> unfold transitions
         .onChange(of: horizontalSizeClass) { _, newSizeClass in
             if newSizeClass == .regular {
@@ -74,6 +80,7 @@ struct RootAdaptiveView: View {
 
     private func handleSelectStory(_ story: Story, in tab: AppTab) {
         store.selectedStoryID = story.storyId
+        store.markAsRead(story.storyId)
         if !isUnfolded {
             activeCompactStory = story
             switch tab {

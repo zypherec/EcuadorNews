@@ -4,10 +4,15 @@ struct BriefingView: View {
     @Environment(NewsStore.self) private var store
     var isSplitMode: Bool = false
     let onSelectStory: (Story) -> Void
+    var onOpenSettings: (() -> Void)? = nil
 
     @State private var audioPlayer = BriefingAudioPlayer()
-    @State private var reviewedStoryIDs: Set<String> = []
     @State private var selectedThemeFilter: String? = nil
+
+    private var notificationsActive: Bool {
+        let mgr = BriefingNotificationManager.shared
+        return mgr.morningEnabled || mgr.eveningEnabled
+    }
 
     var body: some View {
         ScrollView {
@@ -29,6 +34,17 @@ struct BriefingView: View {
                         }
 
                         Spacer()
+
+                        if let onOpenSettings {
+                            Button(action: onOpenSettings) {
+                                Image(systemName: notificationsActive ? "bell.badge.fill" : "bell")
+                                    .font(.system(size: 14, weight: .semibold))
+                                    .foregroundStyle(notificationsActive ? EditorialTheme.crimson : .primary)
+                                    .frame(width: 34, height: 34)
+                                    .background(EditorialTheme.cardSurface, in: Circle())
+                            }
+                            .buttonStyle(.plain)
+                        }
 
                         Label(
                             briefing.generatedBy == "gemini" ? "Gemini IA" : "Edición rápida",
@@ -182,9 +198,9 @@ struct BriefingView: View {
                     )
                     .shadow(color: EditorialTheme.crimson.opacity(0.24), radius: 14, y: 6)
 
-                    // Reading Progress Strip ("Ya estás al día")
+                    // Reading Progress Strip ("Ya estás al día") — synced with global read history
                     let totalCount = max(1, briefing.highlights.count)
-                    let doneCount = briefing.highlights.filter { reviewedStoryIDs.contains($0.storyId) }.count
+                    let doneCount = briefing.highlights.filter { store.isRead($0.storyId) }.count
                     let allDone = doneCount >= briefing.highlights.count && !briefing.highlights.isEmpty
 
                     VStack(alignment: .leading, spacing: 7) {
@@ -237,11 +253,11 @@ struct BriefingView: View {
                     VStack(spacing: 13) {
                         ForEach(Array(filteredHighlights.enumerated()), id: \.element.id) { index, item in
                             let fullStory = store.story(withID: item.storyId)
-                            let isReviewed = reviewedStoryIDs.contains(item.storyId)
+                            let isReviewed = store.isRead(item.storyId)
                             let isSelected = isSplitMode && store.selectedStory?.storyId == item.storyId
 
                             Button {
-                                reviewedStoryIDs.insert(item.storyId)
+                                store.markAsRead(item.storyId)
                                 if let fullStory {
                                     onSelectStory(fullStory)
                                 }

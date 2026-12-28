@@ -7,9 +7,77 @@ struct SettingsSheetView: View {
     @State private var draftURL: String = ""
     @State private var showGitHubTokenSheet = false
 
+    private var notifManager: BriefingNotificationManager {
+        BriefingNotificationManager.shared
+    }
+
     var body: some View {
+        @Bindable var notif = notifManager
+
         NavigationStack {
             Form {
+                // Daily Briefing Local Notifications (cost $0, 100% on-device)
+                Section {
+                    Toggle("Edición Mañana", isOn: $notif.morningEnabled)
+                        .tint(EditorialTheme.crimson)
+                        .onChange(of: notif.morningEnabled) { _, _ in
+                            Task { await notifManager.applyChanges() }
+                        }
+
+                    if notif.morningEnabled {
+                        DatePicker("Hora mañana", selection: $notif.morningDate, displayedComponents: .hourAndMinute)
+                            .onChange(of: notif.morningDate) { _, _ in
+                                Task { await notifManager.applyChanges() }
+                            }
+                    }
+
+                    Toggle("Edición Noche", isOn: $notif.eveningEnabled)
+                        .tint(EditorialTheme.crimson)
+                        .onChange(of: notif.eveningEnabled) { _, _ in
+                            Task { await notifManager.applyChanges() }
+                        }
+
+                    if notif.eveningEnabled {
+                        DatePicker("Hora noche", selection: $notif.eveningDate, displayedComponents: .hourAndMinute)
+                            .onChange(of: notif.eveningDate) { _, _ in
+                                Task { await notifManager.applyChanges() }
+                            }
+                    }
+
+                    Button {
+                        Task { await notifManager.scheduleTestNotification() }
+                    } label: {
+                        Label("Probar notificación (en 5 seg)", systemImage: "bell.badge")
+                    }
+                    .foregroundStyle(EditorialTheme.crimson)
+
+                    if let msg = notifManager.feedbackMessage {
+                        Text(msg)
+                            .font(.caption)
+                            .foregroundStyle(notifManager.permissionDenied ? EditorialTheme.crimson : .secondary)
+                    }
+                } header: {
+                    Text("Recordatorios del Briefing")
+                } footer: {
+                    Text("Notificaciones locales en tu iPhone Duo. Al tocarlas te llevan directo al Briefing del día.")
+                }
+
+                // Read History Controls
+                Section("Historial de lectura") {
+                    LabeledContent("Historias leídas", value: "\(store.readStoryIDs.count)")
+                    Button("Marcar todas como leídas") {
+                        store.markAllVisibleAsRead()
+                    }
+                    .foregroundStyle(.primary)
+
+                    if !store.readStoryIDs.isEmpty {
+                        Button("Restablecer historial de leídas", role: .destructive) {
+                            store.clearReadHistory()
+                        }
+                    }
+                }
+
+                // Feed Source URL
                 Section("Fuente del Bot (JSON Feed)") {
                     TextField("https://zypherec.github.io/EcuadorNews", text: $draftURL)
                         .keyboardType(.URL)
@@ -72,7 +140,7 @@ struct SettingsSheetView: View {
                     .foregroundStyle(EditorialTheme.crimson)
                 }
             }
-            .navigationTitle("Configuración del Feed")
+            .navigationTitle("Ajustes")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

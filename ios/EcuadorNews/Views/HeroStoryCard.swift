@@ -4,6 +4,7 @@ struct HeroStoryCard: View {
     let story: Story
     let isSelected: Bool
     let isSplitMode: Bool
+    var isRead: Bool = false
 
     private var cardHeight: CGFloat {
         isSplitMode ? 228 : 244
@@ -46,6 +47,15 @@ struct HeroStoryCard: View {
                         .background(.ultraThinMaterial, in: Capsule())
 
                     Spacer()
+
+                    if isRead {
+                        Label("Leído", systemImage: "checkmark.circle.fill")
+                            .font(.system(size: 10, weight: .bold))
+                            .foregroundStyle(.white.opacity(0.92))
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(.black.opacity(0.45), in: Capsule())
+                    }
                 }
 
                 Spacer()

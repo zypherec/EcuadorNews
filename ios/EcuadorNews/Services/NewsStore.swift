@@ -25,10 +25,13 @@ final class NewsStore {
     private static let baseURLKey = "EcuadorNews.feedBaseURL"
     private static let githubRepoKey = "EcuadorNews.githubRepo"
     private static let githubTokenAccount = "github_pat"
+    private static let readStoryIDsKey = "EcuadorNews.readStoryIDs"
 
     var stories: [Story] = []
     var briefing: DailyBriefing?
     var sources: [NewsSourceStatus] = []
+    var readStoryIDs: Set<String> = []
+    var hideReadStories: Bool = false
 
     var selectedTab: AppTab = .today
     var selectedCategory: String = "Todas"
@@ -68,6 +71,9 @@ final class NewsStore {
 
         let savedRepo = UserDefaults.standard.string(forKey: Self.githubRepoKey)
         self.githubRepo = (savedRepo?.isEmpty == false) ? savedRepo! : GitHubSourcesSyncService.defaultRepo
+
+        let savedRead = UserDefaults.standard.stringArray(forKey: Self.readStoryIDsKey) ?? []
+        self.readStoryIDs = Set(savedRead)
 
         self.hasGitHubToken = !(KeychainHelper.load(account: Self.githubTokenAccount) ?? "").isEmpty
 
@@ -118,7 +124,50 @@ final class NewsStore {
                 return lhs.updatedAt > rhs.updatedAt
             }
         }
+
+        if hideReadStories {
+            result = result.filter { !readStoryIDs.contains($0.storyId) }
+        }
         return result
+    }
+
+    var unreadCountInCurrentFilter: Int {
+        var result = stories
+        if selectedCategory == "Última Hora" {
+            result = result.filter(\.isBreaking)
+        } else if selectedCategory != "Todas" {
+            result = result.filter { $0.category == selectedCategory }
+        }
+        return result.filter { !readStoryIDs.contains($0.storyId) }.count
+    }
+
+    func isRead(_ storyID: String) -> Bool {
+        readStoryIDs.contains(storyID)
+    }
+
+    func markAsRead(_ storyID: String) {
+        guard !readStoryIDs.contains(storyID) else { return }
+        readStoryIDs.insert(storyID)
+        persistReadIDs()
+    }
+
+    func markAllVisibleAsRead() {
+        for s in stories {
+            readStoryIDs.insert(s.storyId)
+        }
+        persistReadIDs()
+    }
+
+    func clearReadHistory() {
+        readStoryIDs.removeAll()
+        hideReadStories = false
+        persistReadIDs()
+    }
+
+    private func persistReadIDs() {
+        // Keep history bounded to latest 400 IDs
+        let capped = Array(readStoryIDs.prefix(400))
+        UserDefaults.standard.set(capped, forKey: Self.readStoryIDsKey)
     }
 
     var selectedStory: Story? {

@@ -174,14 +174,35 @@ struct TodayFeedView: View {
                     .buttonStyle(.plain)
                 }
 
-                // Section Title
-                HStack {
+                // Section Title + Quick "Solo nuevas" toggle
+                HStack(spacing: 8) {
                     Text(store.selectedCategory == "Todas" ? "NOTICIAS PRINCIPALES" : store.selectedCategory.uppercased())
                         .font(.caption.weight(.heavy))
                         .tracking(0.8)
                         .foregroundStyle(EditorialTheme.crimson)
                     Spacer()
-                    if !store.generatedAtLabel.isEmpty {
+
+                    if !store.readStoryIDs.isEmpty {
+                        Button {
+                            withAnimation(.snappy(duration: 0.2)) {
+                                store.hideReadStories.toggle()
+                            }
+                        } label: {
+                            Label(
+                                store.hideReadStories ? "Solo nuevas" : "Ocultar leídas",
+                                systemImage: store.hideReadStories ? "line.3.horizontal.decrease.circle.fill" : "eye.slash"
+                            )
+                            .font(.caption2.weight(.bold))
+                            .foregroundStyle(store.hideReadStories ? .white : .secondary)
+                            .padding(.horizontal, 9)
+                            .padding(.vertical, 4)
+                            .background(
+                                store.hideReadStories ? EditorialTheme.crimson : EditorialTheme.cardSurface,
+                                in: Capsule()
+                            )
+                        }
+                        .buttonStyle(.plain)
+                    } else if !store.generatedAtLabel.isEmpty {
                         Text("Act. \(store.generatedAtLabel)")
                             .font(.caption2)
                             .foregroundStyle(.tertiary)
@@ -196,7 +217,8 @@ struct TodayFeedView: View {
                         HeroStoryCard(
                             story: hero,
                             isSelected: isSplitMode && store.selectedStory?.storyId == hero.storyId,
-                            isSplitMode: isSplitMode
+                            isSplitMode: isSplitMode,
+                            isRead: store.isRead(hero.storyId)
                         )
                     }
                     .buttonStyle(.plain)
@@ -207,11 +229,26 @@ struct TodayFeedView: View {
                         } label: {
                             VisualStoryRowCard(
                                 story: story,
-                                isSelected: isSplitMode && store.selectedStory?.storyId == story.storyId
+                                isSelected: isSplitMode && store.selectedStory?.storyId == story.storyId,
+                                isRead: store.isRead(story.storyId)
                             )
                         }
                         .buttonStyle(.plain)
                     }
+                } else if store.hideReadStories {
+                    VStack(spacing: 12) {
+                        ContentUnavailableView(
+                            "Estás al día",
+                            systemImage: "checkmark.seal.fill",
+                            description: Text("Ya leíste todas las noticias de esta sección.")
+                        )
+                        Button("Mostrar historias leídas") {
+                            withAnimation(.snappy) { store.hideReadStories = false }
+                        }
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(EditorialTheme.crimson)
+                    }
+                    .padding(.top, 28)
                 } else {
                     ContentUnavailableView(
                         "Sin resultados",

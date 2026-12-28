@@ -405,7 +405,8 @@ struct SourceStoriesListView: View {
                             } label: {
                                 VisualStoryRowCard(
                                     story: story,
-                                    isSelected: isSplitMode && store.selectedStory?.storyId == story.storyId
+                                    isSelected: isSplitMode && store.selectedStory?.storyId == story.storyId,
+                                    isRead: store.isRead(story.storyId)
                                 )
                             }
                             .buttonStyle(.plain)
