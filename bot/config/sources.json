@@ -1,0 +1,130 @@
+{
+  "sources": [
+    {
+      "id": "primicias",
+      "name": "Primicias",
+      "url": "https://www.primicias.ec/rss/home.xml",
+      "type": "rss",
+      "region": "Nacional",
+      "priority": 10,
+      "enabled": true
+    },
+    {
+      "id": "el_universo",
+      "name": "El Universo",
+      "url": "https://www.eluniverso.com/arc/outboundfeeds/rss/?outputType=xml",
+      "type": "rss",
+      "region": "Guayaquil / Nacional",
+      "priority": 10,
+      "enabled": true
+    },
+    {
+      "id": "el_comercio",
+      "name": "El Comercio",
+      "url": "https://www.elcomercio.com/feed/",
+      "type": "rss",
+      "region": "Quito / Nacional",
+      "priority": 9,
+      "enabled": true
+    },
+    {
+      "id": "ecuavisa",
+      "name": "Ecuavisa",
+      "url": "https://news.google.com/rss/search?q=site:ecuavisa.com+when:2d&hl=es-419&gl=EC&ceid=EC:es-419",
+      "type": "google_news",
+      "region": "Nacional",
+      "priority": 9,
+      "enabled": true
+    },
+    {
+      "id": "teleamazonas",
+      "name": "Teleamazonas",
+      "url": "https://news.google.com/rss/search?q=site:teleamazonas.com+when:2d&hl=es-419&gl=EC&ceid=EC:es-419",
+      "type": "google_news",
+      "region": "Nacional",
+      "priority": 9,
+      "enabled": true
+    },
+    {
+      "id": "expreso",
+      "name": "Diario Expreso",
+      "url": "https://news.google.com/rss/search?q=site:expreso.ec&hl=es-419&gl=EC&ceid=EC:es-419",
+      "type": "google_news",
+      "region": "Guayaquil / Nacional",
+      "priority": 8,
+      "enabled": true
+    },
+    {
+      "id": "la_hora",
+      "name": "La Hora",
+      "url": "https://news.google.com/rss/search?q=site:lahora.com.ec+when:3d&hl=es-419&gl=EC&ceid=EC:es-419",
+      "type": "google_news",
+      "region": "Nacional / Regiones",
+      "priority": 8,
+      "enabled": true
+    },
+    {
+      "id": "gk",
+      "name": "GK",
+      "url": "https://gk.city/feed/",
+      "type": "rss",
+      "region": "Nacional",
+      "priority": 8,
+      "enabled": true
+    },
+    {
+      "id": "plan_v",
+      "name": "Plan V",
+      "url": "https://news.google.com/rss/search?q=site:planv.com.ec&hl=es-419&gl=EC&ceid=EC:es-419",
+      "type": "google_news",
+      "region": "Nacional",
+      "priority": 7,
+      "enabled": true
+    },
+    {
+      "id": "el_mercurio",
+      "name": "El Mercurio",
+      "url": "https://elmercurio.com.ec/feed/",
+      "type": "rss",
+      "region": "Cuenca / Azuay",
+      "priority": 7,
+      "enabled": true
+    },
+    {
+      "id": "metro_ecuador",
+      "name": "Metro Ecuador",
+      "url": "https://www.metroecuador.com.ec/arc/outboundfeeds/rss/?outputType=xml",
+      "type": "rss",
+      "region": "Nacional",
+      "priority": 7,
+      "enabled": true
+    },
+    {
+      "id": "radio_pichincha",
+      "name": "Radio Pichincha",
+      "url": "https://www.radiopichincha.com/feed/",
+      "type": "rss",
+      "region": "Quito / Pichincha",
+      "priority": 7,
+      "enabled": true
+    },
+    {
+      "id": "tc_television",
+      "name": "TC Televisión",
+      "url": "https://news.google.com/rss/search?q=site:tctelevision.com+when:2d&hl=es-419&gl=EC&ceid=EC:es-419",
+      "type": "google_news",
+      "region": "Nacional",
+      "priority": 7,
+      "enabled": true
+    },
+    {
+      "id": "google_news_ec",
+      "name": "Google News Ecuador",
+      "url": "https://news.google.com/rss?hl=es-419&gl=EC&ceid=EC:es-419",
+      "type": "google_news",
+      "region": "Nacional",
+      "priority": 8,
+      "enabled": true
+    }
+  ]
+}

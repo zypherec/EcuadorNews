@@ -1,0 +1,1 @@
+"""EcuadorNews bot package."""

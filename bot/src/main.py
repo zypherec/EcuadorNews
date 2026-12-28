@@ -1,0 +1,197 @@
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+from .clusterer import cluster_articles
+from .fetcher import fetch_all_sources, load_sources
+from .normalizer import now_ecuador_iso
+from .publisher import publish_static_feed
+from .storage import NewsStorage
+from .summarizer import enrich_stories_and_briefing
+
+BOT_DIR = Path(__file__).resolve().parent.parent
+REPO_DIR = BOT_DIR.parent
+DEFAULT_SOURCES = BOT_DIR / "config" / "sources.json"
+DEFAULT_DB = BOT_DIR / "data" / "news.db"
+DEFAULT_EXPORT = BOT_DIR / "data" / "latest_snapshot.json"
+DEFAULT_STORIES_EXPORT = BOT_DIR / "data" / "stories.json"
+DEFAULT_BRIEFING_EXPORT = BOT_DIR / "data" / "briefing.json"
+DEFAULT_PUBLISH_DIR = REPO_DIR / "public"
+DEFAULT_ENV = BOT_DIR / ".env"
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="EcuadorNews Bot - Recolector y curador automático de noticias de Ecuador"
+    )
+    parser.add_argument("--sources", type=Path, default=DEFAULT_SOURCES, help="Ruta a sources.json")
+    parser.add_argument("--db", type=Path, default=DEFAULT_DB, help="Ruta a la base SQLite")
+    parser.add_argument(
+        "--export",
+        type=Path,
+        default=DEFAULT_EXPORT,
+        help="Ruta para exportar el snapshot plano JSON",
+    )
+    parser.add_argument(
+        "--stories-export",
+        type=Path,
+        default=DEFAULT_STORIES_EXPORT,
+        help="Ruta para exportar historias agrupadas JSON",
+    )
+    parser.add_argument(
+        "--briefing-export",
+        type=Path,
+        default=DEFAULT_BRIEFING_EXPORT,
+        help="Ruta para exportar el Briefing Diario JSON",
+    )
+    parser.add_argument(
+        "--publish-dir",
+        type=Path,
+        default=DEFAULT_PUBLISH_DIR,
+        help="Carpeta estática (public/) con stories.json, briefing.json, meta.json e index.html",
+    )
+    parser.add_argument("--source-id", type=str, default=None, help="Filtrar por un solo source_id")
+    parser.add_argument(
+        "--skip-fetch",
+        action="store_true",
+        help="Reprocesar historias, ranking y resúmenes con los datos ya guardados en SQLite",
+    )
+    parser.add_argument(
+        "--no-ai",
+        action="store_true",
+        help="Forzar modo local sin llamar a la Gemini API",
+    )
+    parser.add_argument(
+        "--max-ai-stories",
+        type=int,
+        default=20,
+        help="Máximo de historias principales a resumir con Gemini por corrida",
+    )
+    parser.add_argument(
+        "--limit-display",
+        type=int,
+        default=12,
+        help="Cantidad de historias principales a mostrar en consola",
+    )
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    started_at = now_ecuador_iso()
+
+    sources = load_sources(args.sources, source_id=args.source_id)
+    source_priorities = {s.id: s.priority for s in sources}
+    storage = NewsStorage(args.db)
+
+    sources_ok = 0
+    sources_failed = 0
+    all_articles = []
+    inserted = 0
+    skipped = 0
+
+    if not args.skip_fetch:
+        if not sources:
+            print("No se encontraron fuentes habilitadas.")
+            return 1
+
+        print(f"Consultando {len(sources)} fuentes de Ecuador...")
+        results = fetch_all_sources(sources)
+
+        print("\n--- Estado por fuente ---")
+        for res in results:
+            if res.ok:
+                sources_ok += 1
+                all_articles.extend(res.articles)
+                print(
+                    f"[OK]  {res.source.name:<22} {len(res.articles):>3} noticias  ({res.elapsed_ms} ms)"
+                )
+            else:
+                sources_failed += 1
+                print(
+                    f"[ERR] {res.source.name:<22} Error: {res.error} ({res.elapsed_ms} ms)"
+                )
+
+        inserted, skipped = storage.save_articles(all_articles)
+        finished_at = now_ecuador_iso()
+        storage.record_run(
+            started_at=started_at,
+            finished_at=finished_at,
+            sources_ok=sources_ok,
+            sources_failed=sources_failed,
+            articles_found=len(all_articles),
+            articles_inserted=inserted,
+        )
+    else:
+        print("Modo --skip-fetch: procesando noticias existentes en SQLite...")
+
+    # Phase 2: Cluster, classify, rank, summarize, and build Daily Briefing
+    recent_pool = storage.get_recent_articles(limit=450)
+    stories = cluster_articles(recent_pool, source_priorities=source_priorities)
+    cached_summaries = storage.load_cached_story_summaries()
+
+    briefing, ai_mode = enrich_stories_and_briefing(
+        stories=stories,
+        cached_summaries=cached_summaries,
+        env_path=DEFAULT_ENV,
+        use_ai=not args.no_ai,
+        max_ai_stories=args.max_ai_stories,
+    )
+
+    storage.save_stories(stories)
+    storage.save_briefing(briefing)
+    storage.prune_old_articles(keep_days=14)
+
+    storage.export_snapshot(args.export)
+    storage.export_stories(args.stories_export, stories)
+    storage.export_briefing(args.briefing_export, briefing)
+    published_path = publish_static_feed(
+        stories_json_path=args.stories_export,
+        briefing_json_path=args.briefing_export,
+        publish_dir=args.publish_dir,
+        meta_extra={
+            "sources_ok": sources_ok,
+            "sources_failed": sources_failed,
+            "total_articles_in_db": storage.total_articles(),
+        },
+    )
+
+    multi_source = [s for s in stories if s.sources_count > 1]
+    breaking = [s for s in stories if s.is_breaking]
+
+    print("\n--- Resumen del pipeline ---")
+    if not args.skip_fetch:
+        print(f"Fuentes OK:          {sources_ok}/{sources_ok + sources_failed}")
+        print(f"Nuevas guardadas:    {inserted} (duplicadas omitidas: {skipped})")
+    print(f"Total en SQLite:     {storage.total_articles()} artículos")
+    print(f"Historias agrupadas: {len(stories)} ({len(multi_source)} multi-medio, {len(breaking)} última hora)")
+    print(f"Modo de resúmenes:   {ai_mode}")
+    print(f"Feed historias:      {args.stories_export}")
+    print(f"Briefing diario:     {args.briefing_export}")
+    print(f"Carpeta pública:     {published_path}")
+
+    print(f"\n--- Top {min(args.limit_display, len(stories))} historias principales de Ecuador ---")
+    for idx, s in enumerate(stories[: args.limit_display], start=1):
+        badge = " [BREAKING]" if s.is_breaking else ""
+        src_label = f"{s.sources_count} medios" if s.sources_count > 1 else s.lead_source
+        print(
+            f"{idx:>2}. ({s.importance_score:>4.1f}){badge} [{s.category} · {s.geo_tag}] "
+            f"{s.title}  ({src_label})"
+        )
+        if s.sources_count > 1:
+            names = ", ".join(dict.fromkeys(a["source_name"] for a in s.articles))
+            print(f"      ↳ Cobertura: {names}")
+
+    print(f"\n--- {briefing['headline']} ({briefing['generated_by']}) ---")
+    print(briefing["intro"])
+    for idx, hl in enumerate(briefing["highlights"][:5], start=1):
+        print(f"  {idx}. [{hl['category']}] {hl['title']}")
+
+    if not args.skip_fetch and sources_ok == 0:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
