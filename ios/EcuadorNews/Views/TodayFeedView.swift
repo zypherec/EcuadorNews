@@ -144,10 +144,18 @@ struct TodayFeedView: View {
                                 .background(EditorialTheme.crimson, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
 
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("Briefing · \(briefing.editionTitle)")
-                                    .font(.subheadline.weight(.bold))
-                                    .foregroundStyle(.primary)
-                                Text("\(briefing.highlights.count) historias clave de Ecuador en 1 min")
+                                HStack(spacing: 6) {
+                                    Text("Briefing · \(briefing.editionTitle)")
+                                        .font(.subheadline.weight(.bold))
+                                        .foregroundStyle(.primary)
+                                    Text("\(briefing.resolvedReadingMinutes) min")
+                                        .font(.caption2.weight(.bold))
+                                        .foregroundStyle(EditorialTheme.crimson)
+                                        .padding(.horizontal, 6)
+                                        .padding(.vertical, 2)
+                                        .background(EditorialTheme.crimsonSoft, in: Capsule())
+                                }
+                                Text(briefing.headline)
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                                     .lineLimit(1)

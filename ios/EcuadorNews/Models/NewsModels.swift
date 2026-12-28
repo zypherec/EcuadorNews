@@ -137,25 +137,70 @@ struct CoverageItem: Codable, Identifiable, Hashable, Sendable {
 struct DailyBriefing: Codable, Identifiable, Hashable, Sendable {
     let id: String
     let edition: String
+    let greeting: String?
     let dateEc: String
+    let dateHuman: String?
     let generatedAt: String
     let generatedBy: String
+    let readingMinutes: Int?
     let headline: String
     let intro: String
+    let keyThemes: [String]?
+    let audioScript: String?
     let highlights: [BriefingHighlight]
 
     var editionTitle: String {
         "Edición \(edition.capitalized)"
     }
 
+    var resolvedGreeting: String {
+        if let greeting, !greeting.isEmpty { return greeting }
+        switch edition.lowercased() {
+        case "mañana": return "Buenos días"
+        case "noche": return "Buenas noches"
+        default: return "Buenas tardes"
+        }
+    }
+
+    var resolvedDateHuman: String {
+        dateHuman ?? EditorialDateFormatter.todayHeaderEC()
+    }
+
+    var resolvedReadingMinutes: Int {
+        readingMinutes ?? max(1, min(4, highlights.count / 3 + 1))
+    }
+
+    var resolvedThemes: [String] {
+        if let keyThemes, !keyThemes.isEmpty { return keyThemes }
+        var seen: [String] = []
+        for hl in highlights where !seen.contains(hl.category) {
+            seen.append(hl.category)
+            if seen.count >= 4 { break }
+        }
+        return seen
+    }
+
+    var resolvedAudioScript: String {
+        if let audioScript, !audioScript.isEmpty { return audioScript }
+        let body = highlights.prefix(5).enumerated().map { idx, hl in
+            "Punto \(idx + 1): \(hl.title). \(hl.takeaway)"
+        }.joined(separator: " ")
+        return "\(resolvedGreeting). Este es tu resumen de EcuadorNews. \(intro) \(body)"
+    }
+
     enum CodingKeys: String, CodingKey {
         case id
         case edition
+        case greeting
         case dateEc = "date_ec"
+        case dateHuman = "date_human"
         case generatedAt = "generated_at"
         case generatedBy = "generated_by"
+        case readingMinutes = "reading_minutes"
         case headline
         case intro
+        case keyThemes = "key_themes"
+        case audioScript = "audio_script"
         case highlights
     }
 }
@@ -164,6 +209,7 @@ struct BriefingHighlight: Codable, Identifiable, Hashable, Sendable {
     let storyId: String
     let title: String
     let takeaway: String
+    let whyItMatters: String?
     let category: String
     let geoTag: String
     let sourcesCount: Int
@@ -172,10 +218,26 @@ struct BriefingHighlight: Codable, Identifiable, Hashable, Sendable {
 
     var id: String { storyId }
 
+    var resolvedWhyItMatters: String {
+        if let whyItMatters, !whyItMatters.isEmpty { return whyItMatters }
+        if sourcesCount > 1 {
+            return "Cubierto simultáneamente por \(sourcesCount) medios en \(category)."
+        }
+        return "Tema relevante del día en \(category)."
+    }
+
+    var categoryAndGeoLabel: String {
+        if geoTag.isEmpty || geoTag.caseInsensitiveCompare(category) == .orderedSame {
+            return category
+        }
+        return "\(category) · \(geoTag)"
+    }
+
     enum CodingKeys: String, CodingKey {
         case storyId = "story_id"
         case title
         case takeaway
+        case whyItMatters = "why_it_matters"
         case category
         case geoTag = "geo_tag"
         case sourcesCount = "sources_count"

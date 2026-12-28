@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -64,18 +65,33 @@ def load_dotenv_file(env_path: Path) -> None:
             os.environ[key] = value
 
 
-def _current_edition() -> tuple[str, str, str]:
+SPANISH_WEEKDAYS = (
+    "Lunes",
+    "Martes",
+    "Miércoles",
+    "Jueves",
+    "Viernes",
+    "Sábado",
+    "Domingo",
+)
+
+
+def _current_edition() -> tuple[str, str, str, str]:
     now = datetime.now(ECUADOR_TZ)
     hour = now.hour
     if hour < 12:
         edition = "mañana"
+        greeting = "Buenos días"
     elif hour < 18:
         edition = "tarde"
+        greeting = "Buenas tardes"
     else:
         edition = "noche"
+        greeting = "Buenas noches"
     date_iso = now.strftime("%Y-%m-%d")
-    date_human = f"{now.day} de {SPANISH_MONTHS[now.month]}"
-    return edition, date_iso, date_human
+    weekday = SPANISH_WEEKDAYS[now.weekday()]
+    date_human = f"{weekday}, {now.day} de {SPANISH_MONTHS[now.month]}"
+    return edition, greeting, date_iso, date_human
 
 
 def _first_sentence(text: str, max_len: int = 180) -> str:
@@ -161,26 +177,49 @@ def _invoke_gemini_once(
     model: str,
     prompt: str,
     timeout: float = 55.0,
+    max_retries: int = 2,
 ) -> Any:
     url = GEMINI_ENDPOINT.format(model=model)
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
-            "temperature": 0.2,
+            "temperature": 0.25,
             "responseMimeType": "application/json",
         },
     }
-    with httpx.Client(timeout=timeout) as client:
-        resp = client.post(url, params={"key": api_key}, json=payload)
-        resp.raise_for_status()
-        data = resp.json()
-
-    candidates = data.get("candidates") or []
-    if not candidates:
-        raise ValueError("Gemini no devolvió candidatos")
-    parts = (candidates[0].get("content") or {}).get("parts") or []
-    text = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
-    return json.loads(_strip_json_fences(text))
+    last_exc: Exception | None = None
+    for attempt in range(max_retries + 1):
+        try:
+            with httpx.Client(timeout=timeout) as client:
+                resp = client.post(url, params={"key": api_key}, json=payload)
+                if resp.status_code in (429, 503) and attempt < max_retries:
+                    wait_s = 6 * (attempt + 1)
+                    print(f"[INFO] Gemini HTTP {resp.status_code}, reintentando en {wait_s}s...")
+                    time.sleep(wait_s)
+                    continue
+                resp.raise_for_status()
+                data = resp.json()
+            candidates = data.get("candidates") or []
+            if not candidates:
+                raise ValueError("Gemini no devolvió candidatos")
+            parts = (candidates[0].get("content") or {}).get("parts") or []
+            text = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
+            return json.loads(_strip_json_fences(text))
+        except httpx.HTTPStatusError as exc:
+            last_exc = exc
+            if exc.response.status_code in (429, 503) and attempt < max_retries:
+                time.sleep(6 * (attempt + 1))
+                continue
+            raise
+        except Exception as exc:
+            last_exc = exc
+            if attempt < max_retries:
+                time.sleep(4)
+                continue
+            raise
+    if last_exc:
+        raise last_exc
+    raise RuntimeError("Error inesperado llamando a Gemini")
 
 
 def _call_gemini_json(
@@ -314,6 +353,10 @@ def enrich_stories_and_briefing(
         except Exception as exc:
             print(f"[WARN] Gemini batch summaries fallback ({exc})")
 
+    # Brief cooldown before Briefing call so free-tier RPM limits don't trigger 429
+    if gemini_enabled and pending_for_ai:
+        time.sleep(4)
+
     # Step 3: Build Daily Briefing (preferring Ecuador-focused top stories)
     briefing = _build_daily_briefing(
         stories=stories,
@@ -325,12 +368,35 @@ def enrich_stories_and_briefing(
     return briefing, mode_used
 
 
+def _derive_fallback_themes(stories: list[StoryCluster]) -> list[str]:
+    themes: list[str] = []
+    for s in stories:
+        label = s.category if s.geo_tag in ("Nacional", "Internacional", s.category) else f"{s.category} · {s.geo_tag}"
+        if label not in themes:
+            themes.append(label)
+        if len(themes) >= 4:
+            break
+    return themes or ["Ecuador", "Actualidad"]
+
+
+def _build_fallback_audio_script(
+    greeting: str,
+    date_human: str,
+    highlights: list[dict[str, Any]],
+) -> str:
+    lines = [f"{greeting}. Este es tu resumen de EcuadorNews para hoy, {date_human}."]
+    for idx, hl in enumerate(highlights[:5], start=1):
+        lines.append(f"Punto {idx}: {hl['title']}. {hl['takeaway']}")
+    lines.append("Eso es lo más importante en Ecuador por ahora. Puedes explorar cada historia para comparar la cobertura entre medios.")
+    return " ".join(lines)
+
+
 def _build_daily_briefing(
     stories: list[StoryCluster],
     api_key: str,
     model_holder: list[str],
 ) -> dict[str, Any]:
-    edition, date_iso, date_human = _current_edition()
+    edition, greeting, date_iso, date_human = _current_edition()
     generated_at = now_ecuador_iso()
 
     # Pick top 7 Ecuador-focused stories (fill with global top if fewer than 7)
@@ -349,6 +415,11 @@ def _build_daily_briefing(
             "story_id": s.story_id,
             "title": s.title,
             "takeaway": s.one_liner or s.extractive_summary,
+            "why_it_matters": (
+                f"Cobertura simultánea de {s.sources_count} medios en {s.category} ({s.geo_tag})."
+                if s.sources_count > 1
+                else f"Tema destacado en {s.category} reportado por {s.lead_source}."
+            ),
             "category": s.category,
             "geo_tag": s.geo_tag,
             "sources_count": s.sources_count,
@@ -361,14 +432,19 @@ def _build_daily_briefing(
     briefing: dict[str, Any] = {
         "id": f"brief_{date_iso}_{edition}",
         "edition": edition,
+        "greeting": greeting,
         "date_ec": date_iso,
+        "date_human": date_human,
         "generated_at": generated_at,
         "generated_by": "extractive",
-        "headline": f"Resumen de Ecuador — {date_human} ({edition})",
+        "reading_minutes": max(1, min(4, round(len(default_highlights) * 0.35))),
+        "headline": f"Resumen de Ecuador — {date_human}",
         "intro": (
             f"Las {len(default_highlights)} historias más relevantes del momento en Ecuador, "
             f"seleccionadas entre {sum(s.sources_count for s in chosen)} coberturas de medios nacionales y locales."
         ),
+        "key_themes": _derive_fallback_themes(chosen),
+        "audio_script": _build_fallback_audio_script(greeting, date_human, default_highlights),
         "highlights": default_highlights,
     }
 
@@ -376,12 +452,15 @@ def _build_daily_briefing(
         return briefing
 
     prompt = (
-        f"Eres editor de EcuadorNews. Redacta el Briefing Diario ({edition}, {date_human}) para leer en 1 minuto.\n"
-        "Con base estricta en estas historias principales de Ecuador, devuelve JSON con:\n"
-        '- "headline": titular corto y atractivo de la edición\n'
-        '- "intro": párrafo breve de 2 frases resumiendo el pulso del día en Ecuador\n'
-        '- "takeaways": objeto donde cada clave es el story_id y el valor es una frase editorial clara (máx. 150 caracteres)\n\n'
-        f"Historias:\n{json.dumps([{'story_id': s.story_id, 'title': s.title, 'category': s.category, 'geo_tag': s.geo_tag, 'sources_count': s.sources_count, 'one_liner': s.one_liner} for s in chosen], ensure_ascii=False)}"
+        f"Eres el editor jefe de EcuadorNews (estilo Morning Brew / Apple News+). "
+        f"Redacta el Briefing Diario ({edition}, {date_human}) para un lector en Ecuador.\n"
+        "Con base estricta en estas historias (sin inventar datos), devuelve un objeto JSON con:\n"
+        '- "headline": titular editorial atractivo y sintético del día (máx. 85 caracteres)\n'
+        '- "intro": "Pulso de Ecuador" en 2 a 3 frases claras resumiendo los grandes ejes del día\n'
+        '- "key_themes": arreglo de 3 a 4 etiquetas cortas de los temas del día (ej. "Ciberseguridad", "Movilidad Quito", "Clima & El Niño")\n'
+        '- "audio_script": guion natural hablado en español para leer en voz alta (~75 a 110 segundos, empezando con el saludo del momento del día y cubriendo las 4 o 5 noticias más importantes de forma fluida, sin viñetas ni símbolos raros)\n'
+        '- "items": objeto donde cada clave es el story_id y su valor es {"takeaway": "qué pasó en 1-2 frases directas", "why_it_matters": "por qué importa o cómo impacta a la gente en Ecuador en 1 frase clara (máx. 150 caracteres)"}\n\n'
+        f"Historias:\n{json.dumps([{'story_id': s.story_id, 'title': s.title, 'category': s.category, 'geo_tag': s.geo_tag, 'sources_count': s.sources_count, 'one_liner': s.one_liner, 'bullets': s.ai_bullets[:2]} for s in chosen], ensure_ascii=False)}"
     )
 
     try:
@@ -391,12 +470,24 @@ def _build_daily_briefing(
                 briefing["headline"] = str(res["headline"]).strip()
             if res.get("intro"):
                 briefing["intro"] = str(res["intro"]).strip()
-            takeaways = res.get("takeaways") or {}
-            if isinstance(takeaways, dict):
+            themes = res.get("key_themes")
+            if isinstance(themes, list):
+                clean_themes = [str(t).strip() for t in themes if str(t).strip()][:4]
+                if clean_themes:
+                    briefing["key_themes"] = clean_themes
+            if res.get("audio_script"):
+                briefing["audio_script"] = str(res["audio_script"]).strip()
+            items = res.get("items") or res.get("takeaways") or {}
+            if isinstance(items, dict):
                 for hl in briefing["highlights"]:
-                    custom = takeaways.get(hl["story_id"])
-                    if custom:
-                        hl["takeaway"] = str(custom).strip()
+                    entry = items.get(hl["story_id"])
+                    if isinstance(entry, dict):
+                        if entry.get("takeaway"):
+                            hl["takeaway"] = str(entry["takeaway"]).strip()
+                        if entry.get("why_it_matters"):
+                            hl["why_it_matters"] = str(entry["why_it_matters"]).strip()
+                    elif isinstance(entry, str) and entry.strip():
+                        hl["takeaway"] = entry.strip()
             briefing["generated_by"] = "gemini"
     except Exception as exc:
         print(f"[WARN] Gemini briefing fallback ({exc})")
