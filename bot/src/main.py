@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 
 from .clusterer import cluster_articles
@@ -17,6 +18,7 @@ DEFAULT_DB = BOT_DIR / "data" / "news.db"
 DEFAULT_EXPORT = BOT_DIR / "data" / "latest_snapshot.json"
 DEFAULT_STORIES_EXPORT = BOT_DIR / "data" / "stories.json"
 DEFAULT_BRIEFING_EXPORT = BOT_DIR / "data" / "briefing.json"
+DEFAULT_SOURCES_EXPORT = BOT_DIR / "data" / "sources_status.json"
 DEFAULT_PUBLISH_DIR = REPO_DIR / "public"
 DEFAULT_ENV = BOT_DIR / ".env"
 
@@ -91,6 +93,7 @@ def main() -> int:
     inserted = 0
     skipped = 0
 
+    results = []
     if not args.skip_fetch:
         if not sources:
             print("No se encontraron fuentes habilitadas.")
@@ -157,10 +160,49 @@ def main() -> int:
     storage.export_snapshot(args.export)
     storage.export_stories(args.stories_export, stories)
     storage.export_briefing(args.briefing_export, briefing)
+
+    # Export live sources catalog + per-source status & active story counts for the iOS Fuentes tab
+    raw_sources_cfg = json.loads(args.sources.read_text(encoding="utf-8")).get("sources", [])
+    fetch_by_id = {r.source.id: r for r in results}
+    story_counts_by_source_id: dict[str, int] = {}
+    for st in stories:
+        seen_ids = {a["source_id"] for a in st.articles}
+        for sid in seen_ids:
+            story_counts_by_source_id[sid] = story_counts_by_source_id.get(sid, 0) + 1
+
+    sources_payload = {
+        "generated_at": now_ecuador_iso(),
+        "total_sources": len(raw_sources_cfg),
+        "enabled_sources": sum(1 for s in raw_sources_cfg if s.get("enabled", True)),
+        "sources": [
+            {
+                "id": s["id"],
+                "name": s["name"],
+                "url": s["url"],
+                "type": s.get("type", "rss"),
+                "region": s.get("region", "Nacional"),
+                "priority": int(s.get("priority", 5)),
+                "enabled": bool(s.get("enabled", True)),
+                "ok": fetch_by_id[s["id"]].ok if s["id"] in fetch_by_id else True,
+                "articles_fetched": len(fetch_by_id[s["id"]].articles) if s["id"] in fetch_by_id else 0,
+                "stories_count": story_counts_by_source_id.get(s["id"], 0),
+                "elapsed_ms": fetch_by_id[s["id"]].elapsed_ms if s["id"] in fetch_by_id else 0,
+                "error": fetch_by_id[s["id"]].error if s["id"] in fetch_by_id else None,
+            }
+            for s in raw_sources_cfg
+        ],
+    }
+    DEFAULT_SOURCES_EXPORT.parent.mkdir(parents=True, exist_ok=True)
+    DEFAULT_SOURCES_EXPORT.write_text(
+        json.dumps(sources_payload, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
     published_path = publish_static_feed(
         stories_json_path=args.stories_export,
         briefing_json_path=args.briefing_export,
         publish_dir=args.publish_dir,
+        sources_json_path=DEFAULT_SOURCES_EXPORT,
         meta_extra={
             "sources_ok": sources_ok,
             "sources_failed": sources_failed,
@@ -172,6 +214,7 @@ def main() -> int:
     breaking = [s for s in stories if s.is_breaking]
 
     print("\n--- Resumen del pipeline ---")
+    results = []
     if not args.skip_fetch:
         print(f"Fuentes OK:          {sources_ok}/{sources_ok + sources_failed}")
         print(f"Nuevas guardadas:    {inserted} (duplicadas omitidas: {skipped})")

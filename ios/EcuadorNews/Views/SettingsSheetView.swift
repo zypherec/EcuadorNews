@@ -5,6 +5,7 @@ struct SettingsSheetView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var draftURL: String = ""
+    @State private var showGitHubTokenSheet = false
 
     var body: some View {
         NavigationStack {
@@ -26,9 +27,19 @@ struct SettingsSheetView: View {
                     .foregroundStyle(.secondary)
                 }
 
+                Section("Automatización de Fuentes (GitHub)") {
+                    LabeledContent("Repositorio", value: store.githubRepo)
+                    LabeledContent("Token GitHub", value: store.hasGitHubToken ? "Conectado (Keychain)" : "No configurado")
+                    Button(store.hasGitHubToken ? "Actualizar o desconectar token" : "Conectar token de GitHub") {
+                        showGitHubTokenSheet = true
+                    }
+                    .foregroundStyle(EditorialTheme.crimson)
+                }
+
                 Section("Estado actual") {
                     LabeledContent("Origen activo", value: store.lastOrigin)
                     LabeledContent("Historias cargadas", value: "\(store.stories.count)")
+                    LabeledContent("Fuentes activas", value: "\(store.sources.filter(\.enabled).count)/\(store.sources.count)")
                     if !store.generatedAtLabel.isEmpty {
                         LabeledContent("Última edición", value: store.generatedAtLabel)
                     }
@@ -70,6 +81,9 @@ struct SettingsSheetView: View {
             }
             .onAppear {
                 draftURL = store.feedBaseURL
+            }
+            .sheet(isPresented: $showGitHubTokenSheet) {
+                GitHubTokenSheetView()
             }
         }
     }

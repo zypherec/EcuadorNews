@@ -36,9 +36,9 @@ struct RootAdaptiveView: View {
                 }
             }
 
-            Tab(AppTab.saved.rawValue, systemImage: AppTab.saved.systemImage, value: AppTab.saved) {
+            Tab(AppTab.sources.rawValue, systemImage: AppTab.sources.systemImage, value: AppTab.sources) {
                 adaptiveSplitContainer {
-                    SavedStoriesView(
+                    SourcesView(
                         isSplitMode: isUnfolded,
                         onSelectStory: handleSelectStory
                     )

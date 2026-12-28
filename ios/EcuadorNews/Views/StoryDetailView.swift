@@ -1,4 +1,3 @@
-import SwiftData
 import SwiftUI
 
 struct StoryDetailView: View {
@@ -7,15 +6,7 @@ struct StoryDetailView: View {
     var isFocusReading: Bool = false
     var onToggleFocusReading: (() -> Void)? = nil
 
-    @Environment(NewsStore.self) private var store
-    @Environment(\.modelContext) private var modelContext
-    @Query private var savedRecords: [SavedStoryRecord]
-
     @State private var readerURL: URL?
-
-    private var isSaved: Bool {
-        savedRecords.contains(where: { $0.storyId == story.storyId })
-    }
 
     var body: some View {
         ScrollView {
@@ -57,17 +48,6 @@ struct StoryDetailView: View {
                                 }
                                 .buttonStyle(.plain)
                             }
-
-                            Button {
-                                store.toggleBookmark(story: story, in: modelContext, existingRecords: savedRecords)
-                            } label: {
-                                Image(systemName: isSaved ? "bookmark.fill" : "bookmark")
-                                    .font(.system(size: 13, weight: .semibold))
-                                    .foregroundStyle(isSaved ? EditorialTheme.crimson : .primary)
-                                    .frame(width: 32, height: 32)
-                                    .background(EditorialTheme.pageBackground, in: Circle())
-                            }
-                            .buttonStyle(.plain)
 
                             if let url = story.resolvedLeadURL {
                                 ShareLink(item: url, subject: Text(story.title)) {

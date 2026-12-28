@@ -1,10 +1,7 @@
-import SwiftData
 import SwiftUI
 
 struct TodayFeedView: View {
     @Environment(NewsStore.self) private var store
-    @Environment(\.modelContext) private var modelContext
-    @Query private var savedRecords: [SavedStoryRecord]
 
     let isSplitMode: Bool
     let onSelectStory: (Story) -> Void
@@ -193,34 +190,24 @@ struct TodayFeedView: View {
                 .padding(.top, 2)
 
                 if let hero = stories.first {
-                    let heroSaved = savedRecords.contains(where: { $0.storyId == hero.storyId })
                     Button {
                         onSelectStory(hero)
                     } label: {
                         HeroStoryCard(
                             story: hero,
                             isSelected: isSplitMode && store.selectedStory?.storyId == hero.storyId,
-                            isSaved: heroSaved,
-                            onToggleSave: {
-                                store.toggleBookmark(story: hero, in: modelContext, existingRecords: savedRecords)
-                            },
                             isSplitMode: isSplitMode
                         )
                     }
                     .buttonStyle(.plain)
 
                     ForEach(Array(stories.dropFirst())) { story in
-                        let isSaved = savedRecords.contains(where: { $0.storyId == story.storyId })
                         Button {
                             onSelectStory(story)
                         } label: {
                             VisualStoryRowCard(
                                 story: story,
-                                isSelected: isSplitMode && store.selectedStory?.storyId == story.storyId,
-                                isSaved: isSaved,
-                                onToggleSave: {
-                                    store.toggleBookmark(story: story, in: modelContext, existingRecords: savedRecords)
-                                }
+                                isSelected: isSplitMode && store.selectedStory?.storyId == story.storyId
                             )
                         }
                         .buttonStyle(.plain)

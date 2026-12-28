@@ -3,9 +3,6 @@ import SwiftUI
 struct HeroStoryCard: View {
     let story: Story
     let isSelected: Bool
-    let isSaved: Bool
-    let onToggleSave: () -> Void
-
     let isSplitMode: Bool
 
     private var cardHeight: CGFloat {
@@ -49,15 +46,6 @@ struct HeroStoryCard: View {
                         .background(.ultraThinMaterial, in: Capsule())
 
                     Spacer()
-
-                    Button(action: onToggleSave) {
-                        Image(systemName: isSaved ? "bookmark.fill" : "bookmark")
-                            .font(.system(size: 13, weight: .semibold))
-                            .foregroundStyle(isSaved ? EditorialTheme.crimson : .white)
-                            .frame(width: 32, height: 32)
-                            .background(.ultraThinMaterial, in: Circle())
-                    }
-                    .buttonStyle(.plain)
                 }
 
                 Spacer()

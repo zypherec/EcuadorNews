@@ -3,8 +3,6 @@ import SwiftUI
 struct VisualStoryRowCard: View {
     let story: Story
     let isSelected: Bool
-    let isSaved: Bool
-    let onToggleSave: () -> Void
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
@@ -46,21 +44,9 @@ struct VisualStoryRowCard: View {
                 .font(.caption2)
             }
 
-            ZStack(alignment: .bottomTrailing) {
-                StoryArtworkView(imageURL: story.resolvedImageURL, category: story.category)
-                    .frame(width: 88, height: 88)
-                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-
-                Button(action: onToggleSave) {
-                    Image(systemName: isSaved ? "bookmark.fill" : "bookmark")
-                        .font(.system(size: 11, weight: .bold))
-                        .foregroundStyle(isSaved ? EditorialTheme.crimson : .white)
-                        .frame(width: 26, height: 26)
-                        .background(.ultraThinMaterial, in: Circle())
-                }
-                .buttonStyle(.plain)
-                .padding(5)
-            }
+            StoryArtworkView(imageURL: story.resolvedImageURL, category: story.category)
+                .frame(width: 88, height: 88)
+                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
         .padding(13)
         .background(EditorialTheme.cardSurface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))

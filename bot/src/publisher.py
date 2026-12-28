@@ -12,6 +12,7 @@ def publish_static_feed(
     stories_json_path: Path,
     briefing_json_path: Path,
     publish_dir: Path,
+    sources_json_path: Path | None = None,
     meta_extra: dict[str, Any] | None = None,
 ) -> Path:
     """Build a self-contained static directory ready for GitHub Pages or local HTTP."""
@@ -21,6 +22,8 @@ def publish_static_feed(
     dst_briefing = publish_dir / "briefing.json"
     shutil.copy2(stories_json_path, dst_stories)
     shutil.copy2(briefing_json_path, dst_briefing)
+    if sources_json_path and sources_json_path.exists():
+        shutil.copy2(sources_json_path, publish_dir / "sources.json")
 
     stories_data = json.loads(dst_stories.read_text(encoding="utf-8"))
     briefing_data = json.loads(dst_briefing.read_text(encoding="utf-8"))
@@ -37,6 +40,7 @@ def publish_static_feed(
         "endpoints": {
             "stories": "stories.json",
             "briefing": "briefing.json",
+            "sources": "sources.json",
             "meta": "meta.json",
         },
     }

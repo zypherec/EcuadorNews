@@ -1,11 +1,10 @@
 import Foundation
 import Observation
-import SwiftData
 
 enum AppTab: String, CaseIterable, Identifiable, Hashable {
     case today = "Portada"
     case briefing = "Briefing"
-    case saved = "Guardados"
+    case sources = "Fuentes"
 
     var id: String { rawValue }
 
@@ -13,7 +12,7 @@ enum AppTab: String, CaseIterable, Identifiable, Hashable {
         switch self {
         case .today: return "newspaper.fill"
         case .briefing: return "sparkles"
-        case .saved: return "bookmark.fill"
+        case .sources: return "dot.radiowaves.left.and.right"
         }
     }
 }
@@ -24,9 +23,13 @@ final class NewsStore {
     static let defaultCloudBaseURL = "https://zypherec.github.io/EcuadorNews"
     static let defaultLocalBaseURL = "http://127.0.0.1:8787"
     private static let baseURLKey = "EcuadorNews.feedBaseURL"
+    private static let githubRepoKey = "EcuadorNews.githubRepo"
+    private static let githubTokenAccount = "github_pat"
 
     var stories: [Story] = []
     var briefing: DailyBriefing?
+    var sources: [NewsSourceStatus] = []
+
     var selectedTab: AppTab = .today
     var selectedCategory: String = "Todas"
     var searchText: String = ""
@@ -35,7 +38,10 @@ final class NewsStore {
     var selectedStoryID: String?
 
     var isLoading: Bool = false
+    var isSyncingSources: Bool = false
     var statusMessage: String?
+    var sourcesSyncBanner: String?
+    var sourcesSyncError: String?
     var lastOrigin: String = "Cargando..."
     var generatedAtLabel: String = ""
 
@@ -45,13 +51,26 @@ final class NewsStore {
         }
     }
 
+    var githubRepo: String {
+        didSet {
+            UserDefaults.standard.set(githubRepo, forKey: Self.githubRepoKey)
+        }
+    }
+
+    var hasGitHubToken: Bool = false
+
     private let service = NewsService()
+    private let githubSync = GitHubSourcesSyncService()
 
     init() {
         let savedURL = UserDefaults.standard.string(forKey: Self.baseURLKey)
         self.feedBaseURL = (savedURL?.isEmpty == false) ? savedURL! : Self.defaultCloudBaseURL
 
-        // Load instant offline/bundled snapshot on startup so UI is never blank
+        let savedRepo = UserDefaults.standard.string(forKey: Self.githubRepoKey)
+        self.githubRepo = (savedRepo?.isEmpty == false) ? savedRepo! : GitHubSourcesSyncService.defaultRepo
+
+        self.hasGitHubToken = !(KeychainHelper.load(account: Self.githubTokenAccount) ?? "").isEmpty
+
         if let offline = Task.detached(priority: .userInitiated, operation: { [service] in
             await service.loadOfflineFallback()
         }) as Task<NewsFetchOutcome?, Never>? {
@@ -88,7 +107,6 @@ final class NewsStore {
             }
         }
 
-        // Keep Ecuador-focused news leading the "Todas" portada hero slot
         if selectedCategory == "Todas" && query.isEmpty {
             result.sort { lhs, rhs in
                 if lhs.isEcuadorFocused != rhs.isEcuadorFocused {
@@ -114,6 +132,17 @@ final class NewsStore {
         stories.first(where: { $0.storyId == id })
     }
 
+    func stories(forSource source: NewsSourceStatus) -> [Story] {
+        let targetID = source.id.lowercased()
+        let targetName = source.name.lowercased()
+        return stories.filter { story in
+            story.leadSource.lowercased() == targetName
+                || story.coverage.contains(where: {
+                    $0.sourceId.lowercased() == targetID || $0.sourceName.lowercased() == targetName
+                })
+        }
+    }
+
     func refresh() async {
         guard !isLoading else { return }
         isLoading = true
@@ -137,6 +166,33 @@ final class NewsStore {
         if let b = outcome.briefing {
             self.briefing = b
         }
+        if let s = outcome.sources {
+            self.sources = s.sources
+        } else if self.sources.isEmpty {
+            // Fallback derived from active stories if cloud hasn't published sources.json yet
+            var byName: [String: Int] = [:]
+            for st in outcome.feed.stories {
+                for cov in st.coverage {
+                    byName[cov.sourceName, default: 0] += 1
+                }
+            }
+            self.sources = byName.sorted { $0.value > $1.value }.map { name, count in
+                NewsSourceStatus(
+                    id: name.lowercased().replacingOccurrences(of: " ", with: "_"),
+                    name: name,
+                    url: "",
+                    type: "rss",
+                    region: "Ecuador",
+                    priority: 8,
+                    enabled: true,
+                    ok: true,
+                    articlesFetched: count,
+                    storiesCount: count,
+                    elapsedMs: 0,
+                    error: nil
+                )
+            }
+        }
         self.lastOrigin = outcome.originLabel
         if let dt = EditorialDateFormatter.parseISO(outcome.feed.generatedAt) {
             self.generatedAtLabel = EditorialDateFormatter.hourStringEC(from: dt)
@@ -146,15 +202,134 @@ final class NewsStore {
         }
     }
 
-    // MARK: - SwiftData Bookmarks
+    // MARK: - Automated Cloud Source Management (GitHub API + Actions)
 
-    func toggleBookmark(story: Story, in context: ModelContext, existingRecords: [SavedStoryRecord]) {
-        if let existing = existingRecords.first(where: { $0.storyId == story.storyId }) {
-            context.delete(existing)
-        } else if let encoded = try? JSONEncoder().encode(story) {
-            let record = SavedStoryRecord(story: story, encodedData: encoded)
-            context.insert(record)
+    func saveGitHubToken(_ token: String) {
+        let trimmed = token.trimmingCharacters(in: .whitespacesAndNewlines)
+        KeychainHelper.save(trimmed, account: Self.githubTokenAccount)
+        hasGitHubToken = !trimmed.isEmpty
+        sourcesSyncError = nil
+    }
+
+    func clearGitHubToken() {
+        KeychainHelper.delete(account: Self.githubTokenAccount)
+        hasGitHubToken = false
+    }
+
+    private func currentToken() -> String {
+        KeychainHelper.load(account: Self.githubTokenAccount) ?? ""
+    }
+
+    func addCloudSource(name: String, rawInput: String, region: String, mode: SourceInputMode) async -> Bool {
+        sourcesSyncError = nil
+        sourcesSyncBanner = nil
+        isSyncingSources = true
+        defer { isSyncingSources = false }
+
+        do {
+            let newItem = try GitHubSourcesSyncService.buildSourceItem(
+                name: name,
+                rawInput: rawInput,
+                region: region,
+                mode: mode
+            )
+            let updated = try await githubSync.addSource(newItem, repo: githubRepo, token: currentToken())
+            mergeUpdatedCloudSources(updated)
+            sourcesSyncBanner = "'\(newItem.name)' guardada en GitHub y bot actualizado en la nube (~40 s)."
+            return true
+        } catch {
+            sourcesSyncError = error.localizedDescription
+            return false
         }
-        try? context.save()
+    }
+
+    func toggleCloudSource(_ source: NewsSourceStatus, enabled: Bool) async {
+        sourcesSyncError = nil
+        sourcesSyncBanner = nil
+        isSyncingSources = true
+        defer { isSyncingSources = false }
+
+        do {
+            let updated = try await githubSync.setSourceEnabled(
+                sourceID: source.id,
+                enabled: enabled,
+                repo: githubRepo,
+                token: currentToken()
+            )
+            mergeUpdatedCloudSources(updated)
+            sourcesSyncBanner = "'\(source.name)' \(enabled ? "activada" : "pausada") en el bot de la nube (~40 s)."
+        } catch {
+            sourcesSyncError = error.localizedDescription
+        }
+    }
+
+    func deleteCloudSource(_ source: NewsSourceStatus) async {
+        sourcesSyncError = nil
+        sourcesSyncBanner = nil
+        isSyncingSources = true
+        defer { isSyncingSources = false }
+
+        do {
+            let updated = try await githubSync.deleteSource(
+                sourceID: source.id,
+                repo: githubRepo,
+                token: currentToken()
+            )
+            mergeUpdatedCloudSources(updated)
+            sourcesSyncBanner = "'\(source.name)' eliminada del bot en la nube."
+        } catch {
+            sourcesSyncError = error.localizedDescription
+        }
+    }
+
+    func triggerCloudBotNow() async {
+        sourcesSyncError = nil
+        sourcesSyncBanner = nil
+        isSyncingSources = true
+        defer { isSyncingSources = false }
+
+        do {
+            try await githubSync.triggerWorkflow(repo: githubRepo, token: currentToken())
+            sourcesSyncBanner = "Bot disparado en GitHub Actions. En ~40 s desliza para refrescar."
+        } catch {
+            sourcesSyncError = error.localizedDescription
+        }
+    }
+
+    private func mergeUpdatedCloudSources(_ updated: [GitHubSourceConfigItem]) {
+        let existingByID = Dictionary(uniqueKeysWithValues: sources.map { ($0.id, $0) })
+        self.sources = updated.map { cfg in
+            if let old = existingByID[cfg.id] {
+                return NewsSourceStatus(
+                    id: cfg.id,
+                    name: cfg.name,
+                    url: cfg.url,
+                    type: cfg.type,
+                    region: cfg.region,
+                    priority: cfg.priority,
+                    enabled: cfg.enabled,
+                    ok: old.ok,
+                    articlesFetched: old.articlesFetched,
+                    storiesCount: old.storiesCount,
+                    elapsedMs: old.elapsedMs,
+                    error: old.error
+                )
+            } else {
+                return NewsSourceStatus(
+                    id: cfg.id,
+                    name: cfg.name,
+                    url: cfg.url,
+                    type: cfg.type,
+                    region: cfg.region,
+                    priority: cfg.priority,
+                    enabled: cfg.enabled,
+                    ok: true,
+                    articlesFetched: 0,
+                    storiesCount: 0,
+                    elapsedMs: 0,
+                    error: nil
+                )
+            }
+        }
     }
 }

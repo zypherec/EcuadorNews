@@ -91,6 +91,14 @@ def create_handler(public_dir: Path):
                     self._send_json(briefing)
                 return
 
+            if path in ("/sources.json", "/api/sources"):
+                sources = self._read_json_file("sources.json")
+                if sources is None:
+                    self._send_json({"error": "sources.json no encontrado"}, status=HTTPStatus.NOT_FOUND)
+                else:
+                    self._send_json(sources)
+                return
+
             if path in ("/stories.json", "/api/stories"):
                 data = self._read_json_file("stories.json")
                 if data is None:

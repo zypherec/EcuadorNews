@@ -246,6 +246,65 @@ struct BriefingHighlight: Codable, Identifiable, Hashable, Sendable {
     }
 }
 
+// MARK: - Live Sources Catalog Contract (matches bot/public/sources.json)
+
+struct SourcesFeedResponse: Codable, Sendable {
+    let generatedAt: String
+    let totalSources: Int
+    let enabledSources: Int
+    let sources: [NewsSourceStatus]
+
+    enum CodingKeys: String, CodingKey {
+        case generatedAt = "generated_at"
+        case totalSources = "total_sources"
+        case enabledSources = "enabled_sources"
+        case sources
+    }
+}
+
+struct NewsSourceStatus: Codable, Identifiable, Hashable, Sendable {
+    let id: String
+    let name: String
+    let url: String
+    let type: String
+    let region: String
+    let priority: Int
+    var enabled: Bool
+    let ok: Bool
+    let articlesFetched: Int
+    let storiesCount: Int
+    let elapsedMs: Int
+    let error: String?
+
+    var typeBadge: String {
+        type == "rss" ? "RSS directo" : "Google News"
+    }
+
+    var cleanDomain: String {
+        if type == "google_news", let range = url.range(of: "site:") {
+            let after = url[range.upperBound...]
+            let domain = after.prefix { $0 != "+" && $0 != "&" && $0 != " " }
+            if !domain.isEmpty { return String(domain) }
+        }
+        return URL(string: url)?.host?.replacingOccurrences(of: "www.", with: "") ?? url
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case name
+        case url
+        case type
+        case region
+        case priority
+        case enabled
+        case ok
+        case articlesFetched = "articles_fetched"
+        case storiesCount = "stories_count"
+        case elapsedMs = "elapsed_ms"
+        case error
+    }
+}
+
 // MARK: - Date Formatting (Ecuador Timezone)
 
 enum EditorialDateFormatter {

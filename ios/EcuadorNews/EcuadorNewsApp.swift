@@ -1,4 +1,3 @@
-import SwiftData
 import SwiftUI
 
 @main
@@ -13,6 +12,5 @@ struct EcuadorNewsApp: App {
                     await store.refresh()
                 }
         }
-        .modelContainer(for: SavedStoryRecord.self)
     }
 }

@@ -17,6 +17,7 @@ enum FeedSourceMode: String, CaseIterable, Identifiable {
 struct NewsFetchOutcome: Sendable {
     let feed: StoriesFeedResponse
     let briefing: DailyBriefing?
+    let sources: SourcesFeedResponse?
     let originLabel: String
 }
 
@@ -38,18 +39,21 @@ actor NewsService {
 
     private var cachedStoriesURL: URL { cacheDirectory.appendingPathComponent("stories.json") }
     private var cachedBriefingURL: URL { cacheDirectory.appendingPathComponent("briefing.json") }
+    private var cachedSourcesURL: URL { cacheDirectory.appendingPathComponent("sources.json") }
 
     func fetchLive(baseURLString: String) async throws -> NewsFetchOutcome {
         let normalizedBase = baseURLString.trimmingCharacters(in: .whitespacesAndNewlines)
             .trimmingCharacters(in: CharacterSet(charactersIn: "/"))
 
         guard let storiesURL = URL(string: "\(normalizedBase)/stories.json"),
-              let briefingURL = URL(string: "\(normalizedBase)/briefing.json") else {
+              let briefingURL = URL(string: "\(normalizedBase)/briefing.json"),
+              let sourcesURL = URL(string: "\(normalizedBase)/sources.json") else {
             throw URLError(.badURL)
         }
 
         async let storiesResult = session.data(from: storiesURL)
         async let briefingResult = try? session.data(from: briefingURL)
+        async let sourcesResult = try? session.data(from: sourcesURL)
 
         let (storiesData, storiesResp) = try await storiesResult
         if let http = storiesResp as? HTTPURLResponse, !(200...299).contains(http.statusCode) {
@@ -69,9 +73,19 @@ actor NewsService {
             try? briefingData.write(to: cachedBriefingURL, options: .atomic)
         }
 
+        var sources: SourcesFeedResponse?
+        if let (sourcesData, sourcesResp) = await sourcesResult,
+           let http = sourcesResp as? HTTPURLResponse,
+           (200...299).contains(http.statusCode),
+           let decoded = try? decoder.decode(SourcesFeedResponse.self, from: sourcesData) {
+            sources = decoded
+            try? sourcesData.write(to: cachedSourcesURL, options: .atomic)
+        }
+
         return NewsFetchOutcome(
             feed: feed,
             briefing: briefing,
+            sources: sources,
             originLabel: storiesURL.host ?? "Servidor"
         )
     }
@@ -84,7 +98,10 @@ actor NewsService {
            let feed = try? decoder.decode(StoriesFeedResponse.self, from: storiesData) {
             let briefing = (try? Data(contentsOf: cachedBriefingURL))
                 .flatMap { try? decoder.decode(DailyBriefing.self, from: $0) }
-            return NewsFetchOutcome(feed: feed, briefing: briefing, originLabel: "Caché offline")
+            let sources = (try? Data(contentsOf: cachedSourcesURL))
+                .flatMap { try? decoder.decode(SourcesFeedResponse.self, from: $0) }
+                ?? loadBundledSources(decoder: decoder)
+            return NewsFetchOutcome(feed: feed, briefing: briefing, sources: sources, originLabel: "Caché offline")
         }
 
         // 2. Fall back to bundled real snapshot so first launch is instant & rich
@@ -94,9 +111,16 @@ actor NewsService {
             let briefing = Bundle.main.url(forResource: "seed_briefing", withExtension: "json")
                 .flatMap { try? Data(contentsOf: $0) }
                 .flatMap { try? decoder.decode(DailyBriefing.self, from: $0) }
-            return NewsFetchOutcome(feed: feed, briefing: briefing, originLabel: "Edición precargada")
+            let sources = loadBundledSources(decoder: decoder)
+            return NewsFetchOutcome(feed: feed, briefing: briefing, sources: sources, originLabel: "Edición precargada")
         }
 
         return nil
+    }
+
+    private func loadBundledSources(decoder: JSONDecoder) -> SourcesFeedResponse? {
+        Bundle.main.url(forResource: "seed_sources", withExtension: "json")
+            .flatMap { try? Data(contentsOf: $0) }
+            .flatMap { try? decoder.decode(SourcesFeedResponse.self, from: $0) }
     }
 }
