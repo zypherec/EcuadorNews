@@ -10,15 +10,20 @@ struct SettingsSheetView: View {
         NavigationStack {
             Form {
                 Section("Fuente del Bot (JSON Feed)") {
-                    TextField("https://tu-usuario.github.io/EcuadorNews", text: $draftURL)
+                    TextField("https://zypherec.github.io/EcuadorNews", text: $draftURL)
                         .keyboardType(.URL)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
 
+                    Button("Usar nube 24/7 (GitHub Pages)") {
+                        draftURL = NewsStore.defaultCloudBaseURL
+                    }
+                    .foregroundStyle(EditorialTheme.crimson)
+
                     Button("Usar servidor local del Simulador (127.0.0.1:8787)") {
                         draftURL = NewsStore.defaultLocalBaseURL
                     }
-                    .foregroundStyle(EditorialTheme.crimson)
+                    .foregroundStyle(.secondary)
                 }
 
                 Section("Estado actual") {

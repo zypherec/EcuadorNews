@@ -21,6 +21,7 @@ enum AppTab: String, CaseIterable, Identifiable, Hashable {
 @MainActor
 @Observable
 final class NewsStore {
+    static let defaultCloudBaseURL = "https://zypherec.github.io/EcuadorNews"
     static let defaultLocalBaseURL = "http://127.0.0.1:8787"
     private static let baseURLKey = "EcuadorNews.feedBaseURL"
 
@@ -48,7 +49,7 @@ final class NewsStore {
 
     init() {
         let savedURL = UserDefaults.standard.string(forKey: Self.baseURLKey)
-        self.feedBaseURL = (savedURL?.isEmpty == false) ? savedURL! : Self.defaultLocalBaseURL
+        self.feedBaseURL = (savedURL?.isEmpty == false) ? savedURL! : Self.defaultCloudBaseURL
 
         // Load instant offline/bundled snapshot on startup so UI is never blank
         if let offline = Task.detached(priority: .userInitiated, operation: { [service] in
