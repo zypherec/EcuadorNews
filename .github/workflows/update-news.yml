@@ -47,7 +47,7 @@ jobs:
       - name: Run EcuadorNews bot
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-flash-latest' }}
         run: python3 bot/run.py --publish-dir public
 
       - name: Configure GitHub Pages

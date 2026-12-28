@@ -13,8 +13,24 @@ from .classifier import CATEGORIES
 from .clusterer import StoryCluster
 from .normalizer import ECUADOR_TZ, now_ecuador_iso
 
-DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
+DEFAULT_GEMINI_MODEL = "gemini-flash-latest"
 GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+GEMINI_LIST_MODELS_URL = "https://generativelanguage.googleapis.com/v1beta/models"
+
+_EXCLUDED_MODEL_SUBSTRINGS = (
+    "embedding",
+    "imagen",
+    "veo",
+    "tts",
+    "audio",
+    "image",
+    "live",
+    "robotics",
+    "computer-use",
+    "aqa",
+    "bisect",
+    "exp-",
+)
 
 SPANISH_MONTHS = (
     "",
@@ -97,11 +113,54 @@ def _build_extractive_summary(story: StoryCluster) -> tuple[str, list[str]]:
     return one_liner, bullets[:3]
 
 
-def _call_gemini_json(
+def _discover_flash_models(api_key: str, timeout: float = 20.0) -> list[str]:
+    """Query ListModels to find active Flash models supporting generateContent."""
+    with httpx.Client(timeout=timeout) as client:
+        resp = client.get(GEMINI_LIST_MODELS_URL, params={"key": api_key})
+        resp.raise_for_status()
+        data = resp.json()
+
+    candidates: list[str] = []
+    for m in data.get("models") or []:
+        methods = m.get("supportedGenerationMethods") or []
+        if "generateContent" not in methods:
+            continue
+        raw_name = str(m.get("name") or "")
+        model_id = raw_name.replace("models/", "", 1).strip()
+        lower = model_id.lower()
+        if not lower.startswith("gemini-"):
+            continue
+        if any(bad in lower for bad in _EXCLUDED_MODEL_SUBSTRINGS):
+            continue
+        if "flash" in lower:
+            candidates.append(model_id)
+
+    def sort_key(mid: str) -> tuple[int, int, tuple[int, ...], str]:
+        lower = mid.lower()
+        # Prefer stable GA flash-lite / flash models with highest version number
+        is_preview = 1 if ("preview" in lower or "exp" in lower) else 0
+        is_lite = 0 if "flash-lite" in lower else 1
+        nums = tuple(int(n) for n in re.findall(r"\d+", lower))
+        neg_nums = tuple(-n for n in nums)
+        return (is_preview, is_lite, neg_nums, lower)
+
+    candidates.sort(key=sort_key)
+    return candidates
+
+
+def _strip_json_fences(text: str) -> str:
+    cleaned = text.strip()
+    if cleaned.startswith("```"):
+        cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
+        cleaned = re.sub(r"\s*```$", "", cleaned)
+    return cleaned.strip()
+
+
+def _invoke_gemini_once(
     api_key: str,
     model: str,
     prompt: str,
-    timeout: float = 35.0,
+    timeout: float = 55.0,
 ) -> Any:
     url = GEMINI_ENDPOINT.format(model=model)
     payload = {
@@ -120,8 +179,36 @@ def _call_gemini_json(
     if not candidates:
         raise ValueError("Gemini no devolvió candidatos")
     parts = (candidates[0].get("content") or {}).get("parts") or []
-    text = "".join(p.get("text", "") for p in parts).strip()
-    return json.loads(text)
+    text = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
+    return json.loads(_strip_json_fences(text))
+
+
+def _call_gemini_json(
+    api_key: str,
+    model_holder: list[str],
+    prompt: str,
+    timeout: float = 55.0,
+) -> Any:
+    """Call Gemini JSON endpoint with automatic 404 model discovery fallback."""
+    current_model = model_holder[0]
+    try:
+        return _invoke_gemini_once(api_key, current_model, prompt, timeout=timeout)
+    except httpx.HTTPStatusError as exc:
+        if exc.response.status_code != 404:
+            raise
+        discovered = _discover_flash_models(api_key)
+        last_exc: Exception = exc
+        for candidate in discovered:
+            if candidate == current_model:
+                continue
+            try:
+                res = _invoke_gemini_once(api_key, candidate, prompt, timeout=timeout)
+                model_holder[0] = candidate
+                print(f"[INFO] Gemini modelo autodescubierto: {candidate}")
+                return res
+            except Exception as inner_exc:
+                last_exc = inner_exc
+        raise last_exc
 
 
 def enrich_stories_and_briefing(
@@ -140,6 +227,7 @@ def enrich_stories_and_briefing(
 
     api_key = (os.environ.get("GEMINI_API_KEY") or "").strip()
     model = (os.environ.get("GEMINI_MODEL") or DEFAULT_GEMINI_MODEL).strip()
+    model_holder = [model]
     gemini_enabled = bool(use_ai and api_key)
 
     # Step 1: Apply cached Gemini summaries or extractive fallback first
@@ -201,7 +289,7 @@ def enrich_stories_and_briefing(
         )
 
         try:
-            result = _call_gemini_json(api_key, model, prompt)
+            result = _call_gemini_json(api_key, model_holder, prompt)
             items = result.get("items") if isinstance(result, dict) else result
             by_id = {
                 str(item.get("story_id")): item
@@ -230,7 +318,7 @@ def enrich_stories_and_briefing(
     briefing = _build_daily_briefing(
         stories=stories,
         api_key=api_key if gemini_enabled else "",
-        model=model,
+        model_holder=model_holder,
     )
     if briefing.get("generated_by") == "gemini":
         mode_used = "gemini"
@@ -240,7 +328,7 @@ def enrich_stories_and_briefing(
 def _build_daily_briefing(
     stories: list[StoryCluster],
     api_key: str,
-    model: str,
+    model_holder: list[str],
 ) -> dict[str, Any]:
     edition, date_iso, date_human = _current_edition()
     generated_at = now_ecuador_iso()
@@ -297,7 +385,7 @@ def _build_daily_briefing(
     )
 
     try:
-        res = _call_gemini_json(api_key, model, prompt)
+        res = _call_gemini_json(api_key, model_holder, prompt)
         if isinstance(res, dict):
             if res.get("headline"):
                 briefing["headline"] = str(res["headline"]).strip()
