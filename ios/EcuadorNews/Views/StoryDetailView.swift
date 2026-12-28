@@ -7,6 +7,10 @@ struct StoryDetailView: View {
     var onToggleFocusReading: (() -> Void)? = nil
 
     @State private var readerURL: URL?
+    @State private var showReaderControls = false
+
+    private var prefs: ReaderPreferences { ReaderPreferences.shared }
+    private var theme: ReaderPaperTheme { prefs.paperTheme }
 
     var body: some View {
         ScrollView {
@@ -31,20 +35,35 @@ struct StoryDetailView: View {
                         if story.geoTag.caseInsensitiveCompare(story.category) != .orderedSame && !story.geoTag.isEmpty {
                             Text("· \(story.geoTag)")
                                 .font(.caption.weight(.medium))
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(theme.secondaryTextColor)
                         }
 
                         Spacer(minLength: 4)
 
-                        // Explicit glass action buttons (always visible on 7.6" unfolded alongside iOS 27 vertical rail)
+                        // Explicit action buttons (aA Typography/Theme + Focus Mode + Share)
                         HStack(spacing: 6) {
+                            Button {
+                                showReaderControls.toggle()
+                            } label: {
+                                Image(systemName: "textformat.size")
+                                    .font(.system(size: 13, weight: .bold))
+                                    .foregroundStyle(theme == .sepia || prefs.fontStep != 1 ? EditorialTheme.crimson : theme.primaryTextColor)
+                                    .frame(width: 32, height: 32)
+                                    .background(theme.subtleSurfaceColor, in: Circle())
+                            }
+                            .buttonStyle(.plain)
+                            .popover(isPresented: $showReaderControls, arrowEdge: .top) {
+                                ReaderControlsPopover()
+                                    .presentationCompactAdaptation(.popover)
+                            }
+
                             if let onToggleFocusReading {
                                 Button(action: onToggleFocusReading) {
                                     Image(systemName: isFocusReading ? "rectangle.split.2x1" : "arrow.up.left.and.arrow.down.right")
                                         .font(.system(size: 13, weight: .semibold))
-                                        .foregroundStyle(.primary)
+                                        .foregroundStyle(theme.primaryTextColor)
                                         .frame(width: 32, height: 32)
-                                        .background(EditorialTheme.pageBackground, in: Circle())
+                                        .background(theme.subtleSurfaceColor, in: Circle())
                                 }
                                 .buttonStyle(.plain)
                             }
@@ -53,9 +72,9 @@ struct StoryDetailView: View {
                                 ShareLink(item: url, subject: Text(story.title)) {
                                     Image(systemName: "square.and.arrow.up")
                                         .font(.system(size: 13, weight: .semibold))
-                                        .foregroundStyle(.primary)
+                                        .foregroundStyle(theme.primaryTextColor)
                                         .frame(width: 32, height: 32)
-                                        .background(EditorialTheme.pageBackground, in: Circle())
+                                        .background(theme.subtleSurfaceColor, in: Circle())
                                 }
                                 .buttonStyle(.plain)
                             }
@@ -63,29 +82,29 @@ struct StoryDetailView: View {
                     }
 
                     Text(story.title)
-                        .font(EditorialTheme.serifTitle(isUnfoldedSplit && !isFocusReading ? 23 : 26, weight: .bold))
-                        .foregroundStyle(.primary)
+                        .font(prefs.headlineFont(base: isUnfoldedSplit && !isFocusReading ? 23 : 26))
+                        .foregroundStyle(theme.primaryTextColor)
                         .fixedSize(horizontal: false, vertical: true)
 
                     if !story.oneLiner.isEmpty && story.oneLiner != story.title {
                         Text(story.oneLiner)
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .font(prefs.bodyFont(base: 15))
+                            .foregroundStyle(theme.secondaryTextColor)
                             .lineSpacing(3)
                     }
 
                     HStack(spacing: 8) {
                         PublisherMasthead(sourceName: story.leadSource, fontSize: 12)
                         Text("·")
-                            .foregroundStyle(.tertiary)
+                            .foregroundStyle(theme.secondaryTextColor.opacity(0.6))
                         Text(story.relativeTimeText)
                             .font(.caption2.weight(.medium))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(theme.secondaryTextColor)
                         Text("·")
-                            .foregroundStyle(.tertiary)
+                            .foregroundStyle(theme.secondaryTextColor.opacity(0.6))
                         Text("Score \(Int(story.importanceScore))/100")
                             .font(.caption2.weight(.semibold))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(theme.secondaryTextColor)
                     }
                     .padding(.top, 2)
                 }
@@ -122,7 +141,7 @@ struct StoryDetailView: View {
                             Spacer()
                             Text(story.summarySource == "gemini" ? "Gemini IA" : "Automático")
                                 .font(.caption2.weight(.semibold))
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(theme.secondaryTextColor)
                         }
 
                         VStack(alignment: .leading, spacing: 10) {
@@ -131,11 +150,11 @@ struct StoryDetailView: View {
                                     Circle()
                                         .fill(EditorialTheme.crimson)
                                         .frame(width: 6, height: 6)
-                                        .padding(.top, 6)
+                                        .padding(.top, 7)
                                     Text(bullet)
-                                        .font(.subheadline)
-                                        .foregroundStyle(.primary)
-                                        .lineSpacing(2)
+                                        .font(prefs.bodyFont(base: 15))
+                                        .foregroundStyle(theme.primaryTextColor)
+                                        .lineSpacing(3)
                                 }
                             }
                         }
@@ -144,9 +163,9 @@ struct StoryDetailView: View {
                     .background(
                         LinearGradient(
                             colors: [
-                                EditorialTheme.crimson.opacity(0.08),
-                                Color.indigo.opacity(0.07),
-                                Color.cyan.opacity(0.06),
+                                EditorialTheme.crimson.opacity(theme == .dark ? 0.14 : 0.08),
+                                Color.indigo.opacity(theme == .dark ? 0.12 : 0.06),
+                                Color.cyan.opacity(theme == .dark ? 0.08 : 0.05),
                             ],
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
@@ -155,7 +174,7 @@ struct StoryDetailView: View {
                     )
                     .overlay(
                         RoundedRectangle(cornerRadius: 20, style: .continuous)
-                            .stroke(EditorialTheme.crimson.opacity(0.18), lineWidth: 1)
+                            .stroke(EditorialTheme.crimson.opacity(0.20), lineWidth: 1)
                     )
                 }
 
@@ -170,11 +189,11 @@ struct StoryDetailView: View {
                         Text("COBERTURA COMPLETA (\(story.coverage.count))")
                             .font(.caption.weight(.heavy))
                             .tracking(0.6)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(theme.secondaryTextColor)
                         Spacer()
                         Text("Toca un medio para leer")
                             .font(.caption2)
-                            .foregroundStyle(.tertiary)
+                            .foregroundStyle(theme.secondaryTextColor.opacity(0.75))
                     }
 
                     ForEach(story.coverage) { item in
@@ -190,28 +209,28 @@ struct StoryDetailView: View {
                                         Image(systemName: "arrow.up.right")
                                     }
                                     .font(.caption2.weight(.semibold))
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(theme.secondaryTextColor)
                                 }
 
                                 Text(item.title)
-                                    .font(.subheadline.weight(.bold))
-                                    .foregroundStyle(.primary)
+                                    .font(prefs.bodyFont(base: 14.5, weight: .bold))
+                                    .foregroundStyle(theme.primaryTextColor)
                                     .multilineTextAlignment(.leading)
 
                                 if !item.summary.isEmpty {
                                     Text(item.summary)
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
+                                        .font(prefs.bodyFont(base: 12.5))
+                                        .foregroundStyle(theme.secondaryTextColor)
                                         .lineLimit(2)
                                         .multilineTextAlignment(.leading)
                                 }
                             }
                             .padding(14)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(EditorialTheme.cardSurface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .background(theme.surfaceColor, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                             .overlay(
                                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                    .stroke(Color.primary.opacity(0.06), lineWidth: 1)
+                                    .stroke(theme.primaryTextColor.opacity(0.06), lineWidth: 1)
                             )
                         }
                         .buttonStyle(.plain)
@@ -237,7 +256,8 @@ struct StoryDetailView: View {
             .padding(.horizontal, 20)
             .padding(.vertical, 16)
         }
-        .background(Color(uiColor: .systemBackground))
+        .background(theme.backgroundColor.ignoresSafeArea())
+        .preferredColorScheme(theme.preferredColorScheme)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(isUnfoldedSplit ? .hidden : .visible, for: .navigationBar)
         .sheet(item: $readerURL) { url in
@@ -256,7 +276,7 @@ struct StoryDetailView: View {
             HStack {
                 Label("Cómo lo cubre cada medio", systemImage: "point.3.connected.trianglepath.dotted")
                     .font(.footnote.weight(.bold))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(theme.primaryTextColor)
                 Spacer()
                 Text(perspectives.generatedBy == "gemini" ? "Gemini IA" : "Comparador")
                     .font(.caption2.weight(.bold))
@@ -266,7 +286,6 @@ struct StoryDetailView: View {
                     .background(EditorialTheme.crimsonSoft, in: Capsule())
             }
 
-            // Verified core fact agreed upon by all outlets
             if !perspectives.consensus.isEmpty {
                 HStack(alignment: .top, spacing: 8) {
                     Image(systemName: "checkmark.seal.fill")
@@ -277,19 +296,18 @@ struct StoryDetailView: View {
                         Text("HECHO EN COMÚN")
                             .font(.system(size: 9.5, weight: .heavy))
                             .tracking(0.6)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(theme.secondaryTextColor)
                         Text(perspectives.consensus)
-                            .font(.caption)
-                            .foregroundStyle(.primary)
+                            .font(prefs.bodyFont(base: 13))
+                            .foregroundStyle(theme.primaryTextColor)
                             .lineSpacing(2)
                     }
                 }
                 .padding(11)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Color.green.opacity(0.08), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .background(Color.green.opacity(theme == .dark ? 0.14 : 0.08), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             }
 
-            // Per-outlet distinct editorial angles
             LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
                 ForEach(perspectives.angles) { angle in
                     let matchedURL = urlForSource(named: angle.sourceName)
@@ -320,18 +338,18 @@ struct StoryDetailView: View {
                                 }
 
                                 Text(angle.focus)
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .font(prefs.bodyFont(base: 13))
+                                    .foregroundStyle(theme.secondaryTextColor)
                                     .lineSpacing(2)
                                     .multilineTextAlignment(.leading)
                             }
                         }
                         .padding(12)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(EditorialTheme.cardSurface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .background(theme.surfaceColor, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                         .overlay(
                             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                .stroke(Color.primary.opacity(0.06), lineWidth: 1)
+                                .stroke(theme.primaryTextColor.opacity(0.06), lineWidth: 1)
                         )
                     }
                     .buttonStyle(.plain)
@@ -340,7 +358,7 @@ struct StoryDetailView: View {
             }
         }
         .padding(14)
-        .background(EditorialTheme.pageBackground, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .background(theme.subtleSurfaceColor, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 
     private func urlForSource(named name: String) -> URL? {
@@ -354,6 +372,136 @@ struct StoryDetailView: View {
             return partial
         }
         return story.resolvedLeadURL
+    }
+}
+
+// MARK: - Apple Books / Safari Reader style aA Popover
+
+private struct ReaderControlsPopover: View {
+    private var prefs: ReaderPreferences { ReaderPreferences.shared }
+
+    var body: some View {
+        @Bindable var bindablePrefs = prefs
+
+        VStack(alignment: .leading, spacing: 14) {
+            // Font Size Stepper
+            VStack(alignment: .leading, spacing: 6) {
+                Text("TAMAÑO DE TEXTO")
+                    .font(.system(size: 10, weight: .heavy))
+                    .tracking(0.6)
+                    .foregroundStyle(.secondary)
+
+                HStack(spacing: 0) {
+                    Button {
+                        withAnimation(.snappy(duration: 0.15)) {
+                            bindablePrefs.fontStep = max(0, bindablePrefs.fontStep - 1)
+                        }
+                    } label: {
+                        Text("A")
+                            .font(.system(size: 13, weight: .bold))
+                            .frame(maxWidth: .infinity, minHeight: 36)
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(prefs.fontStep <= 0)
+                    .opacity(prefs.fontStep <= 0 ? 0.35 : 1)
+
+                    Divider().frame(height: 20)
+
+                    Text(prefs.fontStepLabel)
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity)
+
+                    Divider().frame(height: 20)
+
+                    Button {
+                        withAnimation(.snappy(duration: 0.15)) {
+                            bindablePrefs.fontStep = min(3, bindablePrefs.fontStep + 1)
+                        }
+                    } label: {
+                        Text("A")
+                            .font(.system(size: 19, weight: .bold))
+                            .frame(maxWidth: .infinity, minHeight: 36)
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(prefs.fontStep >= 3)
+                    .opacity(prefs.fontStep >= 3 ? 0.35 : 1)
+                }
+                .background(EditorialTheme.pageBackground, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            }
+
+            // Paper Theme Selector (Auto / Claro / Sepia / Oscuro)
+            VStack(alignment: .leading, spacing: 6) {
+                Text("FONDO DE LECTURA")
+                    .font(.system(size: 10, weight: .heavy))
+                    .tracking(0.6)
+                    .foregroundStyle(.secondary)
+
+                HStack(spacing: 10) {
+                    ForEach(ReaderPaperTheme.allCases) { option in
+                        let selected = prefs.paperTheme == option
+                        Button {
+                            withAnimation(.snappy(duration: 0.2)) {
+                                bindablePrefs.paperTheme = option
+                            }
+                        } label: {
+                            VStack(spacing: 4) {
+                                ZStack {
+                                    Circle()
+                                        .fill(option.swatchColor)
+                                        .frame(width: 36, height: 36)
+                                        .overlay(
+                                            Circle()
+                                                .stroke(selected ? EditorialTheme.crimson : Color.primary.opacity(0.18), lineWidth: selected ? 2.5 : 1)
+                                        )
+                                    if option == .automatic {
+                                        Image(systemName: "circle.lefthalf.filled")
+                                            .font(.system(size: 16))
+                                            .foregroundStyle(.primary)
+                                    } else if selected {
+                                        Image(systemName: "checkmark")
+                                            .font(.system(size: 12, weight: .bold))
+                                            .foregroundStyle(option == .dark ? .white : EditorialTheme.crimson)
+                                    }
+                                }
+                                Text(option.title)
+                                    .font(.caption2.weight(selected ? .bold : .medium))
+                                    .foregroundStyle(selected ? EditorialTheme.crimson : .secondary)
+                            }
+                            .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+
+            // Body Typography Toggle (Sans vs Editorial Serif)
+            HStack(spacing: 8) {
+                Button {
+                    withAnimation(.snappy(duration: 0.15)) { bindablePrefs.useSerifBody = false }
+                } label: {
+                    Text("Sans")
+                        .font(.system(size: 13, weight: .semibold, design: .default))
+                        .foregroundStyle(!prefs.useSerifBody ? .white : .primary)
+                        .frame(maxWidth: .infinity, minHeight: 34)
+                        .background(!prefs.useSerifBody ? EditorialTheme.crimson : EditorialTheme.pageBackground, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                }
+                .buttonStyle(.plain)
+
+                Button {
+                    withAnimation(.snappy(duration: 0.15)) { bindablePrefs.useSerifBody = true }
+                } label: {
+                    Text("Serif Editorial")
+                        .font(.system(size: 13, weight: .semibold, design: .serif))
+                        .foregroundStyle(prefs.useSerifBody ? .white : .primary)
+                        .frame(maxWidth: .infinity, minHeight: 34)
+                        .background(prefs.useSerifBody ? EditorialTheme.crimson : EditorialTheme.pageBackground, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(16)
+        .frame(width: 268)
     }
 }
 

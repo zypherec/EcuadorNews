@@ -11,11 +11,30 @@ struct SettingsSheetView: View {
         BriefingNotificationManager.shared
     }
 
+    private let ecuadorCities = ["", "Quito", "Guayaquil", "Cuenca", "Esmeraldas", "Manabí", "El Oro", "Los Ríos", "Loja", "Tungurahua", "Imbabura", "Galápagos"]
+
     var body: some View {
         @Bindable var notif = notifManager
+        @Bindable var bindableStore = store
 
         NavigationStack {
             Form {
+                // Favorite City
+                Section {
+                    Picker("Mi ciudad", selection: $bindableStore.favoriteCity) {
+                        ForEach(ecuadorCities, id: \.self) { city in
+                            Text(city.isEmpty ? "Todo Ecuador" : city).tag(city)
+                        }
+                    }
+                    .onChange(of: store.favoriteCity) { _, newCity in
+                        store.selectedRegion = newCity.isEmpty ? "Todo Ecuador" : newCity
+                    }
+                } header: {
+                    Text("Ubicación")
+                } footer: {
+                    Text("Tu ciudad aparecerá primero en el selector rápido de Portada.")
+                }
+
                 // Daily Briefing Local Notifications (cost $0, 100% on-device)
                 Section {
                     Toggle("Edición Mañana", isOn: $notif.morningEnabled)

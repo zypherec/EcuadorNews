@@ -19,7 +19,7 @@ struct TodayFeedView: View {
             LazyVStack(alignment: .leading, spacing: 14) {
                 // Apple News Today Masthead (compact top spacing, no wasted drawer gap)
                 HStack(alignment: .center, spacing: 8) {
-                    VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: 3) {
                         HStack(spacing: 0) {
                             Text("Ecuador")
                                 .font(.system(size: 29, weight: .black))
@@ -27,10 +27,48 @@ struct TodayFeedView: View {
                                 .font(.system(size: 29, weight: .black))
                                 .foregroundStyle(EditorialTheme.crimson)
                         }
-                        Text("\(EditorialDateFormatter.todayHeaderEC()) · \(store.lastOrigin)")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
+                        HStack(spacing: 6) {
+                            Text(EditorialDateFormatter.todayHeaderEC())
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.secondary)
+
+                            Text("·")
+                                .font(.caption)
+                                .foregroundStyle(.tertiary)
+
+                            Menu {
+                                ForEach(store.availableRegions, id: \.self) { region in
+                                    Button {
+                                        withAnimation(.snappy(duration: 0.2)) {
+                                            store.selectedRegion = region
+                                        }
+                                    } label: {
+                                        if store.selectedRegion == region {
+                                            Label(region, systemImage: "checkmark")
+                                        } else {
+                                            Text(region)
+                                        }
+                                    }
+                                }
+                            } label: {
+                                HStack(spacing: 3) {
+                                    Image(systemName: "mappin.and.ellipse")
+                                        .font(.system(size: 10, weight: .bold))
+                                    Text(store.selectedRegion)
+                                        .font(.caption.weight(.bold))
+                                        .lineLimit(1)
+                                    Image(systemName: "chevron.down")
+                                        .font(.system(size: 8.5, weight: .bold))
+                                }
+                                .foregroundStyle(store.selectedRegion == "Todo Ecuador" ? .secondary : EditorialTheme.crimson)
+                                .padding(.horizontal, 7)
+                                .padding(.vertical, 2.5)
+                                .background(
+                                    store.selectedRegion == "Todo Ecuador" ? EditorialTheme.cardSurface : EditorialTheme.crimsonSoft,
+                                    in: Capsule()
+                                )
+                            }
+                        }
                     }
 
                     Spacer(minLength: 4)
@@ -250,11 +288,23 @@ struct TodayFeedView: View {
                     }
                     .padding(.top, 28)
                 } else {
-                    ContentUnavailableView(
-                        "Sin resultados",
-                        systemImage: "newspaper",
-                        description: Text("No hay noticias que coincidan con el filtro actual.")
-                    )
+                    VStack(spacing: 12) {
+                        ContentUnavailableView(
+                            "Sin resultados",
+                            systemImage: "newspaper",
+                            description: Text("No hay noticias que coincidan con el filtro actual.")
+                        )
+                        if store.selectedRegion != "Todo Ecuador" || store.selectedCategory != "Todas" {
+                            Button("Ver todo Ecuador") {
+                                withAnimation(.snappy) {
+                                    store.selectedRegion = "Todo Ecuador"
+                                    store.selectedCategory = "Todas"
+                                }
+                            }
+                            .font(.subheadline.weight(.bold))
+                            .foregroundStyle(EditorialTheme.crimson)
+                        }
+                    }
                     .padding(.top, 36)
                 }
             }

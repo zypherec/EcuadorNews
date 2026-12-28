@@ -118,6 +118,24 @@
       "enabled": true
     },
     {
+      "id": "igepn_alertas",
+      "name": "IGEPN Sismos",
+      "url": "https://news.google.com/rss/search?q=(IGEPN+OR+\"Instituto+Geofísico\"+OR+sismo)+Ecuador+when:3d&hl=es-419&gl=EC&ceid=EC:es-419",
+      "type": "google_news",
+      "region": "Nacional",
+      "priority": 9,
+      "enabled": true
+    },
+    {
+      "id": "alertas_ecuador",
+      "name": "Alertas Ecuador",
+      "url": "https://news.google.com/rss/search?q=(INAMHI+OR+\"Gestión+de+Riesgos\"+OR+\"ECU+911\"+OR+\"vías+cerradas\")+Ecuador+when:2d&hl=es-419&gl=EC&ceid=EC:es-419",
+      "type": "google_news",
+      "region": "Nacional",
+      "priority": 9,
+      "enabled": true
+    },
+    {
       "id": "google_news_ec",
       "name": "Google News Ecuador",
       "url": "https://news.google.com/rss?hl=es-419&gl=EC&ceid=EC:es-419",

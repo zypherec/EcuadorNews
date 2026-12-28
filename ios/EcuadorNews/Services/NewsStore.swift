@@ -26,6 +26,7 @@ final class NewsStore {
     private static let githubRepoKey = "EcuadorNews.githubRepo"
     private static let githubTokenAccount = "github_pat"
     private static let readStoryIDsKey = "EcuadorNews.readStoryIDs"
+    private static let favoriteCityKey = "EcuadorNews.favoriteCity"
 
     var stories: [Story] = []
     var briefing: DailyBriefing?
@@ -35,7 +36,14 @@ final class NewsStore {
 
     var selectedTab: AppTab = .today
     var selectedCategory: String = "Todas"
+    var selectedRegion: String = "Todo Ecuador"
     var searchText: String = ""
+
+    var favoriteCity: String {
+        didSet {
+            UserDefaults.standard.set(favoriteCity, forKey: Self.favoriteCityKey)
+        }
+    }
 
     /// Shared selected story ID across compact (5.4") and regular (7.6") postures for seamless fold continuity.
     var selectedStoryID: String?
@@ -75,6 +83,8 @@ final class NewsStore {
         let savedRead = UserDefaults.standard.stringArray(forKey: Self.readStoryIDsKey) ?? []
         self.readStoryIDs = Set(savedRead)
 
+        self.favoriteCity = UserDefaults.standard.string(forKey: Self.favoriteCityKey) ?? ""
+
         self.hasGitHubToken = !(KeychainHelper.load(account: Self.githubTokenAccount) ?? "").isEmpty
 
         if let offline = Task.detached(priority: .userInitiated, operation: { [service] in
@@ -95,12 +105,37 @@ final class NewsStore {
         return base + dynamic.filter { present.contains($0) }
     }
 
+    var availableRegions: [String] {
+        let preferredCities = ["Quito", "Guayaquil", "Cuenca", "Esmeraldas", "Manabí", "El Oro", "Los Ríos", "Loja", "Tungurahua", "Imbabura", "Galápagos", "Amazonía"]
+        let present = Set(stories.map(\.geoTag))
+        var list = ["Todo Ecuador"]
+        if !favoriteCity.isEmpty && favoriteCity != "Todo Ecuador" {
+            list.append(favoriteCity)
+        }
+        for city in preferredCities where present.contains(city) && !list.contains(city) {
+            list.append(city)
+        }
+        if present.contains("Nacional") {
+            list.append("Nacional")
+        }
+        return list
+    }
+
     var filteredStories: [Story] {
         var result = stories
         if selectedCategory == "Última Hora" {
             result = result.filter(\.isBreaking)
         } else if selectedCategory != "Todas" {
             result = result.filter { $0.category == selectedCategory }
+        }
+
+        if selectedRegion != "Todo Ecuador" {
+            let target = selectedRegion.lowercased()
+            result = result.filter { story in
+                story.geoTag.lowercased() == target
+                    || story.title.lowercased().contains(target)
+                    || story.oneLiner.lowercased().contains(target)
+            }
         }
 
         let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
