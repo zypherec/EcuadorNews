@@ -15,23 +15,25 @@ struct SourcesView: View {
     }
 
     var body: some View {
-        ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
-                if let activeSource = selectedSource {
-                    sourceStoriesContent(for: activeSource)
-                } else {
-                    sourcesCatalogContent
+        Group {
+            if let activeSource = selectedSource {
+                sourceDetailView(for: activeSource)
+            } else {
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 14) {
+                        sourcesCatalogContent
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 28)
+                }
+                .refreshable {
+                    await store.refresh()
                 }
             }
-            .padding(.horizontal, 16)
-            .padding(.bottom, 28)
         }
         .ignoresSafeArea(edges: isSplitMode ? .trailing : [])
         .background(EditorialTheme.pageBackground)
         .toolbar(.hidden, for: .navigationBar)
-        .refreshable {
-            await store.refresh()
-        }
         .sheet(isPresented: $showAddSheet) {
             AddSourceSheetView()
         }
@@ -222,8 +224,8 @@ struct SourcesView: View {
                         PublisherMasthead(sourceName: source.name, fontSize: 12.5)
                     }
 
-                    HStack(spacing: 6) {
-                        Text(source.region)
+                    HStack(spacing: 5) {
+                        Text(source.region.replacingOccurrences(of: " / Nacional", with: ""))
                         Text("·")
                         Text(source.typeBadge)
                         if matchedCount > 0 {
@@ -298,61 +300,86 @@ struct SourcesView: View {
         }
     }
 
-    // MARK: - Filtered Stories for a Single Source
+    // MARK: - Filtered Stories for a Single Source (Sticky Header + Independent Scroll)
 
     @ViewBuilder
-    private func sourceStoriesContent(for source: NewsSourceStatus) -> some View {
+    private func sourceDetailView(for source: NewsSourceStatus) -> some View {
         let items = store.stories(forSource: source)
 
-        HStack(spacing: 10) {
-            Button {
-                withAnimation(.snappy(duration: 0.2)) {
-                    selectedSource = nil
+        VStack(spacing: 0) {
+            // Always-visible pinned header with Back button
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(spacing: 10) {
+                    Button {
+                        withAnimation(.snappy(duration: 0.2)) {
+                            selectedSource = nil
+                        }
+                    } label: {
+                        Label("Fuentes", systemImage: "chevron.left")
+                            .font(.subheadline.weight(.bold))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 13)
+                            .padding(.vertical, 7)
+                            .background(EditorialTheme.crimson, in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+
+                    Spacer()
+
+                    Text("\(items.count) noticias")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(EditorialTheme.cardSurface, in: Capsule())
                 }
-            } label: {
-                Label("Fuentes", systemImage: "chevron.left")
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(EditorialTheme.crimson)
-                    .padding(.horizontal, 11)
-                    .padding(.vertical, 6)
-                    .background(EditorialTheme.crimsonSoft, in: Capsule())
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(source.name)
+                        .font(.system(size: 24, weight: .black))
+                    Text("\(source.region.replacingOccurrences(of: " / Nacional", with: "")) · \(source.typeBadge) · \(source.cleanDomain)")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
             }
-            .buttonStyle(.plain)
+            .padding(.horizontal, 16)
+            .padding(.top, 10)
+            .padding(.bottom, 12)
+            .background(EditorialTheme.pageBackground)
 
-            Spacer()
+            Divider()
 
-            Text("\(items.count) noticias")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
-        }
-        .padding(.top, 8)
-
-        VStack(alignment: .leading, spacing: 3) {
-            Text(source.name)
-                .font(.system(size: 26, weight: .black))
-            Text("\(source.region) · \(source.typeBadge) · \(source.cleanDomain)")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-        }
-
-        if items.isEmpty {
-            ContentUnavailableView(
-                "Sin noticias recientes",
-                systemImage: "newspaper",
-                description: Text("Aún no hay historias recientes de \(source.name) en la edición actual.")
-            )
-            .padding(.top, 40)
-        } else {
-            ForEach(items) { story in
-                Button {
-                    onSelectStory(story)
-                } label: {
-                    VisualStoryRowCard(
-                        story: story,
-                        isSelected: isSplitMode && store.selectedStory?.storyId == story.storyId
-                    )
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 12) {
+                    if items.isEmpty {
+                        ContentUnavailableView(
+                            "Sin noticias recientes",
+                            systemImage: "newspaper",
+                            description: Text("Aún no hay historias recientes de \(source.name) en la edición actual.")
+                        )
+                        .padding(.top, 40)
+                    } else {
+                        ForEach(items) { story in
+                            Button {
+                                onSelectStory(story)
+                            } label: {
+                                VisualStoryRowCard(
+                                    story: story,
+                                    isSelected: isSplitMode && store.selectedStory?.storyId == story.storyId
+                                )
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
                 }
-                .buttonStyle(.plain)
+                .padding(.horizontal, 16)
+                .padding(.top, 12)
+                .padding(.bottom, 28)
+            }
+            .id(source.id)
+            .refreshable {
+                await store.refresh()
             }
         }
     }
