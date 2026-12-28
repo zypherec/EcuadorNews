@@ -70,7 +70,8 @@ class NewsStorage:
                     summary_one_liner TEXT NOT NULL DEFAULT '',
                     summary_bullets TEXT NOT NULL DEFAULT '[]',
                     summary_source TEXT NOT NULL DEFAULT 'extractive',
-                    summarized_sources_count INTEGER NOT NULL DEFAULT 0
+                    summarized_sources_count INTEGER NOT NULL DEFAULT 0,
+                    perspectives_json TEXT
                 );
 
                 CREATE INDEX IF NOT EXISTS idx_stories_importance
@@ -98,6 +99,10 @@ class NewsStorage:
                 );
                 """
             )
+            # Safe migration for existing SQLite caches in GitHub Actions
+            cols = {row["name"] for row in conn.execute("PRAGMA table_info(stories)").fetchall()}
+            if "perspectives_json" not in cols:
+                conn.execute("ALTER TABLE stories ADD COLUMN perspectives_json TEXT")
 
     def save_articles(self, articles: list[Article]) -> tuple[int, int]:
         """Insert articles deduplicating by URL and normalized title."""
@@ -155,7 +160,7 @@ class NewsStorage:
             rows = conn.execute(
                 """
                 SELECT story_id, summary_one_liner, summary_bullets,
-                       summary_source, summarized_sources_count
+                       summary_source, summarized_sources_count, perspectives_json
                 FROM stories
                 WHERE summary_source = 'gemini'
                 """
@@ -167,11 +172,16 @@ class NewsStorage:
                 bullets = json.loads(row["summary_bullets"] or "[]")
             except Exception:
                 bullets = []
+            try:
+                perspectives = json.loads(row["perspectives_json"]) if row["perspectives_json"] else None
+            except Exception:
+                perspectives = None
             cached[row["story_id"]] = {
                 "summary_one_liner": row["summary_one_liner"],
                 "summary_bullets": bullets,
                 "summary_source": row["summary_source"],
                 "summarized_sources_count": int(row["summarized_sources_count"] or 0),
+                "perspectives": perspectives,
             }
         return cached
 
@@ -186,8 +196,8 @@ class NewsStorage:
                         importance_score, is_breaking, sources_count,
                         published_at, updated_at, image_url, lead_url, lead_source,
                         summary_one_liner, summary_bullets, summary_source,
-                        summarized_sources_count
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        summarized_sources_count, perspectives_json
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         s.story_id,
@@ -207,6 +217,7 @@ class NewsStorage:
                         json.dumps(s.ai_bullets, ensure_ascii=False),
                         s.ai_summary or "extractive",
                         s.sources_count if s.ai_summary == "gemini" else 0,
+                        json.dumps(s.perspectives, ensure_ascii=False) if s.perspectives else None,
                     ),
                 )
                 for art in s.articles:
@@ -380,6 +391,7 @@ class NewsStorage:
                     "one_liner": s.one_liner or s.extractive_summary,
                     "bullets": s.ai_bullets,
                     "summary_source": s.ai_summary or "extractive",
+                    "perspectives": s.perspectives,
                     "coverage": [
                         {
                             "article_id": a["id"],

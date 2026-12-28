@@ -159,6 +159,11 @@ struct StoryDetailView: View {
                     )
                 }
 
+                // "Cómo lo cubre cada medio" — Ground News / Particle Multi-Outlet Perspectives
+                if let perspectives = story.perspectives, perspectives.angles.count >= 2 {
+                    perspectivesSection(perspectives)
+                }
+
                 // Multi-Source Coverage Comparator
                 VStack(alignment: .leading, spacing: 12) {
                     HStack {
@@ -239,6 +244,116 @@ struct StoryDetailView: View {
             SafariReaderView(url: url)
                 .ignoresSafeArea()
         }
+    }
+
+    @ViewBuilder
+    private func perspectivesSection(_ perspectives: StoryPerspectives) -> some View {
+        let columns: [GridItem] = (isUnfoldedSplit && isFocusReading)
+            ? [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)]
+            : [GridItem(.flexible())]
+
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Label("Cómo lo cubre cada medio", systemImage: "point.3.connected.trianglepath.dotted")
+                    .font(.footnote.weight(.bold))
+                    .foregroundStyle(.primary)
+                Spacer()
+                Text(perspectives.generatedBy == "gemini" ? "Gemini IA" : "Comparador")
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(EditorialTheme.crimson)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(EditorialTheme.crimsonSoft, in: Capsule())
+            }
+
+            // Verified core fact agreed upon by all outlets
+            if !perspectives.consensus.isEmpty {
+                HStack(alignment: .top, spacing: 8) {
+                    Image(systemName: "checkmark.seal.fill")
+                        .font(.caption)
+                        .foregroundStyle(.green)
+                        .padding(.top, 2)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("HECHO EN COMÚN")
+                            .font(.system(size: 9.5, weight: .heavy))
+                            .tracking(0.6)
+                            .foregroundStyle(.secondary)
+                        Text(perspectives.consensus)
+                            .font(.caption)
+                            .foregroundStyle(.primary)
+                            .lineSpacing(2)
+                    }
+                }
+                .padding(11)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.green.opacity(0.08), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            }
+
+            // Per-outlet distinct editorial angles
+            LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
+                ForEach(perspectives.angles) { angle in
+                    let matchedURL = urlForSource(named: angle.sourceName)
+                    let accent = EditorialTheme.publisherColor(for: angle.sourceName)
+
+                    Button {
+                        if let matchedURL {
+                            readerURL = matchedURL
+                        }
+                    } label: {
+                        HStack(alignment: .top, spacing: 10) {
+                            RoundedRectangle(cornerRadius: 2)
+                                .fill(accent == .primary ? EditorialTheme.crimson : accent)
+                                .frame(width: 3.5)
+
+                            VStack(alignment: .leading, spacing: 6) {
+                                HStack(spacing: 6) {
+                                    PublisherMasthead(sourceName: angle.sourceName, fontSize: 11.5)
+                                    Spacer(minLength: 4)
+                                    Text(angle.angleLabel.uppercased())
+                                        .font(.system(size: 9, weight: .heavy))
+                                        .tracking(0.4)
+                                        .foregroundStyle(EditorialTheme.crimson)
+                                        .padding(.horizontal, 7)
+                                        .padding(.vertical, 3)
+                                        .background(EditorialTheme.crimsonSoft, in: Capsule())
+                                        .lineLimit(1)
+                                }
+
+                                Text(angle.focus)
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                    .lineSpacing(2)
+                                    .multilineTextAlignment(.leading)
+                            }
+                        }
+                        .padding(12)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(EditorialTheme.cardSurface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .stroke(Color.primary.opacity(0.06), lineWidth: 1)
+                        )
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(matchedURL == nil)
+                }
+            }
+        }
+        .padding(14)
+        .background(EditorialTheme.pageBackground, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+    }
+
+    private func urlForSource(named name: String) -> URL? {
+        let lower = name.lowercased()
+        if let exact = story.coverage.first(where: { $0.sourceName.lowercased() == lower })?.resolvedURL {
+            return exact
+        }
+        if let partial = story.coverage.first(where: {
+            $0.sourceName.lowercased().contains(lower) || lower.contains($0.sourceName.lowercased())
+        })?.resolvedURL {
+            return partial
+        }
+        return story.resolvedLeadURL
     }
 }
 

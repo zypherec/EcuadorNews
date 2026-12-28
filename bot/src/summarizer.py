@@ -250,6 +250,72 @@ def _call_gemini_json(
         raise last_exc
 
 
+def _build_extractive_perspectives(story: StoryCluster) -> dict[str, Any] | None:
+    """Build a clean fallback multi-outlet angle breakdown when Gemini isn't used."""
+    if story.sources_count < 2:
+        return None
+    angles: list[dict[str, str]] = []
+    seen_sources: set[str] = set()
+    for art in story.articles:
+        src = str(art.get("source_name") or "").strip()
+        key = src.lower()
+        if not src or key in seen_sources:
+            continue
+        seen_sources.add(key)
+        snippet = _first_sentence(art.get("summary") or "", max_len=150)
+        focus = snippet if snippet else str(art.get("title") or "").strip()
+        angles.append(
+            {
+                "source_name": src,
+                "angle_label": "Enfoque editorial",
+                "focus": focus,
+            }
+        )
+        if len(angles) >= 4:
+            break
+    if len(angles) < 2:
+        return None
+    return {
+        "consensus": story.one_liner or _first_sentence(story.extractive_summary, max_len=160) or story.title,
+        "angles": angles,
+        "generated_by": "extractive",
+    }
+
+
+def _sanitize_perspectives(raw: Any, story: StoryCluster) -> dict[str, Any] | None:
+    if not isinstance(raw, dict) or story.sources_count < 2:
+        return None
+    consensus = str(raw.get("consensus") or "").strip()
+    raw_angles = raw.get("angles") or []
+    angles: list[dict[str, str]] = []
+    seen: set[str] = set()
+    if isinstance(raw_angles, list):
+        for entry in raw_angles:
+            if not isinstance(entry, dict):
+                continue
+            src = str(entry.get("source_name") or "").strip()
+            label = str(entry.get("angle_label") or "").strip()
+            focus = str(entry.get("focus") or "").strip()
+            if src and focus and src.lower() not in seen:
+                seen.add(src.lower())
+                angles.append(
+                    {
+                        "source_name": src,
+                        "angle_label": label[:32] if label else "Enfoque",
+                        "focus": focus[:220],
+                    }
+                )
+            if len(angles) >= 4:
+                break
+    if len(angles) < 2:
+        return None
+    return {
+        "consensus": consensus or (story.one_liner or story.title),
+        "angles": angles,
+        "generated_by": "gemini",
+    }
+
+
 def enrich_stories_and_briefing(
     stories: list[StoryCluster],
     cached_summaries: dict[str, dict[str, Any]],
@@ -269,24 +335,31 @@ def enrich_stories_and_briefing(
     model_holder = [model]
     gemini_enabled = bool(use_ai and api_key)
 
-    # Step 1: Apply cached Gemini summaries or extractive fallback first
+    # Step 1: Apply cached Gemini summaries + perspectives or extractive fallback first
     pending_for_ai: list[StoryCluster] = []
     for idx, story in enumerate(stories):
         cached = cached_summaries.get(story.story_id)
+        cached_persp = cached.get("perspectives") if cached else None
+        needs_persp = story.sources_count >= 2 and not (
+            isinstance(cached_persp, dict) and cached_persp.get("generated_by") == "gemini"
+        )
         if (
             cached
             and cached.get("summary_source") == "gemini"
             and cached.get("summarized_sources_count", 0) >= story.sources_count
             and cached.get("summary_one_liner")
+            and not needs_persp
         ):
             story.one_liner = cached["summary_one_liner"]
             story.ai_bullets = list(cached.get("summary_bullets") or [])
+            story.perspectives = cached_persp
             story.ai_summary = "gemini"
             continue
 
         one_liner, bullets = _build_extractive_summary(story)
         story.one_liner = one_liner
         story.ai_bullets = bullets
+        story.perspectives = _build_extractive_perspectives(story)
         story.ai_summary = "extractive"
 
         if gemini_enabled and idx < max_ai_stories:
@@ -316,13 +389,20 @@ def enrich_stories_and_briefing(
             )
 
         prompt = (
-            "Eres el editor jefe de una app de noticias de Ecuador en español (EcuadorNews). "
+            "Eres el editor jefe de una app de noticias de Ecuador en español (EcuadorNews, estilo Ground News / Particle). "
             "Recibirás un arreglo JSON de historias agrupadas de medios ecuatorianos. "
             "Para cada historia devuelve un objeto JSON con:\n"
             '- "story_id": el mismo ID recibido\n'
             '- "one_liner": resumen neutral y directo en 1 frase (máx. 140 caracteres) pensado para pantalla compacta de iPhone\n'
             '- "bullets": arreglo de 2 a 3 puntos clave concretos y verificables según los titulares/extractos (sin inventar datos)\n'
-            f'- "category": una sola categoría exacta de esta lista: {list(CATEGORIES)}\n\n'
+            f'- "category": una sola categoría exacta de esta lista: {list(CATEGORIES)}\n'
+            '- "perspectives": SOLO si la historia tiene 2 o más medios distintos en "sources", devuelve un objeto con:\n'
+            '    - "consensus": 1 frase neutral con el hecho central en el que coinciden los medios\n'
+            '    - "angles": arreglo de 2 a 4 objetos (uno por medio distinto), cada uno con:\n'
+            '        - "source_name": nombre exacto del medio\n'
+            '        - "angle_label": etiqueta editorial corta de 2-3 palabras (ej. "Impacto ciudadano", "Enfoque económico", "Versión oficial", "Riesgo fiscal", "Reporte en territorio", "Ángulo deportivo")\n'
+            '        - "focus": 1 frase clara explicando qué destaca o prioriza ese medio en su titular/extracto (sin inventar datos ni juzgar)\n'
+            '  Si solo hay 1 medio, pon "perspectives": null.\n\n'
             'Devuelve estrictamente un objeto JSON con la clave "items": [ ... ].\n\n'
             f"Historias:\n{json.dumps(batch_input, ensure_ascii=False)}"
         )
@@ -342,12 +422,15 @@ def enrich_stories_and_briefing(
                 one_liner = str(item.get("one_liner") or "").strip()
                 bullets = [str(b).strip() for b in (item.get("bullets") or []) if str(b).strip()]
                 cat = str(item.get("category") or "").strip()
+                persp = _sanitize_perspectives(item.get("perspectives"), s)
                 if one_liner:
                     s.one_liner = one_liner
                 if bullets:
                     s.ai_bullets = bullets[:3]
                 if cat in CATEGORIES:
                     s.category = cat
+                if persp:
+                    s.perspectives = persp
                 s.ai_summary = "gemini"
             mode_used = "gemini"
         except Exception as exc:

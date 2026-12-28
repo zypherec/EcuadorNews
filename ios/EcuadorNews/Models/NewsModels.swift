@@ -49,6 +49,7 @@ struct Story: Codable, Identifiable, Hashable, Sendable {
     let oneLiner: String
     let bullets: [String]
     let summarySource: String
+    let perspectives: StoryPerspectives?
     let coverage: [CoverageItem]
 
     var id: String { storyId }
@@ -97,7 +98,34 @@ struct Story: Codable, Identifiable, Hashable, Sendable {
         case oneLiner = "one_liner"
         case bullets
         case summarySource = "summary_source"
+        case perspectives
         case coverage
+    }
+}
+
+struct StoryPerspectives: Codable, Hashable, Sendable {
+    let consensus: String
+    let angles: [MediaAngle]
+    let generatedBy: String
+
+    enum CodingKeys: String, CodingKey {
+        case consensus
+        case angles
+        case generatedBy = "generated_by"
+    }
+}
+
+struct MediaAngle: Codable, Identifiable, Hashable, Sendable {
+    let sourceName: String
+    let angleLabel: String
+    let focus: String
+
+    var id: String { "\(sourceName.lowercased())_\(angleLabel.lowercased())" }
+
+    enum CodingKeys: String, CodingKey {
+        case sourceName = "source_name"
+        case angleLabel = "angle_label"
+        case focus
     }
 }
 
