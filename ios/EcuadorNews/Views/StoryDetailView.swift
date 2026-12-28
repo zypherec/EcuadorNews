@@ -178,8 +178,10 @@ struct StoryDetailView: View {
                     )
                 }
 
-                // "Cómo lo cubre cada medio" — Ground News / Particle Multi-Outlet Perspectives
-                if let perspectives = story.perspectives, perspectives.angles.count >= 2 {
+                // "Cómo lo cubre cada medio" — shown only when real Gemini IA perspectives are available
+                if let perspectives = story.perspectives,
+                   perspectives.generatedBy == "gemini",
+                   perspectives.angles.count >= 2 {
                     perspectivesSection(perspectives)
                 }
 

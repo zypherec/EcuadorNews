@@ -67,7 +67,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--max-ai-stories",
         type=int,
-        default=20,
+        default=12,
         help="Máximo de historias principales a resumir con Gemini por corrida",
     )
     parser.add_argument(

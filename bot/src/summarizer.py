@@ -184,6 +184,7 @@ def _invoke_gemini_once(
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
             "temperature": 0.25,
+            "maxOutputTokens": 8192,
             "responseMimeType": "application/json",
         },
     }
@@ -321,7 +322,7 @@ def enrich_stories_and_briefing(
     cached_summaries: dict[str, dict[str, Any]],
     env_path: Path | None = None,
     use_ai: bool = True,
-    max_ai_stories: int = 20,
+    max_ai_stories: int = 12,
 ) -> tuple[dict[str, Any], str]:
     """Attach summaries to stories (reusing cache) and build the Daily Briefing.
 
@@ -367,74 +368,80 @@ def enrich_stories_and_briefing(
 
     mode_used = "extractive"
 
-    # Step 2: Single batched Gemini call for top unsummarized stories
+    # Step 2: Compact Gemini mini-batches (6 stories each) to avoid JSON truncation & timeouts
     if gemini_enabled and pending_for_ai:
-        batch_input = []
-        for s in pending_for_ai:
-            batch_input.append(
-                {
-                    "story_id": s.story_id,
-                    "title": s.title,
-                    "category": s.category,
-                    "geo_tag": s.geo_tag,
-                    "sources": [
-                        {
-                            "source": a["source_name"],
-                            "headline": a["title"],
-                            "snippet": (a.get("summary") or "")[:240],
-                        }
-                        for a in s.articles[:5]
-                    ],
-                }
+        batch_size = 6
+        for chunk_start in range(0, len(pending_for_ai), batch_size):
+            chunk = pending_for_ai[chunk_start : chunk_start + batch_size]
+            if chunk_start > 0:
+                time.sleep(3)
+
+            batch_input = []
+            for s in chunk:
+                batch_input.append(
+                    {
+                        "story_id": s.story_id,
+                        "title": s.title,
+                        "category": s.category,
+                        "geo_tag": s.geo_tag,
+                        "sources": [
+                            {
+                                "source": a["source_name"],
+                                "headline": a["title"],
+                                "snippet": (a.get("summary") or "")[:180],
+                            }
+                            for a in s.articles[:4]
+                        ],
+                    }
+                )
+
+            prompt = (
+                "Eres el editor jefe de una app de noticias de Ecuador en español (EcuadorNews, estilo Ground News / Particle). "
+                "Recibirás un arreglo JSON de historias agrupadas de medios ecuatorianos. "
+                "Para cada historia devuelve un objeto JSON con:\n"
+                '- "story_id": el mismo ID recibido\n'
+                '- "one_liner": resumen neutral y directo en 1 frase (máx. 140 caracteres) pensado para pantalla compacta de iPhone\n'
+                '- "bullets": arreglo de 2 a 3 puntos clave concretos y verificables según los titulares/extractos (sin inventar datos)\n'
+                f'- "category": una sola categoría exacta de esta lista: {list(CATEGORIES)}\n'
+                '- "perspectives": SOLO si la historia tiene 2 o más medios distintos en "sources", devuelve un objeto con:\n'
+                '    - "consensus": 1 frase neutral con el hecho central en el que coinciden los medios\n'
+                '    - "angles": arreglo de 2 a 4 objetos (uno por medio distinto), cada uno con:\n'
+                '        - "source_name": nombre exacto del medio\n'
+                '        - "angle_label": etiqueta editorial corta y específica de 2-3 palabras (ej. "Impacto ciudadano", "Datos y cifras", "Versión oficial", "Riesgo fiscal", "En territorio", "Ángulo deportivo")\n'
+                '        - "focus": 1 frase clara explicando qué destaca o prioriza ese medio frente a los demás (sin inventar datos)\n'
+                '  Si solo hay 1 medio, pon "perspectives": null.\n\n'
+                'Devuelve estrictamente un objeto JSON con la clave "items": [ ... ].\n\n'
+                f"Historias:\n{json.dumps(batch_input, ensure_ascii=False)}"
             )
 
-        prompt = (
-            "Eres el editor jefe de una app de noticias de Ecuador en español (EcuadorNews, estilo Ground News / Particle). "
-            "Recibirás un arreglo JSON de historias agrupadas de medios ecuatorianos. "
-            "Para cada historia devuelve un objeto JSON con:\n"
-            '- "story_id": el mismo ID recibido\n'
-            '- "one_liner": resumen neutral y directo en 1 frase (máx. 140 caracteres) pensado para pantalla compacta de iPhone\n'
-            '- "bullets": arreglo de 2 a 3 puntos clave concretos y verificables según los titulares/extractos (sin inventar datos)\n'
-            f'- "category": una sola categoría exacta de esta lista: {list(CATEGORIES)}\n'
-            '- "perspectives": SOLO si la historia tiene 2 o más medios distintos en "sources", devuelve un objeto con:\n'
-            '    - "consensus": 1 frase neutral con el hecho central en el que coinciden los medios\n'
-            '    - "angles": arreglo de 2 a 4 objetos (uno por medio distinto), cada uno con:\n'
-            '        - "source_name": nombre exacto del medio\n'
-            '        - "angle_label": etiqueta editorial corta de 2-3 palabras (ej. "Impacto ciudadano", "Enfoque económico", "Versión oficial", "Riesgo fiscal", "Reporte en territorio", "Ángulo deportivo")\n'
-            '        - "focus": 1 frase clara explicando qué destaca o prioriza ese medio en su titular/extracto (sin inventar datos ni juzgar)\n'
-            '  Si solo hay 1 medio, pon "perspectives": null.\n\n'
-            'Devuelve estrictamente un objeto JSON con la clave "items": [ ... ].\n\n'
-            f"Historias:\n{json.dumps(batch_input, ensure_ascii=False)}"
-        )
-
-        try:
-            result = _call_gemini_json(api_key, model_holder, prompt)
-            items = result.get("items") if isinstance(result, dict) else result
-            by_id = {
-                str(item.get("story_id")): item
-                for item in (items or [])
-                if isinstance(item, dict) and item.get("story_id")
-            }
-            for s in pending_for_ai:
-                item = by_id.get(s.story_id)
-                if not item:
-                    continue
-                one_liner = str(item.get("one_liner") or "").strip()
-                bullets = [str(b).strip() for b in (item.get("bullets") or []) if str(b).strip()]
-                cat = str(item.get("category") or "").strip()
-                persp = _sanitize_perspectives(item.get("perspectives"), s)
-                if one_liner:
-                    s.one_liner = one_liner
-                if bullets:
-                    s.ai_bullets = bullets[:3]
-                if cat in CATEGORIES:
-                    s.category = cat
-                if persp:
-                    s.perspectives = persp
-                s.ai_summary = "gemini"
-            mode_used = "gemini"
-        except Exception as exc:
-            print(f"[WARN] Gemini batch summaries fallback ({exc})")
+            try:
+                result = _call_gemini_json(api_key, model_holder, prompt)
+                items = result.get("items") if isinstance(result, dict) else result
+                by_id = {
+                    str(item.get("story_id")): item
+                    for item in (items or [])
+                    if isinstance(item, dict) and item.get("story_id")
+                }
+                for s in chunk:
+                    item = by_id.get(s.story_id)
+                    if not item:
+                        continue
+                    one_liner = str(item.get("one_liner") or "").strip()
+                    bullets = [str(b).strip() for b in (item.get("bullets") or []) if str(b).strip()]
+                    cat = str(item.get("category") or "").strip()
+                    persp = _sanitize_perspectives(item.get("perspectives"), s)
+                    if one_liner:
+                        s.one_liner = one_liner
+                    if bullets:
+                        s.ai_bullets = bullets[:3]
+                    if cat in CATEGORIES:
+                        s.category = cat
+                    if persp:
+                        s.perspectives = persp
+                    s.ai_summary = "gemini"
+                mode_used = "gemini"
+            except Exception as exc:
+                print(f"[WARN] Gemini batch {chunk_start // batch_size + 1} fallback ({exc})")
 
     # Brief cooldown before Briefing call so free-tier RPM limits don't trigger 429
     if gemini_enabled and pending_for_ai:
