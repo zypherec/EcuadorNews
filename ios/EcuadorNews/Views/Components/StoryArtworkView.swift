@@ -23,9 +23,9 @@ struct StoryArtworkView: View {
                         HStack {
                             Spacer()
                             Image(systemName: symbolName(for: category))
-                                .font(.system(size: 40, weight: .semibold))
+                                .font(.system(size: 38, weight: .semibold))
                                 .foregroundStyle(.white.opacity(0.14))
-                                .padding(.top, 26)
+                                .padding(.top, 58)
                                 .padding(.trailing, 22)
                         }
                         Spacer()

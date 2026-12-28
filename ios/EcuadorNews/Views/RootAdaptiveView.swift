@@ -85,7 +85,7 @@ struct RootAdaptiveView: View {
                     NavigationStack {
                         primary()
                     }
-                    .ignoresSafeArea(.container, edges: .trailing)
+                    .ignoresSafeArea(edges: .trailing)
                 } secondary: {
                     NavigationStack {
                         detailPane
