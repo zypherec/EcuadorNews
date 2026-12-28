@@ -229,6 +229,7 @@ struct TodayFeedView: View {
             .padding(.horizontal, 16)
             .padding(.bottom, 28)
         }
+        .ignoresSafeArea(edges: isSplitMode ? .trailing : [])
         .background(EditorialTheme.pageBackground)
         .toolbar(.hidden, for: .navigationBar)
         .refreshable {

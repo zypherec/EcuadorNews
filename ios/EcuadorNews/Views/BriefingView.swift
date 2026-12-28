@@ -2,11 +2,17 @@ import SwiftUI
 
 struct BriefingView: View {
     @Environment(NewsStore.self) private var store
+    var isSplitMode: Bool = false
     let onSelectStory: (Story) -> Void
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
+                if isSplitMode {
+                    Text("Briefing")
+                        .font(.system(size: 29, weight: .black))
+                        .padding(.top, 4)
+                }
                 if let briefing = store.briefing {
                     // Crimson Editorial Header
                     VStack(alignment: .leading, spacing: 8) {
@@ -120,6 +126,7 @@ struct BriefingView: View {
             }
             .padding(16)
         }
+        .ignoresSafeArea(edges: isSplitMode ? .trailing : [])
         .background(EditorialTheme.pageBackground)
         .navigationTitle("Briefing")
         .refreshable {

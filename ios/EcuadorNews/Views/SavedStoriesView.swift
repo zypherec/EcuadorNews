@@ -11,7 +11,12 @@ struct SavedStoriesView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(spacing: 12) {
+            LazyVStack(alignment: .leading, spacing: 12) {
+                if isSplitMode {
+                    Text("Guardados")
+                        .font(.system(size: 29, weight: .black))
+                        .padding(.top, 4)
+                }
                 if savedRecords.isEmpty {
                     ContentUnavailableView(
                         "Sin historias guardadas",
@@ -41,6 +46,7 @@ struct SavedStoriesView: View {
             }
             .padding(16)
         }
+        .ignoresSafeArea(edges: isSplitMode ? .trailing : [])
         .background(EditorialTheme.pageBackground)
         .navigationTitle("Guardados")
     }

@@ -29,7 +29,10 @@ struct RootAdaptiveView: View {
 
             Tab(AppTab.briefing.rawValue, systemImage: AppTab.briefing.systemImage, value: AppTab.briefing) {
                 adaptiveSplitContainer {
-                    BriefingView(onSelectStory: handleSelectStory)
+                    BriefingView(
+                        isSplitMode: isUnfolded,
+                        onSelectStory: handleSelectStory
+                    )
                 }
             }
 
@@ -79,17 +82,15 @@ struct RootAdaptiveView: View {
                 }
             } else if #available(iOS 27.1, *) {
                 // Native iOS 27.1+ ArrangementView(.split) respects the iPhone Duo hinge crease automatically.
-                // Primary (left) pane ignores trailing container safe area so the iOS 27 right vertical tab bar
-                // does not create dead space next to the center hinge.
+                // Avoid wrapping panes in NavigationStack when unfolded so UIKit's UINavigationController
+                // does not inject the TabView's right-edge vertical rail safe area into the left column.
                 ArrangementView {
-                    NavigationStack {
-                        primary()
-                    }
-                    .ignoresSafeArea(edges: .trailing)
+                    primary()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .ignoresSafeArea(edges: .trailing)
                 } secondary: {
-                    NavigationStack {
-                        detailPane
-                    }
+                    detailPane
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
                 .arrangementViewStyle(.split)
             } else {
