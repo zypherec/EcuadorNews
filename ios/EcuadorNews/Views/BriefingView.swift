@@ -28,61 +28,54 @@ struct BriefingView: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                if let briefing = store.briefing {
+        Group {
+            if isSplitMode, let briefing = store.briefing {
+                // Full-height magazine cover left page for 7.6" unfolded iPhone Duo
+                VStack(alignment: .leading, spacing: 14) {
                     mastheadRow(briefing)
-                    editorialHeroCard(briefing)
+                    editorialHeroCard(briefing, fillAvailableHeight: true)
+                }
+                .padding(.horizontal, 16)
+                .padding(.bottom, 16)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            } else {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
+                        if let briefing = store.briefing {
+                            mastheadRow(briefing)
+                            editorialHeroCard(briefing, fillAvailableHeight: false)
 
-                    if isSplitMode {
-                        // Clean subtle cue on 7.6" left pane (all executive blocks live on the right pane!)
-                        HStack(spacing: 10) {
-                            Image(systemName: "rectangle.righthalf.inset.filled")
-                                .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(EditorialTheme.crimson)
-                            VStack(alignment: .leading, spacing: 1) {
-                                Text("Panel ejecutivo a la derecha")
-                                    .font(.caption.weight(.bold))
-                                    .foregroundStyle(.primary)
-                                Text("Recomendaciones del día, Cifra, Radar 48 h y Debate de medios.")
-                                    .font(.caption2)
-                                    .foregroundStyle(.secondary)
-                            }
-                            Spacer()
+                            // Compact 5.4": show the full executive digest inline vertically
+                            BriefingExecutiveBlocksStack(
+                                briefing: briefing,
+                                onSelectStory: onSelectStory,
+                                onOpenQuito: onOpenQuito
+                            )
+                        } else {
+                            ContentUnavailableView(
+                                "Briefing en preparación",
+                                systemImage: "sparkles",
+                                description: Text("Desliza hacia abajo para cargar el resumen editorial de Ecuador.")
+                            )
+                            .padding(.top, 56)
                         }
-                        .padding(13)
-                        .background(EditorialTheme.cardSurface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                    } else {
-                        // Compact 5.4": show the full executive digest inline vertically
-                        BriefingExecutiveBlocksStack(
-                            briefing: briefing,
-                            onSelectStory: onSelectStory,
-                            onOpenQuito: onOpenQuito
-                        )
                     }
-                } else {
-                    ContentUnavailableView(
-                        "Briefing en preparación",
-                        systemImage: "sparkles",
-                        description: Text("Desliza hacia abajo para cargar el resumen editorial de Ecuador.")
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 32)
+                }
+                .refreshable {
+                    await store.refresh()
+                    await OpenMeteoService.shared.refreshIfNeeded(
+                        for: QuitoLocationService.shared.currentCoordinate,
+                        force: true
                     )
-                    .padding(.top, 56)
                 }
             }
-            .padding(.horizontal, 16)
-            .padding(.bottom, 32)
         }
         .ignoresSafeArea(edges: isSplitMode ? .trailing : [])
         .background(EditorialTheme.pageBackground)
         .navigationTitle("Briefing IA")
         .toolbar(.hidden, for: .navigationBar)
-        .refreshable {
-            await store.refresh()
-            await OpenMeteoService.shared.refreshIfNeeded(
-                for: QuitoLocationService.shared.currentCoordinate,
-                force: true
-            )
-        }
         .onDisappear {
             audioPlayer.stop()
         }
@@ -133,8 +126,8 @@ struct BriefingView: View {
 
     // MARK: - Crimson Editorial Hero + Audio Briefing Player
 
-    private func editorialHeroCard(_ briefing: DailyBriefing) -> some View {
-        VStack(alignment: .leading, spacing: 15) {
+    private func editorialHeroCard(_ briefing: DailyBriefing, fillAvailableHeight: Bool) -> some View {
+        VStack(alignment: .leading, spacing: fillAvailableHeight ? 18 : 15) {
             HStack(spacing: 8) {
                 Text(briefing.editionTitle.uppercased())
                     .font(.system(size: 10, weight: .heavy))
@@ -155,15 +148,19 @@ struct BriefingView: View {
                     .foregroundStyle(.white.opacity(0.80))
             }
 
+            if fillAvailableHeight {
+                Spacer(minLength: 10)
+            }
+
             Text(briefing.headline)
-                .font(EditorialTheme.serifTitle(isSplitMode ? 24 : 22, weight: .bold))
+                .font(EditorialTheme.serifTitle(fillAvailableHeight ? 28 : 22, weight: .bold))
                 .foregroundStyle(.white)
                 .fixedSize(horizontal: false, vertical: true)
 
             Text(briefing.intro)
-                .font(isSplitMode ? .body : .subheadline)
+                .font(fillAvailableHeight ? .system(size: 16) : .subheadline)
                 .foregroundStyle(.white.opacity(0.92))
-                .lineSpacing(3.5)
+                .lineSpacing(fillAvailableHeight ? 4.5 : 3.5)
 
             // Subtle edge-faded "Temas del día" chips
             let themes = briefing.resolvedThemes
@@ -194,6 +191,10 @@ struct BriefingView: View {
                 )
             }
 
+            if fillAvailableHeight {
+                Spacer(minLength: 14)
+            }
+
             // Built-in Audio Briefing Player
             VStack(spacing: 8) {
                 HStack(spacing: 10) {
@@ -203,7 +204,7 @@ struct BriefingView: View {
                         Image(systemName: audioPlayer.isPlaying && !audioPlayer.isPaused ? "pause.fill" : "play.fill")
                             .font(.system(size: 13, weight: .bold))
                             .foregroundStyle(EditorialTheme.crimson)
-                            .frame(width: 34, height: 34)
+                            .frame(width: 36, height: 36)
                             .background(.white, in: Circle())
                     }
                     .buttonStyle(.plain)
@@ -255,11 +256,11 @@ struct BriefingView: View {
                     .animation(.linear(duration: 0.2), value: audioPlayer.progress)
                 }
             }
-            .padding(12)
+            .padding(13)
             .background(.black.opacity(0.24), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
-        .padding(isSplitMode ? 20 : 18)
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(fillAvailableHeight ? 22 : 18)
+        .frame(maxWidth: .infinity, maxHeight: fillAvailableHeight ? .infinity : nil, alignment: .topLeading)
         .background(
             LinearGradient(
                 colors: [
@@ -270,7 +271,7 @@ struct BriefingView: View {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             ),
-            in: RoundedRectangle(cornerRadius: 24, style: .continuous)
+            in: RoundedRectangle(cornerRadius: 26, style: .continuous)
         )
         .shadow(color: EditorialTheme.crimson.opacity(0.22), radius: 14, y: 6)
     }
