@@ -69,20 +69,22 @@ def _extract_release_and_cert(detail: dict[str, Any], fallback_date: str) -> tup
     ec_date = fallback_date
     ec_cert = ""
 
-    # Prefer theatrical release (type 3 = Theatrical, 2 = Limited Theatrical) in Ecuador
-    ec_entries = by_iso.get("EC") or []
-    theatrical = [e for e in ec_entries if e.get("type") in (3, 2) and e.get("release_date")]
-    picked = theatrical[0] if theatrical else (ec_entries[0] if ec_entries else None)
-    if picked:
-        raw_dt = str(picked.get("release_date") or "")[:10]
-        if len(raw_dt) == 10:
-            ec_date = raw_dt
-        raw_c = str(picked.get("certification") or "").strip()
-        if raw_c:
-            ec_cert = US_TO_EC_CERT.get(raw_c.upper(), raw_c)
+    # Prefer theatrical release date in Ecuador first, then Andean/LatAm distribution (CO/PE/MX)
+    for iso_code in ("EC", "CO", "PE", "MX"):
+        entries = by_iso.get(iso_code) or []
+        theatrical = [e for e in entries if e.get("type") in (3, 2) and e.get("release_date")]
+        picked = theatrical[0] if theatrical else (entries[0] if entries else None)
+        if picked:
+            raw_dt = str(picked.get("release_date") or "")[:10]
+            if len(raw_dt) == 10:
+                ec_date = raw_dt
+            raw_c = str(picked.get("certification") or "").strip()
+            if raw_c and not ec_cert:
+                ec_cert = US_TO_EC_CERT.get(raw_c.upper(), raw_c)
+            break
 
     if not ec_cert:
-        for iso_code in ("EC", "MX", "CO", "US"):
+        for iso_code in ("EC", "CO", "PE", "MX", "US"):
             for entry in by_iso.get(iso_code) or []:
                 c = str(entry.get("certification") or "").strip()
                 if c:
@@ -231,6 +233,26 @@ def _enrich_single_movie(
     }
 
 
+ALLOWED_ORIGINAL_LANGS = {"en", "es", "ja", "fr", "pt"}
+
+
+def _is_latam_theatrical_candidate(raw: dict[str, Any]) -> bool:
+    """Filter out non-LatAm regional films (Bollywood/Thai/Turkish/etc.) that never play in Ecuador."""
+    if not raw.get("poster_path"):
+        return False
+    lang = str(raw.get("original_language") or "").lower()
+    if lang and lang not in ALLOWED_ORIGINAL_LANGS:
+        return False
+    title = str(raw.get("title") or "").strip()
+    if not title:
+        return False
+    # Reject titles in non-Latin scripts (Devanagari, Tamil, Telugu, Thai, Cyrillic, Arabic, CJK)
+    non_latin = sum(1 for ch in title if ord(ch) > 0x024F and not ch.isspace() and ch not in "—–…“”‘’¡¿°·")
+    if non_latin > 0:
+        return False
+    return True
+
+
 def _can_reuse_movies_cache(cache_path: Path, max_age_hours: float = 12.0) -> dict[str, Any] | None:
     if not cache_path.exists():
         return None
@@ -238,8 +260,8 @@ def _can_reuse_movies_cache(cache_path: Path, max_age_hours: float = 12.0) -> di
         payload = json.loads(cache_path.read_text(encoding="utf-8"))
         if not isinstance(payload, dict):
             return None
-        # Require schema 1.1+ AND both now_playing & upcoming populated
-        if payload.get("schema_version") != "1.1":
+        # Require schema 1.2+ AND both now_playing & upcoming populated
+        if payload.get("schema_version") != "1.2":
             return None
         if not payload.get("now_playing") or not payload.get("upcoming"):
             return None
@@ -287,81 +309,77 @@ def fetch_and_export_ecuador_movies(
 
     try:
         with httpx.Client(headers=headers, timeout=20.0) as client:
-            now_raw: list[dict[str, Any]] = []
-            up_raw: list[dict[str, Any]] = []
-
+            # 1. En Cartelera: strict Ecuador first, then Andean LatAm (CO, PE) sharing the same Thursday slate
+            ec_now: list[dict[str, Any]] = []
+            andean_now: list[dict[str, Any]] = []
             for page in (1, 2):
-                res_now = _tmdb_get(
+                res_ec = _tmdb_get(
                     client,
                     "/movie/now_playing",
                     base_params,
                     {"region": "EC", "language": "es-EC", "page": page},
                 )
-                now_raw.extend(res_now.get("results") or [])
+                ec_now.extend(res_ec.get("results") or [])
 
+            for region_code in ("CO", "PE"):
+                res_reg = _tmdb_get(
+                    client,
+                    "/movie/now_playing",
+                    base_params,
+                    {"region": region_code, "language": "es-EC", "page": 1},
+                )
+                andean_now.extend(res_reg.get("results") or [])
+
+            # 2. Próximamente: Ecuador -> Andean/LatAm (CO, PE, MX) theatrical calendar (next ~6 months)
+            ec_up: list[dict[str, Any]] = []
+            latam_up: list[dict[str, Any]] = []
+            for region_code, bucket in (("EC", ec_up), ("CO", latam_up), ("PE", latam_up), ("MX", latam_up)):
                 res_up = _tmdb_get(
                     client,
                     "/movie/upcoming",
                     base_params,
-                    {"region": "EC", "language": "es-EC", "page": page},
+                    {"region": region_code, "language": "es-EC", "page": 1},
                 )
-                up_raw.extend(res_up.get("results") or [])
+                bucket.extend(res_up.get("results") or [])
 
-            # Supplement with official TMDB Discover theatrical queries (EC often has sparse manual future dates)
-            recent_from = (today_ec - timedelta(days=45)).isoformat()
-            today_str = today_ec.isoformat()
             tomorrow_str = (today_ec + timedelta(days=2)).isoformat()
-            future_to = (today_ec + timedelta(days=240)).isoformat()
+            future_to = (today_ec + timedelta(days=180)).isoformat()
+            res_disc_up = _tmdb_get(
+                client,
+                "/discover/movie",
+                base_params,
+                {
+                    "region": "CO",
+                    "language": "es-EC",
+                    "sort_by": "popularity.desc",
+                    "with_release_type": "2|3",
+                    "with_original_language": "en|es",
+                    "release_date.gte": tomorrow_str,
+                    "release_date.lte": future_to,
+                    "page": 1,
+                },
+            )
+            latam_up.extend(res_disc_up.get("results") or [])
 
-            if len(now_raw) < 14:
-                res_disc_now = _tmdb_get(
-                    client,
-                    "/discover/movie",
-                    base_params,
-                    {
-                        "language": "es-EC",
-                        "sort_by": "popularity.desc",
-                        "with_release_type": "2|3",
-                        "primary_release_date.gte": recent_from,
-                        "primary_release_date.lte": today_str,
-                        "page": 1,
-                    },
-                )
-                now_raw.extend(res_disc_now.get("results") or [])
-
-            for disc_page in (1, 2):
-                res_disc_up = _tmdb_get(
-                    client,
-                    "/discover/movie",
-                    base_params,
-                    {
-                        "language": "es-EC",
-                        "sort_by": "popularity.desc",
-                        "with_release_type": "2|3",
-                        "primary_release_date.gte": tomorrow_str,
-                        "primary_release_date.lte": future_to,
-                        "page": disc_page,
-                    },
-                )
-                up_raw.extend(res_disc_up.get("results") or [])
-
-            # Deduplicate & cap to top 16 now_playing + top 16 upcoming for a snappy ~55 KB JSON
+            # Deduplicate preserving strict Ecuador priority (EC movies can never be evicted by foreign titles)
             seen_ids: set[int] = set()
             tasks: list[tuple[dict[str, Any], str]] = []
 
-            for item in sorted(now_raw, key=lambda x: float(x.get("popularity") or 0), reverse=True):
-                mid = item.get("id")
-                if mid and int(mid) not in seen_ids and item.get("poster_path") and len(tasks) < 16:
-                    seen_ids.add(int(mid))
-                    tasks.append((item, "now_playing"))
+            for bucket in (ec_now, andean_now):
+                for item in sorted(bucket, key=lambda x: float(x.get("popularity") or 0), reverse=True):
+                    mid = item.get("id")
+                    if mid and int(mid) not in seen_ids and _is_latam_theatrical_candidate(item) and len(tasks) < 16:
+                        seen_ids.add(int(mid))
+                        tasks.append((item, "now_playing"))
 
             up_count = 0
-            for item in sorted(up_raw, key=lambda x: float(x.get("popularity") or 0), reverse=True):
-                mid = item.get("id")
-                if mid and int(mid) not in seen_ids and item.get("poster_path") and up_count < 16:
-                    seen_ids.add(int(mid))
-                    tasks.append((item, "upcoming"))
-                    up_count += 1
+            for bucket in (ec_up, latam_up):
+                for item in sorted(bucket, key=lambda x: float(x.get("popularity") or 0), reverse=True):
+                    mid = item.get("id")
+                    if mid and int(mid) not in seen_ids and _is_latam_theatrical_candidate(item) and up_count < 16:
+                        seen_ids.add(int(mid))
+                        tasks.append((item, "upcoming"))
+                        up_count += 1
 
             enriched: list[dict[str, Any]] = []
             with ThreadPoolExecutor(max_workers=6) as pool:
@@ -402,7 +420,7 @@ def fetch_and_export_ecuador_movies(
                 genre_set.add(g)
 
         payload: dict[str, Any] = {
-            "schema_version": "1.1",
+            "schema_version": "1.2",
             "generated_at": now_ecuador_iso(),
             "region": "EC",
             "source": "TMDB",
