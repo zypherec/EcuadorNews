@@ -71,7 +71,9 @@ class NewsStorage:
                     summary_bullets TEXT NOT NULL DEFAULT '[]',
                     summary_source TEXT NOT NULL DEFAULT 'extractive',
                     summarized_sources_count INTEGER NOT NULL DEFAULT 0,
-                    perspectives_json TEXT
+                    perspectives_json TEXT,
+                    widget_headline TEXT,
+                    widget_summary TEXT
                 );
 
                 CREATE INDEX IF NOT EXISTS idx_stories_importance
@@ -103,6 +105,10 @@ class NewsStorage:
             cols = {row["name"] for row in conn.execute("PRAGMA table_info(stories)").fetchall()}
             if "perspectives_json" not in cols:
                 conn.execute("ALTER TABLE stories ADD COLUMN perspectives_json TEXT")
+            if "widget_headline" not in cols:
+                conn.execute("ALTER TABLE stories ADD COLUMN widget_headline TEXT")
+            if "widget_summary" not in cols:
+                conn.execute("ALTER TABLE stories ADD COLUMN widget_summary TEXT")
 
     def save_articles(self, articles: list[Article]) -> tuple[int, int]:
         """Insert articles deduplicating by URL and normalized title."""
@@ -160,7 +166,8 @@ class NewsStorage:
             rows = conn.execute(
                 """
                 SELECT story_id, summary_one_liner, summary_bullets,
-                       summary_source, summarized_sources_count, perspectives_json
+                       summary_source, summarized_sources_count, perspectives_json,
+                       widget_headline, widget_summary
                 FROM stories
                 WHERE summary_source = 'gemini'
                 """
@@ -182,6 +189,8 @@ class NewsStorage:
                 "summary_source": row["summary_source"],
                 "summarized_sources_count": int(row["summarized_sources_count"] or 0),
                 "perspectives": perspectives,
+                "widget_headline": row["widget_headline"],
+                "widget_summary": row["widget_summary"],
             }
         return cached
 
@@ -196,8 +205,9 @@ class NewsStorage:
                         importance_score, is_breaking, sources_count,
                         published_at, updated_at, image_url, lead_url, lead_source,
                         summary_one_liner, summary_bullets, summary_source,
-                        summarized_sources_count, perspectives_json
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        summarized_sources_count, perspectives_json,
+                        widget_headline, widget_summary
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         s.story_id,
@@ -218,6 +228,8 @@ class NewsStorage:
                         s.ai_summary or "extractive",
                         s.sources_count if s.ai_summary == "gemini" else 0,
                         json.dumps(s.perspectives, ensure_ascii=False) if s.perspectives else None,
+                        s.widget_headline,
+                        s.widget_summary,
                     ),
                 )
                 for art in s.articles:
@@ -389,6 +401,8 @@ class NewsStorage:
                     "lead_url": s.lead_url,
                     "lead_source": s.lead_source,
                     "one_liner": s.one_liner or s.extractive_summary,
+                    "widget_headline": s.widget_headline,
+                    "widget_summary": s.widget_summary,
                     "bullets": s.ai_bullets,
                     "summary_source": s.ai_summary or "extractive",
                     "perspectives": s.perspectives,

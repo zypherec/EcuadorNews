@@ -344,15 +344,19 @@ def enrich_stories_and_briefing(
         needs_persp = story.sources_count >= 2 and not (
             isinstance(cached_persp, dict) and cached_persp.get("generated_by") == "gemini"
         )
+        needs_widget_copy = not (cached and cached.get("widget_headline") and cached.get("widget_summary"))
         if (
             cached
             and cached.get("summary_source") == "gemini"
             and cached.get("summarized_sources_count", 0) >= story.sources_count
             and cached.get("summary_one_liner")
             and not needs_persp
+            and not needs_widget_copy
         ):
             story.one_liner = cached["summary_one_liner"]
             story.ai_bullets = list(cached.get("summary_bullets") or [])
+            story.widget_headline = cached.get("widget_headline")
+            story.widget_summary = cached.get("widget_summary")
             story.perspectives = cached_persp
             story.ai_summary = "gemini"
             continue
@@ -400,6 +404,8 @@ def enrich_stories_and_briefing(
                 "Recibirás un arreglo JSON de historias agrupadas de medios ecuatorianos. "
                 "Para cada historia devuelve un objeto JSON con:\n"
                 '- "story_id": el mismo ID recibido\n'
+                '- "widget_headline": titular periodístico completo y directo (MÁX. 58 caracteres, SIN puntos suspensivos) pensado para que quepa entero en un widget de iPhone\n'
+                '- "widget_summary": resumen IA preciso y completo en 1 oración clara (MÁX. 95 caracteres, SIN cortar la idea) pensado para leerse completo en el widget mediano\n'
                 '- "one_liner": resumen neutral y directo en 1 frase (máx. 140 caracteres) pensado para pantalla compacta de iPhone\n'
                 '- "bullets": arreglo de 2 a 3 puntos clave concretos y verificables según los titulares/extractos (sin inventar datos)\n'
                 f'- "category": una sola categoría exacta de esta lista: {list(CATEGORIES)}\n'
@@ -427,11 +433,17 @@ def enrich_stories_and_briefing(
                     if not item:
                         continue
                     one_liner = str(item.get("one_liner") or "").strip()
+                    w_headline = str(item.get("widget_headline") or "").strip()
+                    w_summary = str(item.get("widget_summary") or "").strip()
                     bullets = [str(b).strip() for b in (item.get("bullets") or []) if str(b).strip()]
                     cat = str(item.get("category") or "").strip()
                     persp = _sanitize_perspectives(item.get("perspectives"), s)
                     if one_liner:
                         s.one_liner = one_liner
+                    if w_headline:
+                        s.widget_headline = w_headline[:72]
+                    if w_summary:
+                        s.widget_summary = w_summary[:115]
                     if bullets:
                         s.ai_bullets = bullets[:3]
                     if cat in CATEGORIES:
@@ -504,6 +516,7 @@ def _build_daily_briefing(
         {
             "story_id": s.story_id,
             "title": s.title,
+            "short_title": s.widget_headline or s.title,
             "takeaway": s.one_liner or s.extractive_summary,
             "why_it_matters": (
                 f"Cobertura simultánea de {s.sources_count} medios en {s.category} ({s.geo_tag})."
@@ -549,7 +562,7 @@ def _build_daily_briefing(
         '- "intro": "Pulso de Ecuador" en 2 a 3 frases claras resumiendo los grandes ejes del día\n'
         '- "key_themes": arreglo de 3 a 4 etiquetas cortas de los temas del día (ej. "Ciberseguridad", "Movilidad Quito", "Clima & El Niño")\n'
         '- "audio_script": guion natural hablado en español para leer en voz alta (~75 a 110 segundos, empezando con el saludo del momento del día y cubriendo las 4 o 5 noticias más importantes de forma fluida, sin viñetas ni símbolos raros)\n'
-        '- "items": objeto donde cada clave es el story_id y su valor es {"takeaway": "qué pasó en 1-2 frases directas", "why_it_matters": "por qué importa o cómo impacta a la gente en Ecuador en 1 frase clara (máx. 150 caracteres)"}\n\n'
+        '- "items": objeto donde cada clave es el story_id y su valor es {"short_title": "titular periodístico completo y claro en MÁX. 60 caracteres sin puntos suspensivos para widget", "takeaway": "qué pasó en 1-2 frases directas", "why_it_matters": "por qué importa o cómo impacta a la gente en Ecuador en 1 frase clara (máx. 150 caracteres)"}\n\n'
         f"Historias:\n{json.dumps([{'story_id': s.story_id, 'title': s.title, 'category': s.category, 'geo_tag': s.geo_tag, 'sources_count': s.sources_count, 'one_liner': s.one_liner, 'bullets': s.ai_bullets[:2]} for s in chosen], ensure_ascii=False)}"
     )
 
@@ -572,6 +585,8 @@ def _build_daily_briefing(
                 for hl in briefing["highlights"]:
                     entry = items.get(hl["story_id"])
                     if isinstance(entry, dict):
+                        if entry.get("short_title"):
+                            hl["short_title"] = str(entry["short_title"]).strip()[:72]
                         if entry.get("takeaway"):
                             hl["takeaway"] = str(entry["takeaway"]).strip()
                         if entry.get("why_it_matters"):

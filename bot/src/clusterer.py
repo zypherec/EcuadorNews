@@ -100,6 +100,8 @@ class StoryCluster:
     ai_summary: str | None = None
     ai_bullets: list[str] = field(default_factory=list)
     one_liner: str | None = None
+    widget_headline: str | None = None
+    widget_summary: str | None = None
     perspectives: dict[str, Any] | None = None
     articles: list[dict[str, Any]] = field(default_factory=list)
     tokens: set[str] = field(default_factory=set, repr=False)

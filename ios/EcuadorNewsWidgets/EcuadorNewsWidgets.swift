@@ -73,13 +73,14 @@ private struct PortadaWidgetView: View {
                     .foregroundStyle(.white.opacity(0.82))
                     .lineLimit(1)
 
-                Text(entry.topStory.title)
-                    .font(.system(size: 13.5, weight: .bold, design: .serif))
+                Text(entry.topStory.displayWidgetHeadline)
+                    .font(.system(size: 12.5, weight: .bold, design: .serif))
                     .foregroundStyle(.white)
-                    .lineLimit(3)
-                    .minimumScaleFactor(0.9)
+                    .lineLimit(4)
+                    .minimumScaleFactor(0.82)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .padding(13)
+            .padding(12)
         }
         .widgetURL(entry.topStory.deepLinkURL)
         .containerBackground(for: .widget) {
@@ -87,64 +88,86 @@ private struct PortadaWidgetView: View {
         }
     }
 
-    // Medium: Flagship Apple News card (masthead + headline + Gemini summary + rounded photo)
+    // Medium: Flagship Apple News card (masthead + complete headline + protected AI summary + crisp photo)
     private var mediumPortadaView: some View {
-        HStack(spacing: 12) {
-            VStack(alignment: .leading, spacing: 5) {
-                HStack(spacing: 5) {
+        HStack(spacing: 10) {
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 4) {
                     HStack(spacing: 0) {
                         Text("Ecuador")
-                            .font(.system(size: 13, weight: .black))
+                            .font(.system(size: 11.5, weight: .black))
                         Text("News")
-                            .font(.system(size: 13, weight: .black))
+                            .font(.system(size: 11.5, weight: .black))
                             .foregroundStyle(widgetCrimson)
                     }
 
                     if entry.topStory.isBreaking {
                         Circle()
                             .fill(widgetCrimson)
-                            .frame(width: 5, height: 5)
+                            .frame(width: 4.5, height: 4.5)
                     }
 
-                    Spacer()
+                    Spacer(minLength: 4)
 
                     Text(entry.updatedTimeEC)
-                        .font(.system(size: 10, weight: .semibold))
+                        .font(.system(size: 9.5, weight: .semibold))
                         .foregroundStyle(.secondary)
                 }
 
-                Text(entry.topStory.title)
-                    .font(.system(size: 14.5, weight: .bold, design: .serif))
+                Text(entry.topStory.displayWidgetHeadline)
+                    .font(.system(size: 13, weight: .bold, design: .serif))
                     .foregroundStyle(.primary)
                     .lineLimit(3)
+                    .minimumScaleFactor(0.82)
+                    .fixedSize(horizontal: false, vertical: true)
 
-                Text(entry.topStory.oneLiner)
-                    .font(.system(size: 11))
+                Text(entry.topStory.displayWidgetSummary)
+                    .font(.system(size: 10.5))
                     .foregroundStyle(.secondary)
-                    .lineLimit(2)
+                    .lineSpacing(0.8)
+                    .lineLimit(3)
+                    .minimumScaleFactor(0.84)
+                    .fixedSize(horizontal: false, vertical: true)
 
-                Spacer(minLength: 0)
+                Spacer(minLength: 2)
 
-                HStack(spacing: 5) {
+                HStack(spacing: 4) {
                     Text(entry.topStory.leadSource.uppercased())
-                        .font(.system(size: 9.5, weight: .heavy))
+                        .font(.system(size: 8.5, weight: .heavy))
                         .foregroundStyle(.secondary)
+                        .lineLimit(1)
                     Text("·")
+                        .font(.system(size: 8.5))
                         .foregroundStyle(.tertiary)
                     Text("\(entry.topStory.sourcesCount) medios")
-                        .font(.system(size: 9.5, weight: .bold))
+                        .font(.system(size: 8.5, weight: .bold))
                         .foregroundStyle(widgetCrimson)
+                        .lineLimit(1)
+                    if entry.topStory.isAISummary {
+                        Spacer(minLength: 2)
+                        HStack(spacing: 2) {
+                            Image(systemName: "sparkles")
+                                .font(.system(size: 7.5, weight: .bold))
+                            Text("IA")
+                                .font(.system(size: 8, weight: .heavy))
+                        }
+                        .foregroundStyle(widgetCrimson)
+                        .padding(.horizontal, 5)
+                        .padding(.vertical, 1.5)
+                        .background(widgetCrimson.opacity(0.12), in: Capsule())
+                    }
                 }
             }
 
             Color.clear
-                .frame(width: 112)
+                .frame(width: 92)
                 .overlay {
                     backgroundPhoto(entry.heroImage)
                 }
-                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
-        .padding(14)
+        .padding(.horizontal, 13)
+        .padding(.vertical, 11)
         .widgetURL(entry.topStory.deepLinkURL)
         .containerBackground(for: .widget) {
             Color(uiColor: .secondarySystemGroupedBackground)
@@ -163,9 +186,10 @@ private struct PortadaWidgetView: View {
             }
             .foregroundStyle(.secondary)
 
-            Text(entry.topStory.title)
+            Text(entry.topStory.displayWidgetHeadline)
                 .font(.system(size: 12, weight: .bold))
                 .lineLimit(2)
+                .minimumScaleFactor(0.82)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .widgetURL(entry.topStory.deepLinkURL)
@@ -211,43 +235,39 @@ private struct BriefingWidgetView: View {
     let entry: EcuadorNewsEntry
 
     private var itemLimit: Int {
-        family == .systemLarge ? 5 : 3
+        family == .systemLarge ? 4 : 2
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: family == .systemLarge ? 10 : 7) {
+        let items = Array(entry.briefing.highlights.prefix(itemLimit).enumerated())
+
+        VStack(alignment: .leading, spacing: family == .systemLarge ? 8 : 6) {
             // Crimson Editorial Header
             Link(destination: URL(string: "ecuadornews://briefing")!) {
                 HStack(spacing: 6) {
                     Image(systemName: "sparkles")
-                        .font(.system(size: 11, weight: .bold))
+                        .font(.system(size: 10.5, weight: .bold))
                         .foregroundStyle(.white)
-                        .frame(width: 22, height: 22)
+                        .frame(width: 20, height: 20)
                         .background(widgetCrimson, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
 
                     Text("Briefing · \(entry.briefing.editionLabel)")
-                        .font(.system(size: 12.5, weight: .heavy))
+                        .font(.system(size: 12, weight: .heavy))
                         .foregroundStyle(.primary)
+                        .lineLimit(1)
 
-                    Spacer()
+                    Spacer(minLength: 4)
 
                     Text(entry.updatedTimeEC)
-                        .font(.system(size: 10, weight: .semibold))
+                        .font(.system(size: 9.5, weight: .semibold))
                         .foregroundStyle(.secondary)
                 }
             }
 
-            if family == .systemLarge {
-                Text(entry.briefing.intro)
-                    .font(.system(size: 11.5))
-                    .foregroundStyle(.secondary)
-                    .lineLimit(2)
-            }
-
             Divider()
 
-            VStack(alignment: .leading, spacing: family == .systemLarge ? 9 : 6) {
-                ForEach(Array(entry.briefing.highlights.prefix(itemLimit).enumerated()), id: \.element.id) { idx, item in
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(items, id: \.element.id) { idx, item in
                     Link(destination: item.deepLinkURL) {
                         HStack(alignment: .top, spacing: 8) {
                             Text("\(idx + 1)")
@@ -255,28 +275,39 @@ private struct BriefingWidgetView: View {
                                 .foregroundStyle(.white)
                                 .frame(width: 18, height: 18)
                                 .background(widgetCrimson, in: Circle())
+                                .padding(.top, 1)
 
-                            VStack(alignment: .leading, spacing: 1) {
-                                Text(item.title)
-                                    .font(.system(size: family == .systemLarge ? 13 : 11.5, weight: .bold))
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(item.displayShortTitle)
+                                    .font(.system(size: family == .systemLarge ? 12.5 : 11.5, weight: .bold))
                                     .foregroundStyle(.primary)
-                                    .lineLimit(family == .systemLarge ? 2 : 1)
+                                    .lineSpacing(0.8)
+                                    .lineLimit(family == .systemLarge ? 3 : 2)
+                                    .minimumScaleFactor(0.82)
+                                    .fixedSize(horizontal: false, vertical: true)
 
-                                if family == .systemLarge {
-                                    Text("\(item.category.uppercased()) · \(item.sourcesCount) medios")
-                                        .font(.system(size: 9.5, weight: .semibold))
-                                        .foregroundStyle(.secondary)
-                                }
+                                Text("\(item.category.uppercased()) · \(item.sourcesCount) medios")
+                                    .font(.system(size: 9, weight: .semibold))
+                                    .foregroundStyle(.secondary)
+                                    .lineLimit(1)
                             }
                             Spacer(minLength: 0)
                         }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+
+                    if idx < items.count - 1 {
+                        Spacer(minLength: family == .systemLarge ? 6 : 4)
+                        Divider()
+                            .opacity(0.45)
+                        Spacer(minLength: family == .systemLarge ? 6 : 4)
                     }
                 }
             }
-
-            Spacer(minLength: 0)
+            .frame(maxHeight: .infinity, alignment: .top)
         }
-        .padding(14)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
         .containerBackground(for: .widget) {
             Color(uiColor: .secondarySystemGroupedBackground)
         }

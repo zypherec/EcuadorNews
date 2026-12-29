@@ -26,12 +26,33 @@ struct WidgetStory: Codable, Identifiable, Sendable {
     let imageUrl: String?
     let leadSource: String
     let oneLiner: String
+    let widgetHeadline: String?
+    let widgetSummary: String?
+    let summarySource: String?
     let updatedAt: String
 
     var id: String { storyId }
 
     var deepLinkURL: URL {
         URL(string: "ecuadornews://story/\(storyId)") ?? URL(string: "ecuadornews://")!
+    }
+
+    var displayWidgetHeadline: String {
+        if let custom = widgetHeadline?.trimmingCharacters(in: .whitespacesAndNewlines), !custom.isEmpty {
+            return custom
+        }
+        return title
+    }
+
+    var displayWidgetSummary: String {
+        if let custom = widgetSummary?.trimmingCharacters(in: .whitespacesAndNewlines), !custom.isEmpty {
+            return custom
+        }
+        return oneLiner
+    }
+
+    var isAISummary: Bool {
+        summarySource?.lowercased() == "gemini"
     }
 
     var badgeLabel: String {
@@ -53,6 +74,9 @@ struct WidgetStory: Codable, Identifiable, Sendable {
         case imageUrl = "image_url"
         case leadSource = "lead_source"
         case oneLiner = "one_liner"
+        case widgetHeadline = "widget_headline"
+        case widgetSummary = "widget_summary"
+        case summarySource = "summary_source"
         case updatedAt = "updated_at"
     }
 }
@@ -80,11 +104,19 @@ struct WidgetBriefing: Codable, Sendable {
 struct WidgetBriefingItem: Codable, Identifiable, Sendable {
     let storyId: String
     let title: String
+    let shortTitle: String?
     let takeaway: String
     let category: String
     let sourcesCount: Int
 
     var id: String { storyId }
+
+    var displayShortTitle: String {
+        if let custom = shortTitle?.trimmingCharacters(in: .whitespacesAndNewlines), !custom.isEmpty {
+            return custom
+        }
+        return title
+    }
 
     var deepLinkURL: URL {
         URL(string: "ecuadornews://story/\(storyId)") ?? URL(string: "ecuadornews://briefing")!
@@ -93,6 +125,7 @@ struct WidgetBriefingItem: Codable, Identifiable, Sendable {
     enum CodingKeys: String, CodingKey {
         case storyId = "story_id"
         case title
+        case shortTitle = "short_title"
         case takeaway
         case category
         case sourcesCount = "sources_count"
@@ -123,6 +156,9 @@ struct EcuadorNewsEntry: TimelineEntry, @unchecked Sendable {
                 imageUrl: nil,
                 leadSource: "EcuadorNews",
                 oneLiner: "Resumen curado de 16 medios ecuatorianos con Gemini IA.",
+                widgetHeadline: "Las noticias clave de Ecuador en vivo",
+                widgetSummary: "Resumen curado de 16 medios ecuatorianos con contexto claro de Gemini IA.",
+                summarySource: "gemini",
                 updatedAt: ""
             ),
             heroImage: nil,
@@ -132,9 +168,9 @@ struct EcuadorNewsEntry: TimelineEntry, @unchecked Sendable {
                 intro: "Las claves más relevantes del día seleccionadas entre medios nacionales y locales.",
                 generatedBy: "gemini",
                 highlights: [
-                    WidgetBriefingItem(storyId: "p1", title: "Titular principal de Ecuador hoy", takeaway: "", category: "Nacional", sourcesCount: 4),
-                    WidgetBriefingItem(storyId: "p2", title: "Actualización de movilidad y alertas en ciudades", takeaway: "", category: "Sociedad", sourcesCount: 3),
-                    WidgetBriefingItem(storyId: "p3", title: "Economía y decisiones clave de la jornada", takeaway: "", category: "Economía", sourcesCount: 2),
+                    WidgetBriefingItem(storyId: "p1", title: "Titular principal de Ecuador hoy", shortTitle: "Titular principal de Ecuador hoy", takeaway: "", category: "Nacional", sourcesCount: 4),
+                    WidgetBriefingItem(storyId: "p2", title: "Actualización de movilidad y alertas en ciudades", shortTitle: "Movilidad y alertas en ciudades de Ecuador", takeaway: "", category: "Sociedad", sourcesCount: 3),
+                    WidgetBriefingItem(storyId: "p3", title: "Economía y decisiones clave de la jornada", shortTitle: "Economía y decisiones clave de la jornada", takeaway: "", category: "Economía", sourcesCount: 2),
                 ]
             ),
             updatedTimeEC: "En vivo"
