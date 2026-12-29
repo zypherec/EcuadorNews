@@ -76,29 +76,29 @@ PICO_Y_PLACA_SUSPENSION_KEYWORDS = (
     "no regirá el pico y placa",
 )
 
-WATER_KEYWORDS = (
-    "epmaps",
-    "agua potable",
-    "corte de agua",
-    "cortes de agua",
-    "suspension de agua",
-    "suspensión de agua",
-    "agua de quito",
-    "abastecimiento de agua",
+OTHER_CITY_OR_UTILITY_RE = re.compile(
+    r"\b(epmapse|interagua|etapa|cnel|emapa|esmeraldas|atacames|guayaquil|guayas|cuenca|azuay|manta|portoviejo|manabi|manabí|machala|el oro|duran|durán|samborondon|samborondón|ambato|loja|riobamba|milagro|babahoyo|quevedo|santo domingo|ibarra|latacunga)\b",
+    re.I,
 )
 
-POWER_KEYWORDS = (
-    "eeq",
-    "empresa electrica quito",
-    "empresa eléctrica quito",
-    "corte de luz",
-    "cortes de luz",
-    "corte de energia",
-    "corte de energía",
-    "mantenimiento electrico",
-    "mantenimiento eléctrico",
-    "apagon",
-    "apagón",
+QUITO_STRICT_RE = re.compile(
+    r"\b(quito|dmdq|epmaps|eeq|amt|cumbaya|cumbayá|tumbaco|conocoto|calderon|calderón|carapungo|quitumbe|iñaquito|inaquito|ruta viva|guayasamin|guayasamín|simon bolivar|simón bolívar)\b",
+    re.I,
+)
+
+WATER_QUITO_RE = re.compile(
+    r"\b(epmaps|agua de quito|agua potable)\b",
+    re.I,
+)
+
+POWER_QUITO_RE = re.compile(
+    r"\b(eeq|empresa electrica quito|empresa eléctrica quito|luz|energia electrica|energía eléctrica)\b",
+    re.I,
+)
+
+OUTAGE_ACTION_RE = re.compile(
+    r"\b(corte|cortes|suspension|suspensión|mantenimiento|reparacion|reparación|sin agua|sin luz|apagon|apagón|apagones|tanquero|tanqueros|interrupcion|interrupción|afectacion|afectación|restablecimiento|desabastecimiento)\b",
+    re.I,
 )
 
 
@@ -117,10 +117,14 @@ def _parse_iso(dt_str: str) -> datetime | None:
 
 
 def _is_quito_story(story: StoryCluster) -> bool:
+    title_low = _norm(story.title)
+    blob = _norm(f"{story.title} {story.one_liner or ''} {story.extractive_summary}")
+    # Reject stories explicitly about another Ecuadorian city/utility unless Quito is directly in the headline
+    if OTHER_CITY_OR_UTILITY_RE.search(blob) and not re.search(r"\b(quito|epmaps|eeq|amt)\b", title_low):
+        return False
     if story.geo_tag.lower() == "quito":
         return True
-    blob = _norm(f"{story.title} {story.one_liner or ''} {story.extractive_summary}")
-    return any(tok in blob for tok in ("quito", "amt", "epmaps", "eeq", "pichincha", "cumbaya", "cumbayá", "tumbaco", "ruta viva", "guayasamin", "guayasamín", "simon bolivar", "simón bolívar"))
+    return bool(QUITO_STRICT_RE.search(blob))
 
 
 def _fetch_epmaps_official_rss(timeout: float = 10.0) -> list[dict[str, Any]]:
@@ -156,8 +160,8 @@ def _fetch_epmaps_official_rss(timeout: float = 10.0) -> list[dict[str, Any]]:
                 pass
 
             low = _norm(f"{title} {summary}")
-            # Skip purely administrative / judicial notices unless relevant to citizens
-            if any(skip in low for skip in ("publicaciones judiciales", "cem pluvial", "recaudacion del ano", "recaudación del año")):
+            # Only surface genuine water outage / maintenance notices from EPMAPS (skip generic PR news)
+            if not OUTAGE_ACTION_RE.search(low):
                 continue
 
             nid = "epmaps_" + hashlib.sha1(f"{title}|{link}".encode("utf-8")).hexdigest()[:10]
@@ -243,24 +247,25 @@ def build_and_export_quito_feed(
                     )
                     break
 
-        # 3. Water (EPMAPS) & Power (EEQ) service notices in Quito
+        # 3. Water (EPMAPS) & Power (EEQ) service notices strictly affecting Quito
         if story_dt >= cutoff_services and story.story_id not in seen_service_ids:
-            is_water = any(kw in blob for kw in WATER_KEYWORDS)
-            is_power = any(kw in blob for kw in POWER_KEYWORDS)
-            if is_water or is_power:
-                seen_service_ids.add(story.story_id)
-                service_notices.append(
-                    {
-                        "id": f"sv_{story.story_id}",
-                        "service": "water" if is_water else "power",
-                        "provider": "EPMAPS" if is_water else "EEQ",
-                        "title": story.title,
-                        "summary": story.one_liner or story.extractive_summary,
-                        "source_name": story.lead_source,
-                        "published_at": story.updated_at or story.published_at,
-                        "url": story.lead_url,
-                    }
-                )
+            if OUTAGE_ACTION_RE.search(blob):
+                is_water = bool(WATER_QUITO_RE.search(blob))
+                is_power = bool(POWER_QUITO_RE.search(blob))
+                if is_water or is_power:
+                    seen_service_ids.add(story.story_id)
+                    service_notices.append(
+                        {
+                            "id": f"sv_{story.story_id}",
+                            "service": "water" if is_water else "power",
+                            "provider": "EPMAPS" if is_water else "EEQ",
+                            "title": story.title,
+                            "summary": story.one_liner or story.extractive_summary,
+                            "source_name": story.lead_source,
+                            "published_at": story.updated_at or story.published_at,
+                            "url": story.lead_url,
+                        }
+                    )
 
     # Supplement with official EPMAPS RSS items
     for official in _fetch_epmaps_official_rss():
