@@ -18,38 +18,45 @@ struct StoryDetailView: View {
             VStack(alignment: .leading, spacing: 18) {
                 // Masthead, Category & Always-Visible Editorial Action Pills
                 VStack(alignment: .leading, spacing: 10) {
-                    HStack(spacing: 8) {
+                    HStack(spacing: 6) {
                         if story.isBreaking {
                             Text("ÚLTIMA HORA")
-                                .font(.system(size: 10, weight: .heavy))
-                                .tracking(0.6)
+                                .font(.system(size: 9.5, weight: .heavy))
+                                .tracking(0.4)
                                 .foregroundStyle(.white)
-                                .padding(.horizontal, 9)
+                                .lineLimit(1)
+                                .fixedSize(horizontal: true, vertical: false)
+                                .padding(.horizontal, 8)
                                 .padding(.vertical, 4)
                                 .background(EditorialTheme.crimson, in: Capsule())
                         }
 
-                        Text(story.category.uppercased())
-                            .font(.caption.weight(.heavy))
-                            .foregroundStyle(EditorialTheme.crimson)
+                        HStack(spacing: 4) {
+                            Text(story.category.uppercased())
+                                .font(.caption2.weight(.heavy))
+                                .foregroundStyle(EditorialTheme.crimson)
+                                .lineLimit(1)
 
-                        if story.geoTag.caseInsensitiveCompare(story.category) != .orderedSame && !story.geoTag.isEmpty {
-                            Text("· \(story.geoTag)")
-                                .font(.caption.weight(.medium))
-                                .foregroundStyle(theme.secondaryTextColor)
+                            if story.geoTag.caseInsensitiveCompare(story.category) != .orderedSame && !story.geoTag.isEmpty {
+                                Text("· \(story.geoTag)")
+                                    .font(.caption2.weight(.medium))
+                                    .foregroundStyle(theme.secondaryTextColor)
+                                    .lineLimit(1)
+                            }
                         }
+                        .layoutPriority(0)
 
                         Spacer(minLength: 4)
 
-                        // Explicit action buttons (aA Typography/Theme + Focus Mode + Share)
-                        HStack(spacing: 6) {
+                        // Explicit action buttons (aA Typography/Theme + Focus Mode + Share + Close)
+                        HStack(spacing: 5) {
                             Button {
                                 showReaderControls.toggle()
                             } label: {
                                 Image(systemName: "textformat.size")
-                                    .font(.system(size: 13, weight: .bold))
+                                    .font(.system(size: 12.5, weight: .bold))
                                     .foregroundStyle(theme == .sepia || prefs.fontStep != 1 ? EditorialTheme.crimson : theme.primaryTextColor)
-                                    .frame(width: 32, height: 32)
+                                    .frame(width: 30, height: 30)
                                     .background(theme.subtleSurfaceColor, in: Circle())
                             }
                             .buttonStyle(.plain)
@@ -61,9 +68,9 @@ struct StoryDetailView: View {
                             if let onToggleFocusReading {
                                 Button(action: onToggleFocusReading) {
                                     Image(systemName: isFocusReading ? "rectangle.split.2x1" : "arrow.up.left.and.arrow.down.right")
-                                        .font(.system(size: 13, weight: .semibold))
+                                        .font(.system(size: 12.5, weight: .semibold))
                                         .foregroundStyle(theme.primaryTextColor)
-                                        .frame(width: 32, height: 32)
+                                        .frame(width: 30, height: 30)
                                         .background(theme.subtleSurfaceColor, in: Circle())
                                 }
                                 .buttonStyle(.plain)
@@ -72,9 +79,9 @@ struct StoryDetailView: View {
                             if let url = story.resolvedLeadURL {
                                 ShareLink(item: url, subject: Text(story.title)) {
                                     Image(systemName: "square.and.arrow.up")
-                                        .font(.system(size: 13, weight: .semibold))
+                                        .font(.system(size: 12.5, weight: .semibold))
                                         .foregroundStyle(theme.primaryTextColor)
-                                        .frame(width: 32, height: 32)
+                                        .frame(width: 30, height: 30)
                                         .background(theme.subtleSurfaceColor, in: Circle())
                                 }
                                 .buttonStyle(.plain)
@@ -83,14 +90,15 @@ struct StoryDetailView: View {
                             if let onCloseInSplit {
                                 Button(action: onCloseInSplit) {
                                     Image(systemName: "xmark")
-                                        .font(.system(size: 12, weight: .bold))
+                                        .font(.system(size: 11.5, weight: .bold))
                                         .foregroundStyle(theme.secondaryTextColor)
-                                        .frame(width: 32, height: 32)
+                                        .frame(width: 30, height: 30)
                                         .background(theme.subtleSurfaceColor, in: Circle())
                                 }
                                 .buttonStyle(.plain)
                             }
                         }
+                        .fixedSize(horizontal: true, vertical: false)
                     }
 
                     Text(story.title)
