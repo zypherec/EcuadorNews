@@ -35,7 +35,11 @@ def publish_static_feed(
     all_stories = stories_data.get("stories") or []
     sorted_stories = sorted(
         all_stories,
-        key=lambda s: (not bool(s.get("is_ecuador_focused", True)), -float(s.get("importance_score", 0.0))),
+        key=lambda s: (
+            s.get("feed_scope", "general") != "general",
+            not bool(s.get("is_ecuador_focused", True)),
+            -float(s.get("importance_score", 0.0)),
+        ),
     )
     lead = sorted_stories[0] if sorted_stories else None
     widget_top_story = (

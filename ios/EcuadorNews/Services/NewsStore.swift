@@ -4,6 +4,7 @@ import WidgetKit
 
 enum AppTab: String, CaseIterable, Identifiable, Hashable {
     case today = "Portada"
+    case sections = "Secciones"
     case briefing = "Briefing"
     case quito = "Quito"
     case sources = "Fuentes"
@@ -13,11 +14,19 @@ enum AppTab: String, CaseIterable, Identifiable, Hashable {
     var systemImage: String {
         switch self {
         case .today: return "newspaper.fill"
+        case .sections: return "square.grid.2x2.fill"
         case .briefing: return "sparkles"
         case .quito: return "location.fill"
         case .sources: return "dot.radiowaves.left.and.right"
         }
     }
+}
+
+enum SourcesDisplayMode: String, CaseIterable, Identifiable, Hashable {
+    case discover = "Descubrir"
+    case mySources = "Mis Fuentes"
+
+    var id: String { rawValue }
 }
 
 @MainActor
@@ -32,6 +41,7 @@ final class NewsStore {
     private static let favoriteCityKey = "EcuadorNews.favoriteCity"
 
     var stories: [Story] = []
+    var sectionsTree: [SectionTreeNode] = []
     var briefing: DailyBriefing?
     var sources: [NewsSourceStatus] = []
     var quitoFeed: QuitoFeedResponse?
@@ -42,6 +52,8 @@ final class NewsStore {
     var selectedCategory: String = "Todas"
     var selectedRegion: String = "Todo Ecuador"
     var searchText: String = ""
+    var sourcesDisplayMode: SourcesDisplayMode = .discover
+    var discoverTopicFilter: String = "Todos"
 
     var favoriteCity: String {
         didSet {
@@ -125,13 +137,9 @@ final class NewsStore {
         return list
     }
 
+    /// Portada (Noticias Principales): clean general Ecuador feed isolated from specialized niche feeds.
     var filteredStories: [Story] {
-        var result = stories
-        if selectedCategory == "Última Hora" {
-            result = result.filter(\.isBreaking)
-        } else if selectedCategory != "Todas" {
-            result = result.filter { $0.category == selectedCategory }
-        }
+        var result = stories.filter { !$0.isNicheFeed }
 
         if selectedRegion != "Todo Ecuador" {
             let target = selectedRegion.lowercased()
@@ -144,15 +152,16 @@ final class NewsStore {
 
         let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         if !query.isEmpty {
-            result = result.filter {
+            // Allow search to find matches across all stories (including niche feeds)
+            result = stories.filter {
                 $0.title.lowercased().contains(query)
                 || $0.oneLiner.lowercased().contains(query)
                 || $0.geoTag.lowercased().contains(query)
                 || $0.leadSource.lowercased().contains(query)
+                || $0.category.lowercased().contains(query)
+                || $0.resolvedSubcategory.lowercased().contains(query)
             }
-        }
-
-        if selectedCategory == "Todas" && query.isEmpty {
+        } else {
             result.sort { lhs, rhs in
                 if lhs.isEcuadorFocused != rhs.isEcuadorFocused {
                     return lhs.isEcuadorFocused
@@ -168,6 +177,66 @@ final class NewsStore {
             result = result.filter { !readStoryIDs.contains($0.storyId) }
         }
         return result
+    }
+
+    // MARK: - Thematic Sections & Subsections
+
+    func stories(forSection section: ThematicSection, subcategory: String? = nil) -> [Story] {
+        var matched = stories.filter {
+            $0.category.caseInsensitiveCompare(section.category) == .orderedSame
+        }
+        if let sub = subcategory, !sub.isEmpty, sub != "Todo" {
+            matched = matched.filter {
+                $0.resolvedSubcategory.caseInsensitiveCompare(sub) == .orderedSame
+            }
+        }
+        return matched.sorted { lhs, rhs in
+            if lhs.importanceScore != rhs.importanceScore {
+                return lhs.importanceScore > rhs.importanceScore
+            }
+            return lhs.updatedAt > rhs.updatedAt
+        }
+    }
+
+    func storyCount(forSection section: ThematicSection) -> Int {
+        stories.filter { $0.category.caseInsensitiveCompare(section.category) == .orderedSame }.count
+    }
+
+    func availableSubcategories(forSection section: ThematicSection) -> [String] {
+        var list = ["Todo"]
+        for sub in section.defaultSubsections where !list.contains(sub) {
+            list.append(sub)
+        }
+        if let node = sectionsTree.first(where: { $0.category.caseInsensitiveCompare(section.category) == .orderedSame }) {
+            for item in node.subcategories where !item.name.isEmpty && !list.contains(item.name) {
+                list.append(item.name)
+            }
+        }
+        return list
+    }
+
+    func isCuratedFeedFollowed(_ suggestion: CuratedFeedSuggestion) -> Bool {
+        sources.contains { src in
+            src.enabled && (
+                src.id.caseInsensitiveCompare(suggestion.id) == .orderedSame
+                || src.url.caseInsensitiveCompare(suggestion.url) == .orderedSame
+                || src.name.caseInsensitiveCompare(suggestion.name) == .orderedSame
+            )
+        }
+    }
+
+    func existingSource(matching suggestion: CuratedFeedSuggestion) -> NewsSourceStatus? {
+        sources.first { src in
+            src.id.caseInsensitiveCompare(suggestion.id) == .orderedSame
+            || src.url.caseInsensitiveCompare(suggestion.url) == .orderedSame
+            || src.name.caseInsensitiveCompare(suggestion.name) == .orderedSame
+        }
+    }
+
+    func openDiscover(forTopic topic: String = "Todos") {
+        discoverTopicFilter = topic
+        sourcesDisplayMode = .discover
+        selectedTab = .sources
     }
 
     var unreadCountInCurrentFilter: Int {
@@ -250,6 +319,7 @@ final class NewsStore {
 
     private func apply(_ outcome: NewsFetchOutcome) {
         self.stories = outcome.feed.stories
+        self.sectionsTree = outcome.feed.sectionsTree ?? []
         if let b = outcome.briefing {
             self.briefing = b
         }
@@ -275,6 +345,8 @@ final class NewsStore {
                     region: "Ecuador",
                     priority: 8,
                     enabled: true,
+                    feedScope: "general",
+                    defaultCategory: nil,
                     ok: true,
                     articlesFetched: count,
                     storiesCount: count,
@@ -307,7 +379,14 @@ final class NewsStore {
         KeychainHelper.load(account: Self.githubTokenAccount) ?? ""
     }
 
-    func addCloudSource(name: String, rawInput: String, region: String, mode: SourceInputMode) async -> Bool {
+    func addCloudSource(
+        name: String,
+        rawInput: String,
+        region: String,
+        mode: SourceInputMode,
+        feedScope: String? = nil,
+        defaultCategory: String? = nil
+    ) async -> Bool {
         sourcesSyncError = nil
         sourcesSyncBanner = nil
         isSyncingSources = true
@@ -318,11 +397,52 @@ final class NewsStore {
                 name: name,
                 rawInput: rawInput,
                 region: region,
-                mode: mode
+                mode: mode,
+                feedScope: feedScope,
+                defaultCategory: defaultCategory
             )
             let updated = try await githubSync.addSource(newItem, repo: githubRepo, token: currentToken())
             mergeUpdatedCloudSources(updated)
             sourcesSyncBanner = "'\(newItem.name)' guardada en GitHub y bot actualizado en la nube (~40 s)."
+            return true
+        } catch {
+            sourcesSyncError = error.localizedDescription
+            return false
+        }
+    }
+
+    func toggleCuratedFeed(_ suggestion: CuratedFeedSuggestion) async -> Bool {
+        sourcesSyncError = nil
+        sourcesSyncBanner = nil
+        isSyncingSources = true
+        defer { isSyncingSources = false }
+
+        do {
+            if let existing = existingSource(matching: suggestion) {
+                if existing.enabled {
+                    let updated = try await githubSync.deleteSource(
+                        sourceID: existing.id,
+                        repo: githubRepo,
+                        token: currentToken()
+                    )
+                    mergeUpdatedCloudSources(updated)
+                    sourcesSyncBanner = "'\(suggestion.name)' quitada de tus fuentes en la nube."
+                } else {
+                    let updated = try await githubSync.setSourceEnabled(
+                        sourceID: existing.id,
+                        enabled: true,
+                        repo: githubRepo,
+                        token: currentToken()
+                    )
+                    mergeUpdatedCloudSources(updated)
+                    sourcesSyncBanner = "'\(suggestion.name)' reactivada para \(suggestion.defaultCategory) (~40 s)."
+                }
+            } else {
+                let item = GitHubSourcesSyncService.fromCurated(suggestion)
+                let updated = try await githubSync.addSource(item, repo: githubRepo, token: currentToken())
+                mergeUpdatedCloudSources(updated)
+                sourcesSyncBanner = "'\(suggestion.name)' sumada a \(suggestion.defaultCategory) sin saturar Portada (~40 s)."
+            }
             return true
         } catch {
             sourcesSyncError = error.localizedDescription
@@ -395,6 +515,8 @@ final class NewsStore {
                     region: cfg.region,
                     priority: cfg.priority,
                     enabled: cfg.enabled,
+                    feedScope: cfg.feedScope ?? old.feedScope,
+                    defaultCategory: cfg.defaultCategory ?? old.defaultCategory,
                     ok: old.ok,
                     articlesFetched: old.articlesFetched,
                     storiesCount: old.storiesCount,
@@ -410,6 +532,8 @@ final class NewsStore {
                     region: cfg.region,
                     priority: cfg.priority,
                     enabled: cfg.enabled,
+                    feedScope: cfg.feedScope ?? "general",
+                    defaultCategory: cfg.defaultCategory,
                     ok: true,
                     articlesFetched: 0,
                     storiesCount: 0,

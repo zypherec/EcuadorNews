@@ -87,6 +87,13 @@ def main() -> int:
 
     sources = load_sources(args.sources, source_id=args.source_id)
     source_priorities = {s.id: s.priority for s in sources}
+    source_meta = {
+        s.id: {
+            "feed_scope": s.feed_scope,
+            "default_category": s.default_category,
+        }
+        for s in sources
+    }
     storage = NewsStorage(args.db)
 
     sources_ok = 0
@@ -143,8 +150,12 @@ def main() -> int:
         print("Modo --skip-fetch: procesando noticias existentes en SQLite...")
 
     # Phase 2: Cluster, classify, rank, summarize, and build Daily Briefing
-    recent_pool = storage.get_recent_articles(limit=450)
-    stories = cluster_articles(recent_pool, source_priorities=source_priorities)
+    recent_pool = storage.get_recent_articles(limit=600)
+    stories = cluster_articles(
+        recent_pool,
+        source_priorities=source_priorities,
+        source_meta=source_meta,
+    )
     cached_summaries = storage.load_cached_story_summaries()
     edition, _, date_iso, _ = _current_edition()
     cached_briefing = storage.load_cached_briefing(edition, date_iso)
@@ -188,6 +199,8 @@ def main() -> int:
                 "region": s.get("region", "Nacional"),
                 "priority": int(s.get("priority", 5)),
                 "enabled": bool(s.get("enabled", True)),
+                "feed_scope": s.get("feed_scope", "general"),
+                "default_category": s.get("default_category"),
                 "ok": fetch_by_id[s["id"]].ok if s["id"] in fetch_by_id else True,
                 "articles_fetched": len(fetch_by_id[s["id"]].articles) if s["id"] in fetch_by_id else 0,
                 "stories_count": story_counts_by_source_id.get(s["id"], 0),

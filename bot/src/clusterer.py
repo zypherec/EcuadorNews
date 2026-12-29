@@ -86,6 +86,7 @@ class StoryCluster:
     story_id: str
     title: str
     category: str
+    subcategory: str
     geo_tag: str
     is_ecuador_focused: bool
     importance_score: float
@@ -97,6 +98,7 @@ class StoryCluster:
     lead_url: str
     lead_source: str
     extractive_summary: str
+    feed_scope: str = "general"
     ai_summary: str | None = None
     ai_bullets: list[str] = field(default_factory=list)
     one_liner: str | None = None
@@ -277,10 +279,12 @@ def _make_story_id(lead_title: str, published_day: str) -> str:
 def cluster_articles(
     articles: list[dict[str, Any]],
     source_priorities: dict[str, int] | None = None,
+    source_meta: dict[str, dict[str, Any]] | None = None,
     window_hours: float = 48.0,
 ) -> list[StoryCluster]:
     """Group related articles into ranked multi-source StoryClusters."""
     priorities = source_priorities or {}
+    meta_by_id = source_meta or {}
     now_utc = datetime.now(timezone.utc)
 
     # Sort newest first so fresh lead headlines establish clusters naturally
@@ -348,11 +352,28 @@ def cluster_articles(
         for a in grp_articles:
             raw_cats.extend(a.get("categories") or [])
 
-        category, geo_tag, is_ecuador_focused = classify_article(
+        # Determine whether cluster belongs to general Portada or is purely from specialized niche feeds
+        scopes = [
+            str(meta_by_id.get(a.get("source_id", ""), {}).get("feed_scope", "general"))
+            for a in grp_articles
+        ]
+        cluster_scope = "general" if any(sc != "niche" for sc in scopes) else "niche"
+        lead_meta = meta_by_id.get(lead.get("source_id", ""), {})
+        default_category = lead_meta.get("default_category")
+        if not default_category:
+            for a in grp_articles:
+                dc = meta_by_id.get(a.get("source_id", ""), {}).get("default_category")
+                if dc:
+                    default_category = dc
+                    break
+
+        category, subcategory, geo_tag, is_ecuador_focused = classify_article(
             title=combined_title,
             summary=combined_summary,
             raw_categories=raw_cats,
             source_region=lead.get("region", "Nacional"),
+            default_category=default_category,
+            feed_scope=cluster_scope,
         )
 
         pub_dates = [a.get("published_at", "") for a in grp_articles if a.get("published_at")]
@@ -408,6 +429,7 @@ def cluster_articles(
                 story_id=story_id,
                 title=lead["title"],
                 category=category,
+                subcategory=subcategory,
                 geo_tag=geo_tag,
                 is_ecuador_focused=is_ecuador_focused,
                 importance_score=importance_score,
@@ -419,6 +441,7 @@ def cluster_articles(
                 lead_url=lead["url"],
                 lead_source=lead["source_name"],
                 extractive_summary=extractive,
+                feed_scope=cluster_scope,
                 articles=grp_articles,
                 tokens=grp["tokens"],
                 entities=grp["entities"],

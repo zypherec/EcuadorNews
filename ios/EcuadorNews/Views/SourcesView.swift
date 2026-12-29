@@ -10,9 +10,25 @@ struct SourcesView: View {
     @State private var showAddSheet = false
     @State private var showTokenSheet = false
     @State private var sourcePendingDelete: NewsSourceStatus?
+    @State private var syncingSuggestionID: String?
 
     private var enabledCount: Int {
         store.sources.filter(\.enabled).count
+    }
+
+    private var generalSources: [NewsSourceStatus] {
+        store.sources.filter { !$0.isNiche }
+    }
+
+    private var nicheSources: [NewsSourceStatus] {
+        store.sources.filter(\.isNiche)
+    }
+
+    private var filteredSuggestions: [CuratedFeedSuggestion] {
+        if store.discoverTopicFilter == "Todos" {
+            return CuratedFeedCatalog.suggestions
+        }
+        return CuratedFeedCatalog.suggestions.filter { $0.topicGroup == store.discoverTopicFilter }
     }
 
     var body: some View {
@@ -31,7 +47,13 @@ struct SourcesView: View {
             } else {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 14) {
-                        sourcesCatalogContent
+                        sourcesHubHeader
+
+                        if store.sourcesDisplayMode == .discover {
+                            discoverCatalogContent
+                        } else {
+                            mySourcesContent
+                        }
                     }
                     .padding(.horizontal, 16)
                     .padding(.bottom, 28)
@@ -68,11 +90,12 @@ struct SourcesView: View {
         }
     }
 
-    // MARK: - Main Sources Catalog
+    // MARK: - Header & 2-Mode Switcher (Descubrir | Mis Fuentes)
 
     @ViewBuilder
-    private var sourcesCatalogContent: some View {
-        // Header
+    private var sourcesHubHeader: some View {
+        @Bindable var bindableStore = store
+
         HStack(alignment: .center, spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 0) {
@@ -120,6 +143,15 @@ struct SourcesView: View {
         }
         .padding(.top, 8)
 
+        // Clean 2-mode Segmented Control
+        Picker("Modo de fuentes", selection: $bindableStore.sourcesDisplayMode) {
+            Text("Descubrir (\(CuratedFeedCatalog.suggestions.count))")
+                .tag(SourcesDisplayMode.discover)
+            Text("Mis Fuentes (\(store.sources.count))")
+                .tag(SourcesDisplayMode.mySources)
+        }
+        .pickerStyle(.segmented)
+
         // Cloud Sync Status / Token Connection Card
         if !store.hasGitHubToken {
             Button {
@@ -136,7 +168,7 @@ struct SourcesView: View {
                         Text("Conectar automatización GitHub")
                             .font(.subheadline.weight(.bold))
                             .foregroundStyle(.primary)
-                        Text("Agrega o pausa medios desde tu iPhone y el bot en la nube se actualiza solo.")
+                        Text("Sigue medios de Descubrir o agrega RSS desde tu iPhone directo a la nube.")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.leading)
@@ -196,10 +228,140 @@ struct SourcesView: View {
             .padding(12)
             .background(EditorialTheme.crimsonSoft, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
+    }
 
-        // Section Label
+    // MARK: - Mode 1: Descubrir (13 Live-Verified Curated Feeds)
+
+    @ViewBuilder
+    private var discoverCatalogContent: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(CuratedFeedCatalog.discoverTopics, id: \.self) { topic in
+                    let isActive = store.discoverTopicFilter == topic
+                    Button {
+                        withAnimation(.snappy(duration: 0.2)) {
+                            store.discoverTopicFilter = topic
+                        }
+                    } label: {
+                        Text(topic)
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(isActive ? .white : .secondary)
+                            .padding(.horizontal, 13)
+                            .padding(.vertical, 7)
+                            .background(
+                                isActive ? EditorialTheme.crimson : EditorialTheme.cardSurface,
+                                in: Capsule()
+                            )
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding(.vertical, 2)
+        }
+        .contentMargins(.horizontal, 16, for: .scrollContent)
+        .padding(.horizontal, -16)
+
+        HStack(spacing: 8) {
+            Image(systemName: "checkmark.shield.fill")
+                .font(.caption)
+                .foregroundStyle(.green)
+            Text("Al seguir un medio especializado se suma a su **Sección** correspondiente sin saturar tu Portada.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .padding(11)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(EditorialTheme.cardSurface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+
+        ForEach(filteredSuggestions) { suggestion in
+            curatedSuggestionCard(suggestion)
+        }
+    }
+
+    private func curatedSuggestionCard(_ suggestion: CuratedFeedSuggestion) -> some View {
+        let isFollowed = store.isCuratedFeedFollowed(suggestion)
+        let isThisSyncing = store.isSyncingSources && syncingSuggestionID == suggestion.id
+
+        return HStack(spacing: 12) {
+            Text(suggestion.initials)
+                .font(.system(size: 13, weight: .black))
+                .foregroundStyle(.white)
+                .frame(width: 40, height: 40)
+                .background(suggestion.badgeColor, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(spacing: 6) {
+                    Text(suggestion.name)
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(.primary)
+                        .lineLimit(1)
+
+                    Text(suggestion.language)
+                        .font(.system(size: 9.5, weight: .bold))
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 5)
+                        .padding(.vertical, 1.5)
+                        .background(Color.primary.opacity(0.07), in: Capsule())
+
+                    Text("· \(suggestion.defaultCategory)")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+
+                Text(suggestion.summary)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            Button {
+                if !store.hasGitHubToken {
+                    showTokenSheet = true
+                    return
+                }
+                syncingSuggestionID = suggestion.id
+                Task {
+                    _ = await store.toggleCuratedFeed(suggestion)
+                    syncingSuggestionID = nil
+                }
+            } label: {
+                Group {
+                    if isThisSyncing {
+                        ProgressView()
+                            .controlSize(.small)
+                            .tint(isFollowed ? .green : .white)
+                    } else {
+                        Text(isFollowed ? "Siguiendo ✓" : "+ Seguir")
+                            .font(.caption.weight(.bold))
+                    }
+                }
+                .foregroundStyle(isFollowed ? .green : .white)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 7)
+                .background(
+                    isFollowed ? Color.green.opacity(0.14) : EditorialTheme.crimson,
+                    in: Capsule()
+                )
+            }
+            .buttonStyle(.plain)
+            .disabled(store.isSyncingSources)
+        }
+        .padding(13)
+        .background(EditorialTheme.cardSurface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .stroke(isFollowed ? Color.green.opacity(0.25) : Color.primary.opacity(0.06), lineWidth: 1)
+        )
+    }
+
+    // MARK: - Mode 2: Mis Fuentes (Grouped cleanly by Portada vs Especializadas)
+
+    @ViewBuilder
+    private var mySourcesContent: some View {
         HStack {
-            Text("MEDIOS MONITORIZADOS")
+            Text("PRENSA ECUADOR · PORTADA")
                 .font(.caption.weight(.heavy))
                 .tracking(0.8)
                 .foregroundStyle(EditorialTheme.crimson)
@@ -210,9 +372,45 @@ struct SourcesView: View {
         }
         .padding(.top, 2)
 
-        // Sources Cards
-        ForEach(store.sources) { source in
+        ForEach(generalSources) { source in
             sourceRowCard(source)
+        }
+
+        HStack {
+            Text("ESPECIALIZADAS · SOLO SECCIONES")
+                .font(.caption.weight(.heavy))
+                .tracking(0.8)
+                .foregroundStyle(.green)
+            Spacer()
+            Text("\(nicheSources.count) activas")
+                .font(.caption2)
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.top, 8)
+
+        if nicheSources.isEmpty {
+            Button {
+                withAnimation(.snappy(duration: 0.2)) {
+                    store.sourcesDisplayMode = .discover
+                }
+            } label: {
+                HStack(spacing: 10) {
+                    Image(systemName: "plus.circle.fill")
+                        .foregroundStyle(EditorialTheme.crimson)
+                    Text("Aún no sigues medios especializados. Explora 13 sugerencias en Descubrir.")
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.leading)
+                    Spacer()
+                }
+                .padding(13)
+                .background(EditorialTheme.cardSurface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            }
+            .buttonStyle(.plain)
+        } else {
+            ForEach(nicheSources) { source in
+                sourceRowCard(source)
+            }
         }
     }
 
@@ -237,6 +435,15 @@ struct SourcesView: View {
                             .frame(width: 7, height: 7)
 
                         PublisherMasthead(sourceName: source.name, fontSize: 12.5)
+
+                        if source.isNiche, let cat = source.defaultCategory, !cat.isEmpty {
+                            Text(cat)
+                                .font(.system(size: 9.5, weight: .bold))
+                                .foregroundStyle(.green)
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 1.5)
+                                .background(Color.green.opacity(0.12), in: Capsule())
+                        }
                     }
 
                     HStack(spacing: 5) {
@@ -318,7 +525,6 @@ struct SourcesView: View {
             }
         }
     }
-
 }
 
 // MARK: - Filtered Stories for a Single Source (Native NavigationStack push on 5.4" + Pinned Back on 7.6")
@@ -440,23 +646,28 @@ private struct AddSourceSheetView: View {
     @State private var rawInput: String = ""
     @State private var region: String = "Nacional"
     @State private var mode: SourceInputMode = .auto
+    @State private var isNicheOnly: Bool = true
+    @State private var targetSection: String = "Deportes"
     @State private var localError: String?
 
-    private let regions = ["Nacional", "Quito", "Guayaquil", "Cuenca", "Manabí", "Esmeraldas", "Otra"]
+    private let regions = ["Nacional", "Quito", "Guayaquil", "Cuenca", "Manabí", "Internacional"]
+    private let sectionOptions = ["Deportes", "Tecnología", "Motor & EVs", "Economía", "Política", "Seguridad", "Sociedad", "Internacional"]
 
     private var previewItem: GitHubSourceConfigItem? {
         try? GitHubSourcesSyncService.buildSourceItem(
             name: name,
             rawInput: rawInput,
             region: region,
-            mode: mode
+            mode: mode,
+            feedScope: isNicheOnly ? "niche" : "general",
+            defaultCategory: isNicheOnly ? targetSection : nil
         )
     }
 
     var body: some View {
         NavigationStack {
             Form {
-                Section("Nuevo medio de Ecuador") {
+                Section("Nuevo medio o feed RSS") {
                     TextField("Nombre (ej. Diario Extra)", text: $name)
                     TextField("Dominio o URL RSS (ej. extra.ec)", text: $rawInput)
                         .keyboardType(.URL)
@@ -476,10 +687,24 @@ private struct AddSourceSheetView: View {
                     }
                 }
 
+                Section("Ubicación en la app") {
+                    Toggle("Solo en Sección dedicada (no saturar Portada)", isOn: $isNicheOnly)
+                        .tint(EditorialTheme.crimson)
+
+                    if isNicheOnly {
+                        Picker("Sección destino", selection: $targetSection) {
+                            ForEach(sectionOptions, id: \.self) { sec in
+                                Text(sec).tag(sec)
+                            }
+                        }
+                    }
+                }
+
                 if let preview = previewItem {
                     Section("Vista previa para el bot en GitHub") {
                         LabeledContent("ID", value: preview.id)
                         LabeledContent("Tipo", value: preview.type == "rss" ? "RSS directo" : "Google News (EC)")
+                        LabeledContent("Destino", value: isNicheOnly ? "Solo \(targetSection)" : "Portada + Secciones")
                         Text(preview.url)
                             .font(.caption2)
                             .foregroundStyle(.secondary)
@@ -502,7 +727,9 @@ private struct AddSourceSheetView: View {
                                 name: name,
                                 rawInput: rawInput,
                                 region: region,
-                                mode: mode
+                                mode: mode,
+                                feedScope: isNicheOnly ? "niche" : "general",
+                                defaultCategory: isNicheOnly ? targetSection : nil
                             )
                             if ok {
                                 dismiss()
@@ -525,7 +752,7 @@ private struct AddSourceSheetView: View {
                     .foregroundStyle(EditorialTheme.crimson)
                     .disabled(store.isSyncingSources || name.trimmingCharacters(in: .whitespaces).isEmpty || rawInput.trimmingCharacters(in: .whitespaces).isEmpty)
                 } footer: {
-                    Text("Se actualizará bot/config/sources.json en tu repo \(store.githubRepo) y GitHub Actions empezará a recoger y resumir este medio automáticamente.")
+                    Text("Se actualizará bot/config/sources.json en tu repo \(store.githubRepo) y GitHub Actions empezará a recoger y clasificar este medio automáticamente.")
                 }
             }
             .navigationTitle("Agregar fuente")

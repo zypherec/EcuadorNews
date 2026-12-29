@@ -29,6 +29,8 @@ enum EditorialTheme {
             colors = [Color(red: 0.22, green: 0.13, blue: 0.42), Color(red: 0.08, green: 0.10, blue: 0.22)]
         case "Tecnología":
             colors = [Color(red: 0.07, green: 0.28, blue: 0.50), Color(red: 0.18, green: 0.15, blue: 0.44)]
+        case "Motor & EVs":
+            colors = [Color(red: 0.05, green: 0.42, blue: 0.39), Color(red: 0.07, green: 0.20, blue: 0.24)]
         default:
             colors = [Color(red: 0.18, green: 0.20, blue: 0.26), Color(red: 0.10, green: 0.11, blue: 0.15)]
         }
@@ -43,6 +45,12 @@ enum EditorialTheme {
         case let s where s.contains("metro"): return .green
         case let s where s.contains("pichincha"): return .pink
         case let s where s.contains("tc"): return .indigo
+        case let s where s.contains("studiofutbol") || s.contains("olé") || s.contains("ole"): return .green
+        case let s where s.contains("espn") || s.contains("marca") || s.contains("bbc"): return crimson
+        case let s where s.contains("xataka") || s.contains("electrek"): return .teal
+        case let s where s.contains("motorpasión") || s.contains("motorpasion"): return .orange
+        case let s where s.contains("bloomberg") || s.contains("hipertextual") || s.contains("genbeta"): return .blue
+        case let s where s.contains("verge"): return .purple
         default: return .primary
         }
     }

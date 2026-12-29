@@ -10,6 +10,7 @@ struct StoriesFeedResponse: Codable, Sendable {
     let count: Int
     let multiSourceStories: Int
     let categories: [FacetCount]
+    let sectionsTree: [SectionTreeNode]?
     let regions: [FacetCount]
     let stories: [Story]
 
@@ -21,9 +22,18 @@ struct StoriesFeedResponse: Codable, Sendable {
         case count
         case multiSourceStories = "multi_source_stories"
         case categories
+        case sectionsTree = "sections_tree"
         case regions
         case stories
     }
+}
+
+struct SectionTreeNode: Codable, Identifiable, Hashable, Sendable {
+    let category: String
+    let count: Int
+    let subcategories: [FacetCount]
+
+    var id: String { category }
 }
 
 struct FacetCount: Codable, Identifiable, Hashable, Sendable {
@@ -36,8 +46,10 @@ struct Story: Codable, Identifiable, Hashable, Sendable {
     let storyId: String
     let title: String
     let category: String
+    let subcategory: String?
     let geoTag: String
     let isEcuadorFocused: Bool
+    let feedScope: String?
     let importanceScore: Double
     let isBreaking: Bool
     let sourcesCount: Int
@@ -53,6 +65,22 @@ struct Story: Codable, Identifiable, Hashable, Sendable {
     let coverage: [CoverageItem]
 
     var id: String { storyId }
+
+    var resolvedFeedScope: String {
+        let raw = (feedScope ?? "general").trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        return raw.isEmpty ? "general" : raw
+    }
+
+    var isNicheFeed: Bool {
+        resolvedFeedScope == "niche"
+    }
+
+    var resolvedSubcategory: String {
+        if let subcategory, !subcategory.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return subcategory
+        }
+        return CuratedFeedCatalog.inferFallbackSubcategory(category: category, title: title, summary: oneLiner)
+    }
 
     var resolvedImageURL: URL? {
         guard let imageUrl, !imageUrl.isEmpty else { return nil }
@@ -85,8 +113,10 @@ struct Story: Codable, Identifiable, Hashable, Sendable {
         case storyId = "story_id"
         case title
         case category
+        case subcategory
         case geoTag = "geo_tag"
         case isEcuadorFocused = "is_ecuador_focused"
+        case feedScope = "feed_scope"
         case importanceScore = "importance_score"
         case isBreaking = "is_breaking"
         case sourcesCount = "sources_count"
@@ -357,11 +387,17 @@ struct NewsSourceStatus: Codable, Identifiable, Hashable, Sendable {
     let region: String
     let priority: Int
     var enabled: Bool
+    let feedScope: String?
+    let defaultCategory: String?
     let ok: Bool
     let articlesFetched: Int
     let storiesCount: Int
     let elapsedMs: Int
     let error: String?
+
+    var isNiche: Bool {
+        (feedScope ?? "general").lowercased() == "niche"
+    }
 
     var typeBadge: String {
         type == "rss" ? "RSS directo" : "Google News"
@@ -384,6 +420,8 @@ struct NewsSourceStatus: Codable, Identifiable, Hashable, Sendable {
         case region
         case priority
         case enabled
+        case feedScope = "feed_scope"
+        case defaultCategory = "default_category"
         case ok
         case articlesFetched = "articles_fetched"
         case storiesCount = "stories_count"

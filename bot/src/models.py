@@ -12,6 +12,8 @@ class Source:
     region: str = "Nacional"
     priority: int = 5
     enabled: bool = True
+    feed_scope: str = "general"  # "general" (Portada + Secciones) | "niche" (solo Secciones)
+    default_category: str | None = None
 
 
 @dataclass

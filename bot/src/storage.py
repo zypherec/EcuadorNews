@@ -57,8 +57,10 @@ class NewsStorage:
                     story_id TEXT PRIMARY KEY,
                     title TEXT NOT NULL,
                     category TEXT NOT NULL,
+                    subcategory TEXT NOT NULL DEFAULT '',
                     geo_tag TEXT NOT NULL,
                     is_ecuador_focused INTEGER NOT NULL DEFAULT 1,
+                    feed_scope TEXT NOT NULL DEFAULT 'general',
                     importance_score REAL NOT NULL DEFAULT 0.0,
                     is_breaking INTEGER NOT NULL DEFAULT 0,
                     sources_count INTEGER NOT NULL DEFAULT 1,
@@ -104,6 +106,10 @@ class NewsStorage:
             )
             # Safe migration for existing SQLite caches in GitHub Actions
             cols = {row["name"] for row in conn.execute("PRAGMA table_info(stories)").fetchall()}
+            if "subcategory" not in cols:
+                conn.execute("ALTER TABLE stories ADD COLUMN subcategory TEXT NOT NULL DEFAULT ''")
+            if "feed_scope" not in cols:
+                conn.execute("ALTER TABLE stories ADD COLUMN feed_scope TEXT NOT NULL DEFAULT 'general'")
             if "perspectives_json" not in cols:
                 conn.execute("ALTER TABLE stories ADD COLUMN perspectives_json TEXT")
             if "widget_headline" not in cols:
@@ -205,20 +211,22 @@ class NewsStorage:
                 conn.execute(
                     """
                     INSERT OR REPLACE INTO stories (
-                        story_id, title, category, geo_tag, is_ecuador_focused,
-                        importance_score, is_breaking, sources_count,
+                        story_id, title, category, subcategory, geo_tag, is_ecuador_focused,
+                        feed_scope, importance_score, is_breaking, sources_count,
                         published_at, updated_at, image_url, lead_url, lead_source,
                         summary_one_liner, summary_bullets, summary_source,
                         summarized_sources_count, perspectives_json,
                         widget_headline, widget_summary
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         s.story_id,
                         s.title,
                         s.category,
+                        s.subcategory,
                         s.geo_tag,
                         1 if s.is_ecuador_focused else 0,
+                        s.feed_scope,
                         s.importance_score,
                         1 if s.is_breaking else 0,
                         s.sources_count,
@@ -397,17 +405,21 @@ class NewsStorage:
         self,
         output_path: Path,
         stories: list[StoryCluster],
-        limit: int = 150,
+        limit: int = 220,
     ) -> None:
         output_path.parent.mkdir(parents=True, exist_ok=True)
         sliced = stories[:limit]
 
         categories_count: dict[str, int] = {}
+        subcategories_tree: dict[str, dict[str, int]] = {}
         regions_count: dict[str, int] = {}
         serialized: list[dict[str, Any]] = []
 
         for s in sliced:
             categories_count[s.category] = categories_count.get(s.category, 0) + 1
+            if s.subcategory:
+                sub_map = subcategories_tree.setdefault(s.category, {})
+                sub_map[s.subcategory] = sub_map.get(s.subcategory, 0) + 1
             regions_count[s.geo_tag] = regions_count.get(s.geo_tag, 0) + 1
 
             serialized.append(
@@ -415,8 +427,10 @@ class NewsStorage:
                     "story_id": s.story_id,
                     "title": s.title,
                     "category": s.category,
+                    "subcategory": s.subcategory,
                     "geo_tag": s.geo_tag,
                     "is_ecuador_focused": s.is_ecuador_focused,
+                    "feed_scope": s.feed_scope,
                     "importance_score": s.importance_score,
                     "is_breaking": s.is_breaking,
                     "sources_count": s.sources_count,
@@ -447,8 +461,21 @@ class NewsStorage:
                 }
             )
 
+        sections_tree = [
+            {
+                "category": cat,
+                "count": cnt,
+                "subcategories": sorted(
+                    [{"name": sub, "count": sc} for sub, sc in subcategories_tree.get(cat, {}).items()],
+                    key=lambda x: x["count"],
+                    reverse=True,
+                ),
+            }
+            for cat, cnt in sorted(categories_count.items(), key=lambda kv: kv[1], reverse=True)
+        ]
+
         payload = {
-            "schema_version": "1.0",
+            "schema_version": "1.1",
             "generated_at": now_ecuador_iso(),
             "timezone": "America/Guayaquil",
             "total_stories": len(stories),
@@ -459,6 +486,7 @@ class NewsStorage:
                 key=lambda x: x["count"],
                 reverse=True,
             ),
+            "sections_tree": sections_tree,
             "regions": sorted(
                 [{"name": k, "count": v} for k, v in regions_count.items()],
                 key=lambda x: x["count"],

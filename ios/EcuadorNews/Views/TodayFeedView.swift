@@ -135,9 +135,9 @@ struct TodayFeedView: View {
                     dailyBentoRow
                 }
 
-                // Section Title + Quick "Solo nuevas" toggle
+                // Section Title + Quick "Solo nuevas" toggle (Ultra-clean Portada: no category pills)
                 HStack(spacing: 8) {
-                    Text(store.selectedCategory == "Todas" ? "NOTICIAS PRINCIPALES" : store.selectedCategory.uppercased())
+                    Text(store.searchText.isEmpty ? "NOTICIAS PRINCIPALES" : "RESULTADOS DE BÚSQUEDA")
                         .font(.caption.weight(.heavy))
                         .tracking(0.8)
                         .foregroundStyle(EditorialTheme.crimson)
@@ -170,45 +170,6 @@ struct TodayFeedView: View {
                     }
                 }
                 .padding(.top, 2)
-
-                // Category Pills placed directly under NOTICIAS PRINCIPALES
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        ForEach(store.availableCategories, id: \.self) { category in
-                            let isActive = store.selectedCategory == category
-                            Button {
-                                withAnimation(.snappy(duration: 0.2)) {
-                                    store.selectedCategory = category
-                                }
-                            } label: {
-                                Text(category)
-                                    .font(.caption.weight(.bold))
-                                    .foregroundStyle(isActive ? .white : .secondary)
-                                    .padding(.horizontal, 13)
-                                    .padding(.vertical, 7)
-                                    .background(
-                                        isActive ? EditorialTheme.crimson : EditorialTheme.cardSurface,
-                                        in: Capsule()
-                                    )
-                            }
-                            .buttonStyle(.plain)
-                        }
-                    }
-                    .padding(.vertical, 2)
-                }
-                .contentMargins(.horizontal, 16, for: .scrollContent)
-                .mask(
-                    LinearGradient(
-                        stops: [
-                            .init(color: .black, location: 0.0),
-                            .init(color: .black, location: 0.90),
-                            .init(color: .clear, location: 1.0),
-                        ],
-                        startPoint: .leading,
-                        endPoint: .trailing
-                    )
-                )
-                .padding(.horizontal, -16)
 
                 if let hero = stories.first {
                     Button {
@@ -256,11 +217,10 @@ struct TodayFeedView: View {
                             systemImage: "newspaper",
                             description: Text("No hay noticias que coincidan con el filtro actual.")
                         )
-                        if store.selectedRegion != "Todo Ecuador" || store.selectedCategory != "Todas" {
+                        if store.selectedRegion != "Todo Ecuador" {
                             Button("Ver todo Ecuador") {
                                 withAnimation(.snappy) {
                                     store.selectedRegion = "Todo Ecuador"
-                                    store.selectedCategory = "Todas"
                                 }
                             }
                             .font(.subheadline.weight(.bold))

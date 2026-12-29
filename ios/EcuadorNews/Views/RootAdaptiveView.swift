@@ -5,6 +5,7 @@ struct RootAdaptiveView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     @State private var todayPath = NavigationPath()
+    @State private var sectionsPath = NavigationPath()
     @State private var briefingPath = NavigationPath()
     @State private var quitoPath = NavigationPath()
     @State private var sourcesPath = NavigationPath()
@@ -28,6 +29,21 @@ struct RootAdaptiveView: View {
                         onOpenBriefing: { store.selectedTab = .briefing },
                         onOpenQuito: { store.selectedTab = .quito },
                         onOpenSettings: { showSettings = true }
+                    )
+                }
+            }
+
+            Tab(AppTab.sections.rawValue, systemImage: AppTab.sections.systemImage, value: AppTab.sections) {
+                adaptiveSplitContainer(path: $sectionsPath) {
+                    SectionsView(
+                        isSplitMode: isUnfolded,
+                        onSelectSectionCompact: { section in
+                            sectionsPath.append(section)
+                        },
+                        onSelectStory: { handleSelectStory($0, in: .sections) },
+                        onOpenDiscover: { topic in
+                            store.openDiscover(forTopic: topic)
+                        }
                     )
                 }
             }
@@ -89,6 +105,7 @@ struct RootAdaptiveView: View {
                     store.selectedStoryID = story.storyId
                 }
                 todayPath = NavigationPath()
+                sectionsPath = NavigationPath()
                 briefingPath = NavigationPath()
                 quitoPath = NavigationPath()
                 sourcesPath = NavigationPath()
@@ -106,6 +123,7 @@ struct RootAdaptiveView: View {
             activeCompactStory = story
             switch tab {
             case .today: todayPath.append(story)
+            case .sections: sectionsPath.append(story)
             case .briefing: briefingPath.append(story)
             case .quito: break
             case .sources: sourcesPath.append(story)
@@ -119,6 +137,11 @@ struct RootAdaptiveView: View {
 
         if host == "briefing" {
             store.selectedTab = .briefing
+            return
+        }
+
+        if host == "sections" || host == "secciones" {
+            store.selectedTab = .sections
             return
         }
 
@@ -171,6 +194,18 @@ struct RootAdaptiveView: View {
             // iPhone Duo Outer Display (5.4", compact): true NavigationStack with native Back button & swipe-back gesture
             NavigationStack(path: path) {
                 primary()
+                    .navigationDestination(for: ThematicSection.self) { section in
+                        SectionFeedView(
+                            section: section,
+                            isSplitMode: false,
+                            onSelectStory: { story in
+                                handleSelectStory(story, in: .sections)
+                            },
+                            onOpenDiscover: { topic in
+                                store.openDiscover(forTopic: topic)
+                            }
+                        )
+                    }
                     .navigationDestination(for: NewsSourceStatus.self) { source in
                         SourceStoriesListView(
                             source: source,
@@ -230,6 +265,13 @@ struct RootAdaptiveView: View {
                     "PORTADA ECUADOR",
                     "Ninguna noticia seleccionada",
                     "Elige cualquier historia a la izquierda para leer el resumen con Gemini IA y comparar cómo la cubre cada medio."
+                )
+            case .sections:
+                return (
+                    "square.grid.2x2",
+                    "SECCIONES TEMÁTICAS",
+                    "Explora por tema y subsección",
+                    "Abre Deportes, Tecnología & IA, Motor & EVs o cualquier sección a la izquierda y toca una historia para leerla aquí."
                 )
             case .briefing:
                 return (

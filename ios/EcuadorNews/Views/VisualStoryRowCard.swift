@@ -4,12 +4,23 @@ struct VisualStoryRowCard: View {
     let story: Story
     let isSelected: Bool
     var isRead: Bool = false
+    var showSubcategory: Bool = false
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 6) {
                     PublisherMasthead(sourceName: story.leadSource)
+
+                    if showSubcategory && !story.resolvedSubcategory.isEmpty {
+                        Text(story.resolvedSubcategory)
+                            .font(.system(size: 10, weight: .bold))
+                            .foregroundStyle(.secondary)
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 2)
+                            .background(Color.primary.opacity(0.06), in: Capsule())
+                            .lineLimit(1)
+                    }
 
                     if story.isBreaking {
                         Circle()

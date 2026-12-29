@@ -46,6 +46,8 @@ def load_sources(config_path: Path, source_id: str | None = None) -> list[Source
             region=raw.get("region", "Nacional"),
             priority=int(raw.get("priority", 5)),
             enabled=bool(raw.get("enabled", True)),
+            feed_scope=str(raw.get("feed_scope", "general")),
+            default_category=raw.get("default_category"),
         )
         if not src.enabled:
             continue

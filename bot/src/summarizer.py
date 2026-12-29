@@ -585,13 +585,13 @@ def _build_daily_briefing(
     edition, greeting, date_iso, date_human = _current_edition()
     generated_at = now_ecuador_iso()
 
-    # Pick top 7 Ecuador-focused stories (fill with global top if fewer than 7)
-    ec_stories = [s for s in stories if s.is_ecuador_focused]
+    # Pick top 7 general Ecuador-focused stories (niche feeds stay in their dedicated sections)
+    ec_stories = [s for s in stories if s.is_ecuador_focused and s.feed_scope == "general"]
     chosen = ec_stories[:7]
     if len(chosen) < 7:
         chosen_ids = {s.story_id for s in chosen}
         for s in stories:
-            if s.story_id not in chosen_ids:
+            if s.story_id not in chosen_ids and s.feed_scope == "general":
                 chosen.append(s)
                 if len(chosen) >= 7:
                     break

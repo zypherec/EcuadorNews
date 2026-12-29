@@ -37,7 +37,12 @@ struct StoryDetailView: View {
                                 .foregroundStyle(EditorialTheme.crimson)
                                 .lineLimit(1)
 
-                            if story.geoTag.caseInsensitiveCompare(story.category) != .orderedSame && !story.geoTag.isEmpty {
+                            if !story.resolvedSubcategory.isEmpty {
+                                Text("· \(story.resolvedSubcategory)")
+                                    .font(.caption2.weight(.semibold))
+                                    .foregroundStyle(theme.secondaryTextColor)
+                                    .lineLimit(1)
+                            } else if story.geoTag.caseInsensitiveCompare(story.category) != .orderedSame && !story.geoTag.isEmpty {
                                 Text("· \(story.geoTag)")
                                     .font(.caption2.weight(.medium))
                                     .foregroundStyle(theme.secondaryTextColor)

@@ -16,6 +16,20 @@ struct GitHubSourceConfigItem: Codable, Sendable {
     var region: String
     var priority: Int
     var enabled: Bool
+    var feedScope: String?
+    var defaultCategory: String?
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case name
+        case url
+        case type
+        case region
+        case priority
+        case enabled
+        case feedScope = "feed_scope"
+        case defaultCategory = "default_category"
+    }
 }
 
 private struct GitHubSourcesFile: Codable {
@@ -66,7 +80,9 @@ actor GitHubSourcesSyncService {
         name: String,
         rawInput: String,
         region: String,
-        mode: SourceInputMode
+        mode: SourceInputMode,
+        feedScope: String? = nil,
+        defaultCategory: String? = nil
     ) throws -> GitHubSourceConfigItem {
         let cleanName = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let trimmedInput = rawInput.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -125,7 +141,23 @@ actor GitHubSourcesSyncService {
             type: finalType,
             region: cleanRegion.isEmpty ? "Nacional" : cleanRegion,
             priority: 8,
-            enabled: true
+            enabled: true,
+            feedScope: feedScope,
+            defaultCategory: defaultCategory
+        )
+    }
+
+    static func fromCurated(_ suggestion: CuratedFeedSuggestion) -> GitHubSourceConfigItem {
+        GitHubSourceConfigItem(
+            id: suggestion.id,
+            name: suggestion.name,
+            url: suggestion.url,
+            type: suggestion.type,
+            region: suggestion.region,
+            priority: 8,
+            enabled: true,
+            feedScope: "niche",
+            defaultCategory: suggestion.defaultCategory
         )
     }
 
