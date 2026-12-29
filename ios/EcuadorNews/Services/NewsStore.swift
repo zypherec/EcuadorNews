@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import WidgetKit
 
 enum AppTab: String, CaseIterable, Identifiable, Hashable {
     case today = "Portada"
@@ -233,6 +234,7 @@ final class NewsStore {
         do {
             let outcome = try await service.fetchLive(baseURLString: feedBaseURL)
             apply(outcome)
+            WidgetCenter.shared.reloadAllTimelines()
         } catch {
             if stories.isEmpty, let fallback = await service.loadOfflineFallback() {
                 apply(fallback)

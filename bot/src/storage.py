@@ -87,7 +87,8 @@ class NewsStorage:
                     generated_by TEXT NOT NULL,
                     headline TEXT NOT NULL,
                     intro TEXT NOT NULL,
-                    highlights TEXT NOT NULL DEFAULT '[]'
+                    highlights TEXT NOT NULL DEFAULT '[]',
+                    payload_json TEXT
                 );
 
                 CREATE TABLE IF NOT EXISTS fetch_runs (
@@ -109,6 +110,9 @@ class NewsStorage:
                 conn.execute("ALTER TABLE stories ADD COLUMN widget_headline TEXT")
             if "widget_summary" not in cols:
                 conn.execute("ALTER TABLE stories ADD COLUMN widget_summary TEXT")
+            b_cols = {row["name"] for row in conn.execute("PRAGMA table_info(briefings)").fetchall()}
+            if "payload_json" not in b_cols:
+                conn.execute("ALTER TABLE briefings ADD COLUMN payload_json TEXT")
 
     def save_articles(self, articles: list[Article]) -> tuple[int, int]:
         """Insert articles deduplicating by URL and normalized title."""
@@ -242,14 +246,34 @@ class NewsStorage:
                         (s.story_id, s.importance_score, s.one_liner, art["id"]),
                     )
 
+    def load_cached_briefing(self, edition: str, date_ec: str) -> dict[str, Any] | None:
+        with self._connect() as conn:
+            row = conn.execute(
+                """
+                SELECT payload_json
+                FROM briefings
+                WHERE edition = ? AND date_ec = ? AND generated_by = 'gemini' AND payload_json IS NOT NULL
+                ORDER BY generated_at DESC
+                LIMIT 1
+                """,
+                (edition, date_ec),
+            ).fetchone()
+        if not row or not row["payload_json"]:
+            return None
+        try:
+            data = json.loads(row["payload_json"])
+            return data if isinstance(data, dict) else None
+        except Exception:
+            return None
+
     def save_briefing(self, briefing: dict[str, Any]) -> None:
         with self._connect() as conn:
             conn.execute(
                 """
                 INSERT OR REPLACE INTO briefings (
                     id, edition, date_ec, generated_at, generated_by,
-                    headline, intro, highlights
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                    headline, intro, highlights, payload_json
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     briefing["id"],
@@ -260,6 +284,7 @@ class NewsStorage:
                     briefing["headline"],
                     briefing["intro"],
                     json.dumps(briefing.get("highlights") or [], ensure_ascii=False),
+                    json.dumps(briefing, ensure_ascii=False),
                 ),
             )
 

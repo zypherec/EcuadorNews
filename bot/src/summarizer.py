@@ -228,27 +228,67 @@ def _call_gemini_json(
     model_holder: list[str],
     prompt: str,
     timeout: float = 55.0,
+    exhausted_models: set[str] | None = None,
+    discovered_cache: list[str] | None = None,
 ) -> Any:
-    """Call Gemini JSON endpoint with automatic 404 model discovery fallback."""
+    """Call Gemini JSON endpoint with automatic 404/429/503 failover across Flash models."""
+    exhausted = exhausted_models if exhausted_models is not None else set()
     current_model = model_holder[0]
-    try:
-        return _invoke_gemini_once(api_key, current_model, prompt, timeout=timeout)
-    except httpx.HTTPStatusError as exc:
-        if exc.response.status_code != 404:
-            raise
-        discovered = _discover_flash_models(api_key)
-        last_exc: Exception = exc
-        for candidate in discovered:
-            if candidate == current_model:
-                continue
-            try:
-                res = _invoke_gemini_once(api_key, candidate, prompt, timeout=timeout)
-                model_holder[0] = candidate
-                print(f"[INFO] Gemini modelo autodescubierto: {candidate}")
-                return res
-            except Exception as inner_exc:
-                last_exc = inner_exc
-        raise last_exc
+
+    # Build ordered failover list: current model first, then discovered Flash models (lite & standard)
+    tried: list[str] = []
+    if current_model and current_model not in exhausted:
+        try:
+            return _invoke_gemini_once(api_key, current_model, prompt, timeout=timeout, max_retries=1)
+        except httpx.HTTPStatusError as exc:
+            status = exc.response.status_code
+            if status not in (404, 429, 503):
+                raise
+            print(f"[INFO] Gemini modelo {current_model} devolvió HTTP {status}; buscando modelo alternativo...")
+            exhausted.add(current_model)
+            tried.append(current_model)
+            last_exc: Exception = exc
+        except Exception as exc:
+            last_exc = exc
+            tried.append(current_model)
+    else:
+        last_exc = RuntimeError(f"Modelo {current_model} agotado previamente")
+
+    # Discover all active Flash models once per run (gives separate free-tier RPD buckets)
+    if discovered_cache is not None and not discovered_cache:
+        try:
+            discovered_cache.extend(_discover_flash_models(api_key))
+        except Exception as disc_exc:
+            print(f"[WARN] No se pudo listar modelos Gemini ({disc_exc})")
+
+    fallback_pool = list(discovered_cache or [])
+    for static_fb in (
+        "gemini-flash-lite-latest",
+        "gemini-2.5-flash-lite",
+        "gemini-2.0-flash",
+        "gemini-2.0-flash-lite",
+        "gemini-2.5-flash",
+    ):
+        if static_fb not in fallback_pool:
+            fallback_pool.append(static_fb)
+
+    for candidate in fallback_pool:
+        if candidate in tried or candidate in exhausted:
+            continue
+        try:
+            res = _invoke_gemini_once(api_key, candidate, prompt, timeout=timeout, max_retries=1)
+            model_holder[0] = candidate
+            print(f"[INFO] Gemini failover exitoso a: {candidate}")
+            return res
+        except httpx.HTTPStatusError as inner_exc:
+            status = inner_exc.response.status_code
+            if status in (404, 429, 503):
+                exhausted.add(candidate)
+            last_exc = inner_exc
+        except Exception as inner_exc:
+            last_exc = inner_exc
+
+    raise last_exc
 
 
 def _build_extractive_perspectives(story: StoryCluster) -> dict[str, Any] | None:
@@ -320,6 +360,7 @@ def _sanitize_perspectives(raw: Any, story: StoryCluster) -> dict[str, Any] | No
 def enrich_stories_and_briefing(
     stories: list[StoryCluster],
     cached_summaries: dict[str, dict[str, Any]],
+    cached_briefing: dict[str, Any] | None = None,
     env_path: Path | None = None,
     use_ai: bool = True,
     max_ai_stories: int = 12,
@@ -334,6 +375,8 @@ def enrich_stories_and_briefing(
     api_key = (os.environ.get("GEMINI_API_KEY") or "").strip()
     model = (os.environ.get("GEMINI_MODEL") or DEFAULT_GEMINI_MODEL).strip()
     model_holder = [model]
+    exhausted_models: set[str] = set()
+    discovered_models: list[str] = []
     gemini_enabled = bool(use_ai and api_key)
 
     # Step 1: Apply cached Gemini summaries + perspectives or extractive fallback first
@@ -421,7 +464,13 @@ def enrich_stories_and_briefing(
             )
 
             try:
-                result = _call_gemini_json(api_key, model_holder, prompt)
+                result = _call_gemini_json(
+                    api_key,
+                    model_holder,
+                    prompt,
+                    exhausted_models=exhausted_models,
+                    discovered_cache=discovered_models,
+                )
                 items = result.get("items") if isinstance(result, dict) else result
                 by_id = {
                     str(item.get("story_id")): item
@@ -464,6 +513,9 @@ def enrich_stories_and_briefing(
         stories=stories,
         api_key=api_key if gemini_enabled else "",
         model_holder=model_holder,
+        cached_briefing=cached_briefing,
+        exhausted_models=exhausted_models,
+        discovered_cache=discovered_models,
     )
     if briefing.get("generated_by") == "gemini":
         mode_used = "gemini"
@@ -493,10 +545,40 @@ def _build_fallback_audio_script(
     return " ".join(lines)
 
 
+def _can_reuse_cached_briefing(
+    cached: dict[str, Any] | None,
+    edition: str,
+    date_iso: str,
+    chosen: list[StoryCluster],
+    max_age_minutes: int = 90,
+) -> bool:
+    if not cached or cached.get("generated_by") != "gemini":
+        return False
+    if cached.get("edition") != edition or cached.get("date_ec") != date_iso:
+        return False
+    highlights = cached.get("highlights") or []
+    if not highlights or not all(isinstance(h, dict) and h.get("short_title") for h in highlights[:4]):
+        return False
+    try:
+        prev_dt = datetime.fromisoformat(str(cached.get("generated_at") or ""))
+        age_min = (datetime.now(ECUADOR_TZ) - prev_dt).total_seconds() / 60.0
+        if age_min > max_age_minutes:
+            return False
+    except Exception:
+        return False
+    prev_ids = {str(h.get("story_id")) for h in highlights if isinstance(h, dict)}
+    curr_ids = {s.story_id for s in chosen}
+    overlap = len(prev_ids & curr_ids)
+    return overlap >= min(5, len(curr_ids))
+
+
 def _build_daily_briefing(
     stories: list[StoryCluster],
     api_key: str,
     model_holder: list[str],
+    cached_briefing: dict[str, Any] | None = None,
+    exhausted_models: set[str] | None = None,
+    discovered_cache: list[str] | None = None,
 ) -> dict[str, Any]:
     edition, greeting, date_iso, date_human = _current_edition()
     generated_at = now_ecuador_iso()
@@ -511,6 +593,10 @@ def _build_daily_briefing(
                 chosen.append(s)
                 if len(chosen) >= 7:
                     break
+
+    if _can_reuse_cached_briefing(cached_briefing, edition, date_iso, chosen):
+        print(f"[INFO] Reutilizando Briefing Gemini vigente ({edition}) para cuidar cuota diaria.")
+        return cached_briefing  # type: ignore[return-value]
 
     default_highlights = [
         {
@@ -567,7 +653,13 @@ def _build_daily_briefing(
     )
 
     try:
-        res = _call_gemini_json(api_key, model_holder, prompt)
+        res = _call_gemini_json(
+            api_key,
+            model_holder,
+            prompt,
+            exhausted_models=exhausted_models,
+            discovered_cache=discovered_cache,
+        )
         if isinstance(res, dict):
             if res.get("headline"):
                 briefing["headline"] = str(res["headline"]).strip()

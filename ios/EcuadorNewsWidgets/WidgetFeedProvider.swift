@@ -1,8 +1,21 @@
 import Foundation
+import ImageIO
 import UIKit
 import WidgetKit
 
 // MARK: - Lightweight Feed Models for WidgetKit
+
+struct WidgetCompactEnvelope: Codable, Sendable {
+    let generatedAt: String
+    let topStory: WidgetStory?
+    let briefing: WidgetBriefing?
+
+    enum CodingKeys: String, CodingKey {
+        case generatedAt = "generated_at"
+        case topStory = "top_story"
+        case briefing
+    }
+}
 
 struct WidgetStoriesEnvelope: Codable, Sendable {
     let generatedAt: String
@@ -132,6 +145,77 @@ struct WidgetBriefingItem: Codable, Identifiable, Sendable {
     }
 }
 
+// MARK: - On-Disk Widget Cache (prevents ever falling back to placeholder on 3G timeouts)
+
+private struct WidgetCachedPayload: Codable, Sendable {
+    let topStory: WidgetStory
+    let briefing: WidgetBriefing
+    let updatedTimeEC: String
+    let cachedImageURL: String?
+}
+
+private enum WidgetDiskCache {
+    private static var cacheDir: URL? {
+        FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first
+    }
+
+    private static var payloadURL: URL? {
+        cacheDir?.appendingPathComponent("ecuadornews_widget_cache.json")
+    }
+
+    private static var imageURL: URL? {
+        cacheDir?.appendingPathComponent("ecuadornews_widget_hero.jpg")
+    }
+
+    static func save(topStory: WidgetStory, briefing: WidgetBriefing, updatedTimeEC: String, heroImage: UIImage?) {
+        guard let payloadURL else { return }
+        let payload = WidgetCachedPayload(
+            topStory: topStory,
+            briefing: briefing,
+            updatedTimeEC: updatedTimeEC,
+            cachedImageURL: topStory.imageUrl
+        )
+        if let data = try? JSONEncoder().encode(payload) {
+            try? data.write(to: payloadURL, options: .atomic)
+        }
+        if let heroImage, let imageURL, let jpeg = heroImage.jpegData(compressionQuality: 0.82) {
+            try? jpeg.write(to: imageURL, options: .atomic)
+        }
+    }
+
+    static func load() -> EcuadorNewsEntry? {
+        guard let payloadURL,
+              let data = try? Data(contentsOf: payloadURL),
+              let payload = try? JSONDecoder().decode(WidgetCachedPayload.self, from: data) else {
+            return nil
+        }
+        var heroImage: UIImage?
+        if let imageURL, let imgData = try? Data(contentsOf: imageURL) {
+            heroImage = UIImage(data: imgData)
+        }
+        return EcuadorNewsEntry(
+            date: .now,
+            topStory: payload.topStory,
+            heroImage: heroImage,
+            briefing: payload.briefing,
+            updatedTimeEC: payload.updatedTimeEC
+        )
+    }
+
+    static func loadHeroImageIfMatching(urlString: String?) -> UIImage? {
+        guard let urlString,
+              let payloadURL,
+              let data = try? Data(contentsOf: payloadURL),
+              let payload = try? JSONDecoder().decode(WidgetCachedPayload.self, from: data),
+              payload.cachedImageURL == urlString,
+              let imageURL,
+              let imgData = try? Data(contentsOf: imageURL) else {
+            return nil
+        }
+        return UIImage(data: imgData)
+    }
+}
+
 // MARK: - Timeline Entry & Provider
 
 struct EcuadorNewsEntry: TimelineEntry, @unchecked Sendable {
@@ -182,93 +266,141 @@ struct EcuadorNewsTimelineProvider: TimelineProvider {
     private static let baseURL = "https://zypherec.github.io/EcuadorNews"
 
     func placeholder(in context: Context) -> EcuadorNewsEntry {
-        .placeholder
+        WidgetDiskCache.load() ?? .placeholder
     }
 
     func getSnapshot(in context: Context, completion: @escaping @Sendable (EcuadorNewsEntry) -> Void) {
         if context.isPreview {
-            completion(.placeholder)
+            completion(WidgetDiskCache.load() ?? .placeholder)
             return
         }
         Task {
-            let entry = await fetchEntry()
+            let (entry, _) = await fetchEntry()
             completion(entry)
         }
     }
 
     func getTimeline(in context: Context, completion: @escaping @Sendable (Timeline<EcuadorNewsEntry>) -> Void) {
         Task {
-            let entry = await fetchEntry()
-            let nextRefresh = Calendar.current.date(byAdding: .minute, value: 30, to: .now) ?? .now.addingTimeInterval(1800)
+            let (entry, succeeded) = await fetchEntry()
+            // Retry quickly (5 min) if network failed; otherwise refresh every 30 min
+            let minutes = succeeded ? 30 : 5
+            let nextRefresh = Calendar.current.date(byAdding: .minute, value: minutes, to: .now)
+                ?? .now.addingTimeInterval(TimeInterval(minutes * 60))
             completion(Timeline(entries: [entry], policy: .after(nextRefresh)))
         }
     }
 
-    private func fetchEntry() async -> EcuadorNewsEntry {
+    private func fetchEntry() async -> (entry: EcuadorNewsEntry, succeeded: Bool) {
         let config = URLSessionConfiguration.default
-        config.timeoutIntervalForRequest = 10
+        config.timeoutIntervalForRequest = 18
+        config.timeoutIntervalForResource = 25
         config.requestCachePolicy = .reloadIgnoringLocalCacheData
         let session = URLSession(configuration: config)
 
-        guard let storiesURL = URL(string: "\(Self.baseURL)/stories.json"),
-              let briefingURL = URL(string: "\(Self.baseURL)/briefing.json") else {
-            return .placeholder
-        }
-
-        async let storiesReq = try? session.data(from: storiesURL)
-        async let briefingReq = try? session.data(from: briefingURL)
-
         let decoder = JSONDecoder()
-        var topStory = EcuadorNewsEntry.placeholder.topStory
-        var updatedLabel = "En vivo"
+        let cached = WidgetDiskCache.load()
 
-        if let (storiesData, _) = await storiesReq,
-           let envelope = try? decoder.decode(WidgetStoriesEnvelope.self, from: storiesData) {
-            let sorted = envelope.stories.sorted { lhs, rhs in
-                if lhs.isEcuadorFocused != rhs.isEcuadorFocused {
-                    return lhs.isEcuadorFocused
+        var topStory: WidgetStory?
+        var briefing: WidgetBriefing?
+        var updatedLabel: String?
+
+        // 1. Primary path: ultra-light widget.json (~3 KB, fast & reliable even on 3G)
+        if let widgetURL = URL(string: "\(Self.baseURL)/widget.json"),
+           let (data, resp) = try? await session.data(from: widgetURL),
+           (resp as? HTTPURLResponse)?.statusCode == 200,
+           let compact = try? decoder.decode(WidgetCompactEnvelope.self, from: data) {
+            topStory = compact.topStory
+            briefing = compact.briefing
+            updatedLabel = formatHourEC(isoString: compact.generatedAt)
+        }
+
+        // 2. Fallback path: stories.json + briefing.json (for backwards compatibility before widget.json is deployed)
+        if topStory == nil || briefing == nil {
+            if let storiesURL = URL(string: "\(Self.baseURL)/stories.json"),
+               let briefingURL = URL(string: "\(Self.baseURL)/briefing.json") {
+                async let storiesReq = try? session.data(from: storiesURL)
+                async let briefingReq = try? session.data(from: briefingURL)
+
+                if topStory == nil,
+                   let (storiesData, resp) = await storiesReq,
+                   (resp as? HTTPURLResponse)?.statusCode == 200,
+                   let envelope = try? decoder.decode(WidgetStoriesEnvelope.self, from: storiesData) {
+                    let sorted = envelope.stories.sorted { lhs, rhs in
+                        if lhs.isEcuadorFocused != rhs.isEcuadorFocused {
+                            return lhs.isEcuadorFocused
+                        }
+                        return lhs.importanceScore > rhs.importanceScore
+                    }
+                    topStory = sorted.first
+                    updatedLabel = formatHourEC(isoString: envelope.generatedAt)
                 }
-                return lhs.importanceScore > rhs.importanceScore
+
+                if briefing == nil,
+                   let (briefingData, resp) = await briefingReq,
+                   (resp as? HTTPURLResponse)?.statusCode == 200,
+                   let decoded = try? decoder.decode(WidgetBriefing.self, from: briefingData) {
+                    briefing = decoded
+                }
             }
-            if let best = sorted.first {
-                topStory = best
-            }
-            updatedLabel = formatHourEC(isoString: envelope.generatedAt)
         }
 
-        var briefing = EcuadorNewsEntry.placeholder.briefing
-        if let (briefingData, _) = await briefingReq,
-           let decoded = try? decoder.decode(WidgetBriefing.self, from: briefingData) {
-            briefing = decoded
+        // If both network paths failed, return cached real entry (never wipe a working widget with placeholder!)
+        guard let resolvedStory = topStory ?? cached?.topStory else {
+            return (.placeholder, false)
         }
+        let resolvedBriefing = briefing ?? cached?.briefing ?? EcuadorNewsEntry.placeholder.briefing
+        let resolvedUpdated = updatedLabel ?? cached?.updatedTimeEC ?? "En vivo"
+        let gotFreshData = (topStory != nil)
 
-        var heroImage: UIImage?
-        if let imgStr = topStory.imageUrl,
+        // Reuse cached hero image if same URL, otherwise fetch & downsample memory-safely with ImageIO
+        var heroImage: UIImage? = WidgetDiskCache.loadHeroImageIfMatching(urlString: resolvedStory.imageUrl)
+        if heroImage == nil,
+           let imgStr = resolvedStory.imageUrl,
            let imgURL = URL(string: imgStr),
-           let (imgData, _) = try? await session.data(from: imgURL),
-           let rawImg = UIImage(data: imgData) {
-            heroImage = downsample(rawImg, maxDimension: 520)
+           let (imgData, _) = try? await session.data(from: imgURL) {
+            heroImage = memorySafeThumbnail(from: imgData, maxPixelSize: 480)
+        }
+        if heroImage == nil {
+            heroImage = cached?.heroImage
         }
 
-        return EcuadorNewsEntry(
+        if gotFreshData {
+            WidgetDiskCache.save(
+                topStory: resolvedStory,
+                briefing: resolvedBriefing,
+                updatedTimeEC: resolvedUpdated,
+                heroImage: heroImage
+            )
+        }
+
+        let entry = EcuadorNewsEntry(
             date: .now,
-            topStory: topStory,
+            topStory: resolvedStory,
             heroImage: heroImage,
-            briefing: briefing,
-            updatedTimeEC: updatedLabel
+            briefing: resolvedBriefing,
+            updatedTimeEC: resolvedUpdated
         )
+        return (entry, gotFreshData)
     }
 
-    private func downsample(_ image: UIImage, maxDimension: CGFloat) -> UIImage {
-        let size = image.size
-        let longest = max(size.width, size.height)
-        guard longest > maxDimension, longest > 0 else { return image }
-        let scale = maxDimension / longest
-        let targetSize = CGSize(width: size.width * scale, height: size.height * scale)
-        let renderer = UIGraphicsImageRenderer(size: targetSize)
-        return renderer.image { _ in
-            image.draw(in: CGRect(origin: .zero, size: targetSize))
+    /// Uses ImageIO to decode directly to a small thumbnail without allocating a full 4K bitmap in WidgetKit's 30MB RAM budget.
+    private func memorySafeThumbnail(from data: Data, maxPixelSize: Int) -> UIImage? {
+        let cfData = data as CFData
+        let sourceOptions: [CFString: Any] = [kCGImageSourceShouldCache: false]
+        guard let source = CGImageSourceCreateWithData(cfData, sourceOptions as CFDictionary) else {
+            return nil
         }
+        let thumbOptions: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceShouldCacheImmediately: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: maxPixelSize,
+        ]
+        guard let cgImage = CGImageSourceCreateThumbnailAtIndex(source, 0, thumbOptions as CFDictionary) else {
+            return nil
+        }
+        return UIImage(cgImage: cgImage)
     }
 
     private func formatHourEC(isoString: String) -> String {

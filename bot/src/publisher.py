@@ -28,6 +28,61 @@ def publish_static_feed(
     stories_data = json.loads(dst_stories.read_text(encoding="utf-8"))
     briefing_data = json.loads(dst_briefing.read_text(encoding="utf-8"))
 
+    # Ultra-light widget.json (~3 KB vs ~413 KB stories.json) for fast, low-memory WidgetKit updates on 3G/4G
+    all_stories = stories_data.get("stories") or []
+    sorted_stories = sorted(
+        all_stories,
+        key=lambda s: (not bool(s.get("is_ecuador_focused", True)), -float(s.get("importance_score", 0.0))),
+    )
+    lead = sorted_stories[0] if sorted_stories else None
+    widget_top_story = (
+        {
+            "story_id": lead["story_id"],
+            "title": lead["title"],
+            "widget_headline": lead.get("widget_headline"),
+            "widget_summary": lead.get("widget_summary"),
+            "category": lead["category"],
+            "geo_tag": lead["geo_tag"],
+            "is_ecuador_focused": bool(lead.get("is_ecuador_focused", True)),
+            "importance_score": float(lead.get("importance_score", 0.0)),
+            "is_breaking": bool(lead.get("is_breaking", False)),
+            "sources_count": int(lead.get("sources_count", 1)),
+            "image_url": lead.get("image_url"),
+            "lead_source": lead.get("lead_source", "EcuadorNews"),
+            "one_liner": lead.get("one_liner", ""),
+            "summary_source": lead.get("summary_source", "extractive"),
+            "updated_at": lead.get("updated_at", ""),
+        }
+        if lead
+        else None
+    )
+    widget_highlights = [
+        {
+            "story_id": h["story_id"],
+            "title": h["title"],
+            "short_title": h.get("short_title"),
+            "takeaway": h.get("takeaway", ""),
+            "category": h.get("category", "Ecuador"),
+            "sources_count": int(h.get("sources_count", 1)),
+        }
+        for h in (briefing_data.get("highlights") or [])[:5]
+    ]
+    widget_payload = {
+        "generated_at": stories_data.get("generated_at", now_ecuador_iso()),
+        "top_story": widget_top_story,
+        "briefing": {
+            "edition": briefing_data.get("edition", "hoy"),
+            "headline": briefing_data.get("headline", "Resumen de Ecuador"),
+            "intro": briefing_data.get("intro", ""),
+            "generated_by": briefing_data.get("generated_by", "extractive"),
+            "highlights": widget_highlights,
+        },
+    }
+    (publish_dir / "widget.json").write_text(
+        json.dumps(widget_payload, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
     meta = {
         "app": "EcuadorNews",
         "schema_version": stories_data.get("schema_version", "1.0"),
@@ -40,6 +95,7 @@ def publish_static_feed(
         "endpoints": {
             "stories": "stories.json",
             "briefing": "briefing.json",
+            "widget": "widget.json",
             "sources": "sources.json",
             "meta": "meta.json",
         },

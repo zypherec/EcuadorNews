@@ -9,7 +9,7 @@ from .fetcher import backfill_missing_images, enrich_missing_images, fetch_all_s
 from .normalizer import now_ecuador_iso
 from .publisher import publish_static_feed
 from .storage import NewsStorage
-from .summarizer import enrich_stories_and_briefing
+from .summarizer import _current_edition, enrich_stories_and_briefing
 
 BOT_DIR = Path(__file__).resolve().parent.parent
 REPO_DIR = BOT_DIR.parent
@@ -144,10 +144,13 @@ def main() -> int:
     recent_pool = storage.get_recent_articles(limit=450)
     stories = cluster_articles(recent_pool, source_priorities=source_priorities)
     cached_summaries = storage.load_cached_story_summaries()
+    edition, _, date_iso, _ = _current_edition()
+    cached_briefing = storage.load_cached_briefing(edition, date_iso)
 
     briefing, ai_mode = enrich_stories_and_briefing(
         stories=stories,
         cached_summaries=cached_summaries,
+        cached_briefing=cached_briefing,
         env_path=DEFAULT_ENV,
         use_ai=not args.no_ai,
         max_ai_stories=args.max_ai_stories,
