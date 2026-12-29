@@ -235,13 +235,13 @@ private struct BriefingWidgetView: View {
     let entry: EcuadorNewsEntry
 
     private var itemLimit: Int {
-        family == .systemLarge ? 4 : 2
+        family == .systemLarge ? 5 : 2
     }
 
     var body: some View {
         let items = Array(entry.briefing.highlights.prefix(itemLimit).enumerated())
 
-        VStack(alignment: .leading, spacing: family == .systemLarge ? 8 : 6) {
+        VStack(alignment: .leading, spacing: family == .systemLarge ? 7 : 6) {
             // Crimson Editorial Header
             Link(destination: URL(string: "ecuadornews://briefing")!) {
                 HStack(spacing: 6) {
@@ -281,9 +281,9 @@ private struct BriefingWidgetView: View {
                                 Text(item.displayShortTitle)
                                     .font(.system(size: family == .systemLarge ? 12.5 : 11.5, weight: .bold))
                                     .foregroundStyle(.primary)
-                                    .lineSpacing(0.8)
-                                    .lineLimit(family == .systemLarge ? 3 : 2)
-                                    .minimumScaleFactor(0.82)
+                                    .lineSpacing(0.6)
+                                    .lineLimit(2)
+                                    .minimumScaleFactor(0.84)
                                     .fixedSize(horizontal: false, vertical: true)
 
                                 Text("\(item.category.uppercased()) · \(item.sourcesCount) medios")
@@ -297,14 +297,42 @@ private struct BriefingWidgetView: View {
                     }
 
                     if idx < items.count - 1 {
-                        Spacer(minLength: family == .systemLarge ? 6 : 4)
+                        Spacer(minLength: family == .systemLarge ? 5 : 4)
                         Divider()
                             .opacity(0.45)
-                        Spacer(minLength: family == .systemLarge ? 6 : 4)
+                        Spacer(minLength: family == .systemLarge ? 5 : 4)
                     }
                 }
             }
-            .frame(maxHeight: .infinity, alignment: .top)
+            .frame(maxHeight: .infinity, alignment: .center)
+
+            if family == .systemLarge {
+                Divider()
+                    .opacity(0.45)
+
+                Link(destination: URL(string: "ecuadornews://briefing")!) {
+                    HStack(spacing: 4) {
+                        if entry.briefing.generatedBy.lowercased() == "gemini" {
+                            Image(systemName: "sparkles")
+                                .font(.system(size: 8.5, weight: .bold))
+                                .foregroundStyle(widgetCrimson)
+                            Text("Resumen Gemini IA")
+                                .font(.system(size: 9, weight: .bold))
+                                .foregroundStyle(.secondary)
+                        } else {
+                            Text("EcuadorNews · \(entry.briefing.highlights.count) claves")
+                                .font(.system(size: 9, weight: .bold))
+                                .foregroundStyle(.secondary)
+                        }
+
+                        Spacer()
+
+                        Text("Abrir briefing ›")
+                            .font(.system(size: 9.5, weight: .bold))
+                            .foregroundStyle(widgetCrimson)
+                    }
+                }
+            }
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 12)
