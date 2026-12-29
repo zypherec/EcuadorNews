@@ -62,6 +62,11 @@ struct RootAdaptiveView: View {
                 store.selectedTab = .briefing
             }
         }
+        // Reset right-pane selection cleanly whenever switching tabs in unfolded 7.6" mode
+        .onChange(of: store.selectedTab) { _, _ in
+            store.selectedStoryID = nil
+            isFocusReading = false
+        }
         // Preserve exact reading position across iPhone Duo fold <-> unfold transitions
         .onChange(of: horizontalSizeClass) { _, newSizeClass in
             if newSizeClass == .regular {
@@ -151,15 +156,93 @@ struct RootAdaptiveView: View {
                     withAnimation(.snappy(duration: 0.25)) {
                         isFocusReading.toggle()
                     }
+                } : nil,
+                onCloseInSplit: isUnfolded ? {
+                    withAnimation(.snappy(duration: 0.2)) {
+                        isFocusReading = false
+                        store.selectedStoryID = nil
+                    }
                 } : nil
             )
             .id(story.storyId)
         } else {
-            ContentUnavailableView(
-                "Selecciona una historia",
-                systemImage: "newspaper",
-                description: Text("Elige cualquier noticia de Ecuador para leer el resumen y comparar medios.")
-            )
+            contextualEmptyDetailPane
         }
+    }
+
+    @ViewBuilder
+    private var contextualEmptyDetailPane: some View {
+        let content: (icon: String, badge: String, title: String, subtitle: String) = {
+            switch store.selectedTab {
+            case .today:
+                return (
+                    "newspaper",
+                    "PORTADA ECUADOR",
+                    "Ninguna noticia seleccionada",
+                    "Elige cualquier historia a la izquierda para leer el resumen con Gemini IA y comparar cómo la cubre cada medio."
+                )
+            case .briefing:
+                return (
+                    "sparkles",
+                    "BRIEFING DIARIO",
+                    "Explora el resumen del día",
+                    "Toca cualquiera de los puntos clave a la izquierda para abrir su análisis completo y la cobertura original."
+                )
+            case .sources:
+                return (
+                    "dot.radiowaves.left.and.right",
+                    "FUENTES EN LA NUBE",
+                    "Selecciona un medio",
+                    "Toca cualquier medio ecuatoriano a la izquierda para filtrar sus noticias recientes y abrirlas aquí."
+                )
+            }
+        }()
+
+        VStack(spacing: 16) {
+            ZStack {
+                Circle()
+                    .fill(EditorialTheme.crimsonSoft)
+                    .frame(width: 72, height: 72)
+                Image(systemName: content.icon)
+                    .font(.system(size: 28, weight: .semibold))
+                    .foregroundStyle(EditorialTheme.crimson)
+            }
+
+            VStack(spacing: 6) {
+                Text(content.badge)
+                    .font(.system(size: 10, weight: .heavy))
+                    .tracking(1.0)
+                    .foregroundStyle(EditorialTheme.crimson)
+
+                Text(content.title)
+                    .font(EditorialTheme.serifTitle(22, weight: .bold))
+                    .foregroundStyle(.primary)
+                    .multilineTextAlignment(.center)
+
+                Text(content.subtitle)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .lineSpacing(3)
+                    .frame(maxWidth: 320)
+            }
+
+            if !store.stories.isEmpty {
+                HStack(spacing: 8) {
+                    Label("\(store.stories.count) historias", systemImage: "doc.text")
+                    Text("·")
+                    Label("\(store.sources.filter(\.enabled).count) medios", systemImage: "antenna.radiowaves.left.and.right")
+                }
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 7)
+                .background(EditorialTheme.pageBackground, in: Capsule())
+                .padding(.top, 4)
+            }
+        }
+        .padding(32)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color(uiColor: .systemBackground))
     }
 }

@@ -5,6 +5,7 @@ struct StoryDetailView: View {
     var isUnfoldedSplit: Bool = false
     var isFocusReading: Bool = false
     var onToggleFocusReading: (() -> Void)? = nil
+    var onCloseInSplit: (() -> Void)? = nil
 
     @State private var readerURL: URL?
     @State private var showReaderControls = false
@@ -73,6 +74,17 @@ struct StoryDetailView: View {
                                     Image(systemName: "square.and.arrow.up")
                                         .font(.system(size: 13, weight: .semibold))
                                         .foregroundStyle(theme.primaryTextColor)
+                                        .frame(width: 32, height: 32)
+                                        .background(theme.subtleSurfaceColor, in: Circle())
+                                }
+                                .buttonStyle(.plain)
+                            }
+
+                            if let onCloseInSplit {
+                                Button(action: onCloseInSplit) {
+                                    Image(systemName: "xmark")
+                                        .font(.system(size: 12, weight: .bold))
+                                        .foregroundStyle(theme.secondaryTextColor)
                                         .frame(width: 32, height: 32)
                                         .background(theme.subtleSurfaceColor, in: Circle())
                                 }

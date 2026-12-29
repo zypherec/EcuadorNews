@@ -206,10 +206,8 @@ final class NewsStore {
     }
 
     var selectedStory: Story? {
-        if let id = selectedStoryID, let match = stories.first(where: { $0.storyId == id }) {
-            return match
-        }
-        return filteredStories.first ?? stories.first
+        guard let id = selectedStoryID else { return nil }
+        return stories.first(where: { $0.storyId == id })
     }
 
     func story(withID id: String) -> Story? {
@@ -280,9 +278,6 @@ final class NewsStore {
         self.lastOrigin = outcome.originLabel
         if let dt = EditorialDateFormatter.parseISO(outcome.feed.generatedAt) {
             self.generatedAtLabel = EditorialDateFormatter.hourStringEC(from: dt)
-        }
-        if selectedStoryID == nil {
-            selectedStoryID = filteredStories.first?.storyId ?? outcome.feed.stories.first?.storyId
         }
     }
 
