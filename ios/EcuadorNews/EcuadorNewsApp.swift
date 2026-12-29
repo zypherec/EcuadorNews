@@ -6,7 +6,7 @@ struct EcuadorNewsApp: App {
     @State private var store = NewsStore()
     @Environment(\.scenePhase) private var scenePhase
 
-    private static let backgroundRefreshID = "ec.ecuadornews.app.quitoRefresh"
+    nonisolated private static let backgroundRefreshID = "ec.ecuadornews.app.quitoRefresh"
 
     var body: some Scene {
         WindowGroup {

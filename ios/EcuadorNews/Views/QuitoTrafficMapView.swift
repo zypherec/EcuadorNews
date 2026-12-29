@@ -326,10 +326,11 @@ struct QuitoTrafficMapView: View {
     private func openInWaze(place: SavedKeyPlace) {
         let wazeStr = "waze://?ll=\(place.latitude),\(place.longitude)&navigate=yes"
         let webStr = "https://waze.com/ul?ll=\(place.latitude),\(place.longitude)&navigate=yes"
-        if let wazeURL = URL(string: wazeStr), UIApplication.shared.canOpenURL(wazeURL) {
-            UIApplication.shared.open(wazeURL)
-        } else if let webURL = URL(string: webStr) {
-            UIApplication.shared.open(webURL)
+        guard let wazeURL = URL(string: wazeStr) else { return }
+        UIApplication.shared.open(wazeURL, options: [:]) { opened in
+            if !opened, let webURL = URL(string: webStr) {
+                UIApplication.shared.open(webURL)
+            }
         }
     }
 }
