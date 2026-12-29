@@ -77,7 +77,6 @@ struct QuitoTrafficMapView: View {
             .mapStyle(.standard(elevation: .realistic, showsTraffic: true))
             .mapControls {
                 MapCompass()
-                MapUserLocationButton()
             }
 
             // Top Floating Status Pill (respecting Duo right-edge safe space)
@@ -134,6 +133,18 @@ struct QuitoTrafficMapView: View {
                     .padding(.vertical, 8)
                     .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                     .shadow(color: .black.opacity(0.10), radius: 10, y: 4)
+
+                    Button {
+                        recenterOnUserGPS()
+                    } label: {
+                        Image(systemName: "location.fill")
+                            .font(.system(size: 13, weight: .bold))
+                            .foregroundStyle(EditorialTheme.crimson)
+                            .frame(width: 34, height: 34)
+                            .background(.ultraThinMaterial, in: Circle())
+                            .shadow(color: .black.opacity(0.10), radius: 8, y: 3)
+                    }
+                    .buttonStyle(.plain)
                 }
                 .padding(.top, 12)
                 .padding(.leading, 12)
@@ -288,6 +299,19 @@ struct QuitoTrafficMapView: View {
         .padding(13)
         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .shadow(color: .black.opacity(0.14), radius: 12, y: 4)
+    }
+
+    private func recenterOnUserGPS() {
+        locationService.refreshOneShot()
+        withAnimation(.easeInOut(duration: 0.45)) {
+            cameraPosition = .region(
+                MKCoordinateRegion(
+                    center: locationService.currentCoordinate,
+                    latitudinalMeters: 6_500,
+                    longitudinalMeters: 6_500
+                )
+            )
+        }
     }
 
     private func focusCamera(on route: ComputedPlaceRoute?) {
