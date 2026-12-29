@@ -18,6 +18,7 @@ struct NewsFetchOutcome: Sendable {
     let feed: StoriesFeedResponse
     let briefing: DailyBriefing?
     let sources: SourcesFeedResponse?
+    let movies: MoviesFeedResponse?
     let originLabel: String
 }
 
@@ -40,6 +41,7 @@ actor NewsService {
     private var cachedStoriesURL: URL { cacheDirectory.appendingPathComponent("stories.json") }
     private var cachedBriefingURL: URL { cacheDirectory.appendingPathComponent("briefing.json") }
     private var cachedSourcesURL: URL { cacheDirectory.appendingPathComponent("sources.json") }
+    private var cachedMoviesURL: URL { cacheDirectory.appendingPathComponent("movies.json") }
 
     func fetchLive(baseURLString: String) async throws -> NewsFetchOutcome {
         let normalizedBase = baseURLString.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -47,13 +49,15 @@ actor NewsService {
 
         guard let storiesURL = URL(string: "\(normalizedBase)/stories.json"),
               let briefingURL = URL(string: "\(normalizedBase)/briefing.json"),
-              let sourcesURL = URL(string: "\(normalizedBase)/sources.json") else {
+              let sourcesURL = URL(string: "\(normalizedBase)/sources.json"),
+              let moviesURL = URL(string: "\(normalizedBase)/movies.json") else {
             throw URLError(.badURL)
         }
 
         async let storiesResult = session.data(from: storiesURL)
         async let briefingResult = try? session.data(from: briefingURL)
         async let sourcesResult = try? session.data(from: sourcesURL)
+        async let moviesResult = try? session.data(from: moviesURL)
 
         let (storiesData, storiesResp) = try await storiesResult
         if let http = storiesResp as? HTTPURLResponse, !(200...299).contains(http.statusCode) {
@@ -82,10 +86,23 @@ actor NewsService {
             try? sourcesData.write(to: cachedSourcesURL, options: .atomic)
         }
 
+        var movies: MoviesFeedResponse?
+        if let (moviesData, moviesResp) = await moviesResult,
+           let http = moviesResp as? HTTPURLResponse,
+           (200...299).contains(http.statusCode),
+           let decoded = try? decoder.decode(MoviesFeedResponse.self, from: moviesData) {
+            movies = decoded
+            try? moviesData.write(to: cachedMoviesURL, options: .atomic)
+        } else if let cachedData = try? Data(contentsOf: cachedMoviesURL),
+                  let cachedDecoded = try? decoder.decode(MoviesFeedResponse.self, from: cachedData) {
+            movies = cachedDecoded
+        }
+
         return NewsFetchOutcome(
             feed: feed,
             briefing: briefing,
             sources: sources,
+            movies: movies,
             originLabel: storiesURL.host ?? "Servidor"
         )
     }
@@ -101,7 +118,9 @@ actor NewsService {
             let sources = (try? Data(contentsOf: cachedSourcesURL))
                 .flatMap { try? decoder.decode(SourcesFeedResponse.self, from: $0) }
                 ?? loadBundledSources(decoder: decoder)
-            return NewsFetchOutcome(feed: feed, briefing: briefing, sources: sources, originLabel: "Caché offline")
+            let movies = (try? Data(contentsOf: cachedMoviesURL))
+                .flatMap { try? decoder.decode(MoviesFeedResponse.self, from: $0) }
+            return NewsFetchOutcome(feed: feed, briefing: briefing, sources: sources, movies: movies, originLabel: "Caché offline")
         }
 
         // 2. Fall back to bundled real snapshot so first launch is instant & rich
@@ -112,7 +131,7 @@ actor NewsService {
                 .flatMap { try? Data(contentsOf: $0) }
                 .flatMap { try? decoder.decode(DailyBriefing.self, from: $0) }
             let sources = loadBundledSources(decoder: decoder)
-            return NewsFetchOutcome(feed: feed, briefing: briefing, sources: sources, originLabel: "Edición precargada")
+            return NewsFetchOutcome(feed: feed, briefing: briefing, sources: sources, movies: nil, originLabel: "Edición precargada")
         }
 
         return nil

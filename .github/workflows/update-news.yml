@@ -36,10 +36,12 @@ jobs:
       - name: Install bot dependencies
         run: pip install -r bot/requirements.txt
 
-      - name: Restore SQLite history & AI summary cache
+      - name: Restore SQLite history, AI summary & cinema cache
         uses: actions/cache@v4
         with:
-          path: bot/data/news.db
+          path: |
+            bot/data/news.db
+            bot/data/movies.json
           key: ecuadornews-db-${{ github.run_id }}
           restore-keys: |
             ecuadornews-db-
@@ -48,6 +50,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-flash-latest' }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: python3 bot/run.py --publish-dir public
 
       - name: Configure GitHub Pages

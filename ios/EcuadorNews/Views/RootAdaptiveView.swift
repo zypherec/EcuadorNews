@@ -6,8 +6,10 @@ struct RootAdaptiveView: View {
 
     @State private var todayPath = NavigationPath()
     @State private var briefingPath = NavigationPath()
+    @State private var cinePath = NavigationPath()
     @State private var sourcesPath = NavigationPath()
     @State private var activeCompactStory: Story?
+    @State private var activeCompactMovie: MovieItem?
     @State private var showSettings = false
     @State private var isFocusReading = false
 
@@ -35,6 +37,16 @@ struct RootAdaptiveView: View {
                     BriefingView(
                         isSplitMode: isUnfolded,
                         onSelectStory: { handleSelectStory($0, in: .briefing) },
+                        onOpenSettings: { showSettings = true }
+                    )
+                }
+            }
+
+            Tab(AppTab.cine.rawValue, systemImage: AppTab.cine.systemImage, value: AppTab.cine) {
+                adaptiveSplitContainer(path: $cinePath) {
+                    MoviesView(
+                        isSplitMode: isUnfolded,
+                        onSelectMovie: { handleSelectMovie($0) },
                         onOpenSettings: { showSettings = true }
                     )
                 }
@@ -68,6 +80,7 @@ struct RootAdaptiveView: View {
         // Reset right-pane selection cleanly whenever switching tabs in unfolded 7.6" mode
         .onChange(of: store.selectedTab) { _, _ in
             store.selectedStoryID = nil
+            store.selectedMovieID = nil
             isFocusReading = false
         }
         // Preserve exact reading position across iPhone Duo fold <-> unfold transitions
@@ -76,10 +89,15 @@ struct RootAdaptiveView: View {
                 if let story = activeCompactStory {
                     store.selectedStoryID = story.storyId
                 }
+                if let movie = activeCompactMovie {
+                    store.selectedMovieID = movie.movieId
+                }
                 todayPath = NavigationPath()
                 briefingPath = NavigationPath()
+                cinePath = NavigationPath()
                 sourcesPath = NavigationPath()
                 activeCompactStory = nil
+                activeCompactMovie = nil
             } else {
                 isFocusReading = false
             }
@@ -87,6 +105,7 @@ struct RootAdaptiveView: View {
     }
 
     private func handleSelectStory(_ story: Story, in tab: AppTab) {
+        store.selectedMovieID = nil
         store.selectedStoryID = story.storyId
         store.markAsRead(story.storyId)
         if !isUnfolded {
@@ -94,8 +113,18 @@ struct RootAdaptiveView: View {
             switch tab {
             case .today: todayPath.append(story)
             case .briefing: briefingPath.append(story)
+            case .cine: break
             case .sources: sourcesPath.append(story)
             }
+        }
+    }
+
+    private func handleSelectMovie(_ movie: MovieItem) {
+        store.selectedStoryID = nil
+        store.selectedMovieID = movie.movieId
+        if !isUnfolded {
+            activeCompactMovie = movie
+            cinePath.append(movie)
         }
     }
 
@@ -170,13 +199,35 @@ struct RootAdaptiveView: View {
                         StoryDetailView(story: story)
                             .toolbar(.visible, for: .navigationBar)
                     }
+                    .navigationDestination(for: MovieItem.self) { movie in
+                        MovieDetailView(movie: movie)
+                            .toolbar(.visible, for: .navigationBar)
+                    }
             }
         }
     }
 
     @ViewBuilder
     private var detailPane: some View {
-        if let story = store.selectedStory {
+        if store.selectedTab == .cine, let movie = store.selectedMovie {
+            MovieDetailView(
+                movie: movie,
+                isUnfoldedSplit: isUnfolded,
+                isFocusReading: isFocusReading,
+                onToggleFocusReading: isUnfolded ? {
+                    withAnimation(.snappy(duration: 0.25)) {
+                        isFocusReading.toggle()
+                    }
+                } : nil,
+                onCloseInSplit: isUnfolded ? {
+                    withAnimation(.snappy(duration: 0.2)) {
+                        isFocusReading = false
+                        store.selectedMovieID = nil
+                    }
+                } : nil
+            )
+            .id(movie.movieId)
+        } else if let story = store.selectedStory {
             StoryDetailView(
                 story: story,
                 isUnfoldedSplit: isUnfolded,
@@ -216,6 +267,13 @@ struct RootAdaptiveView: View {
                     "BRIEFING DIARIO",
                     "Explora el resumen del día",
                     "Toca cualquiera de los puntos clave a la izquierda para abrir su análisis completo y la cobertura original."
+                )
+            case .cine:
+                return (
+                    "film.fill",
+                    "CARTELERA ECUADOR",
+                    "Selecciona una película",
+                    "Toca cualquier póster a la izquierda para ver su sinopsis en español, tráiler oficial, elenco y accesos a Supercines y Multicines."
                 )
             case .sources:
                 return (

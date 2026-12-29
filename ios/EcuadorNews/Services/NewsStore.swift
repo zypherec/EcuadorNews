@@ -5,6 +5,7 @@ import WidgetKit
 enum AppTab: String, CaseIterable, Identifiable, Hashable {
     case today = "Portada"
     case briefing = "Briefing"
+    case cine = "Cine"
     case sources = "Fuentes"
 
     var id: String { rawValue }
@@ -13,6 +14,7 @@ enum AppTab: String, CaseIterable, Identifiable, Hashable {
         switch self {
         case .today: return "newspaper.fill"
         case .briefing: return "sparkles"
+        case .cine: return "film.fill"
         case .sources: return "dot.radiowaves.left.and.right"
         }
     }
@@ -32,6 +34,7 @@ final class NewsStore {
     var stories: [Story] = []
     var briefing: DailyBriefing?
     var sources: [NewsSourceStatus] = []
+    var moviesFeed: MoviesFeedResponse?
     var readStoryIDs: Set<String> = []
     var hideReadStories: Bool = false
 
@@ -39,6 +42,12 @@ final class NewsStore {
     var selectedCategory: String = "Todas"
     var selectedRegion: String = "Todo Ecuador"
     var searchText: String = ""
+
+    // Cine EC state
+    var selectedCinemaSection: CinemaSection = .nowPlaying
+    var selectedMovieGenre: String = "Todas"
+    var movieSearchText: String = ""
+    var selectedMovieID: Int?
 
     var favoriteCity: String {
         didSet {
@@ -211,6 +220,52 @@ final class NewsStore {
         return stories.first(where: { $0.storyId == id })
     }
 
+    var selectedMovie: MovieItem? {
+        guard let id = selectedMovieID else { return nil }
+        return moviesFeed?.allMovies.first(where: { $0.movieId == id })
+    }
+
+    var moviesForSelectedSection: [MovieItem] {
+        guard let feed = moviesFeed else { return [] }
+        switch selectedCinemaSection {
+        case .nowPlaying:
+            return feed.nowPlaying
+        case .newReleases:
+            return feed.nowPlaying.filter(\.isNewRelease)
+        case .upcoming:
+            return feed.upcoming
+        }
+    }
+
+    var availableMovieGenres: [String] {
+        var seen = Set<String>()
+        var list = ["Todas"]
+        for movie in moviesForSelectedSection {
+            for genre in movie.genres where !seen.contains(genre) {
+                seen.insert(genre)
+                list.append(genre)
+            }
+        }
+        return list
+    }
+
+    var filteredMovies: [MovieItem] {
+        var result = moviesForSelectedSection
+        if selectedMovieGenre != "Todas" {
+            result = result.filter { $0.genres.contains(selectedMovieGenre) }
+        }
+        let query = movieSearchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !query.isEmpty {
+            result = result.filter {
+                $0.title.localizedCaseInsensitiveContains(query)
+                    || $0.originalTitle.localizedCaseInsensitiveContains(query)
+                    || $0.director.localizedCaseInsensitiveContains(query)
+                    || $0.genres.contains(where: { $0.localizedCaseInsensitiveContains(query) })
+            }
+        }
+        return result
+    }
+
     func story(withID id: String) -> Story? {
         stories.first(where: { $0.storyId == id })
     }
@@ -249,6 +304,9 @@ final class NewsStore {
         self.stories = outcome.feed.stories
         if let b = outcome.briefing {
             self.briefing = b
+        }
+        if let m = outcome.movies {
+            self.moviesFeed = m
         }
         if let s = outcome.sources {
             self.sources = s.sources

@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .clusterer import cluster_articles
 from .fetcher import backfill_missing_images, enrich_missing_images, fetch_all_sources, load_sources
+from .movies import fetch_and_export_ecuador_movies
 from .normalizer import now_ecuador_iso
 from .publisher import publish_static_feed
 from .storage import NewsStorage
@@ -19,6 +20,7 @@ DEFAULT_EXPORT = BOT_DIR / "data" / "latest_snapshot.json"
 DEFAULT_STORIES_EXPORT = BOT_DIR / "data" / "stories.json"
 DEFAULT_BRIEFING_EXPORT = BOT_DIR / "data" / "briefing.json"
 DEFAULT_SOURCES_EXPORT = BOT_DIR / "data" / "sources_status.json"
+DEFAULT_MOVIES_EXPORT = BOT_DIR / "data" / "movies.json"
 DEFAULT_PUBLISH_DIR = REPO_DIR / "public"
 DEFAULT_ENV = BOT_DIR / ".env"
 
@@ -201,11 +203,18 @@ def main() -> int:
         encoding="utf-8",
     )
 
+    # Cine Ecuador (TMDB region=EC, cached 12h so daily quota stays minimal)
+    fetch_and_export_ecuador_movies(
+        output_path=DEFAULT_MOVIES_EXPORT,
+        env_path=DEFAULT_ENV,
+    )
+
     published_path = publish_static_feed(
         stories_json_path=args.stories_export,
         briefing_json_path=args.briefing_export,
         publish_dir=args.publish_dir,
         sources_json_path=DEFAULT_SOURCES_EXPORT,
+        movies_json_path=DEFAULT_MOVIES_EXPORT,
         meta_extra={
             "sources_ok": sources_ok,
             "sources_failed": sources_failed,

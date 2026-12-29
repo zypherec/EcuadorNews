@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		B00100010000000000000001 /* EcuadorNewsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100010000000000000001 /* EcuadorNewsApp.swift */; };
 		B00100020000000000000001 /* NewsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100020000000000000001 /* NewsModels.swift */; };
+		B00100220000000000000001 /* MovieModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100220000000000000001 /* MovieModels.swift */; };
 		B00100030000000000000001 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100030000000000000001 /* KeychainHelper.swift */; };
 		B00100040000000000000001 /* NewsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100040000000000000001 /* NewsService.swift */; };
 		B00100050000000000000001 /* NewsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100050000000000000001 /* NewsStore.swift */; };
@@ -16,6 +17,7 @@
 		B00100190000000000000001 /* GitHubSourcesSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100190000000000000001 /* GitHubSourcesSyncService.swift */; };
 		B00100200000000000000001 /* BriefingNotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100200000000000000001 /* BriefingNotificationManager.swift */; };
 		B00100210000000000000001 /* ReaderPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100210000000000000001 /* ReaderPreferences.swift */; };
+		B00100230000000000000001 /* MovieReminderManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100230000000000000001 /* MovieReminderManager.swift */; };
 		B00100060000000000000001 /* EditorialTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100060000000000000001 /* EditorialTheme.swift */; };
 		B00100070000000000000001 /* StoryArtworkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100070000000000000001 /* StoryArtworkView.swift */; };
 		B00100080000000000000001 /* PublisherMasthead.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100080000000000000001 /* PublisherMasthead.swift */; };
@@ -28,6 +30,8 @@
 		B00100150000000000000001 /* SourcesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100150000000000000001 /* SourcesView.swift */; };
 		B00100160000000000000001 /* SettingsSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100160000000000000001 /* SettingsSheetView.swift */; };
 		B00100170000000000000001 /* RootAdaptiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100170000000000000001 /* RootAdaptiveView.swift */; };
+		B00100240000000000000001 /* MoviesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100240000000000000001 /* MoviesView.swift */; };
+		B00100250000000000000001 /* MovieDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100250000000000000001 /* MovieDetailView.swift */; };
 		B00200010000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F00200010000000000000001 /* Assets.xcassets */; };
 		B00200020000000000000001 /* seed_stories.json in Resources */ = {isa = PBXBuildFile; fileRef = F00200020000000000000001 /* seed_stories.json */; };
 		B00200030000000000000001 /* seed_briefing.json in Resources */ = {isa = PBXBuildFile; fileRef = F00200030000000000000001 /* seed_briefing.json */; };
@@ -66,6 +70,7 @@
 		A00200010000000000000001 /* EcuadorNewsWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = EcuadorNewsWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		F00100010000000000000001 /* EcuadorNewsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EcuadorNewsApp.swift; sourceTree = "<group>"; };
 		F00100020000000000000001 /* NewsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsModels.swift; sourceTree = "<group>"; };
+		F00100220000000000000001 /* MovieModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieModels.swift; sourceTree = "<group>"; };
 		F00100030000000000000001 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
 		F00100040000000000000001 /* NewsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsService.swift; sourceTree = "<group>"; };
 		F00100050000000000000001 /* NewsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsStore.swift; sourceTree = "<group>"; };
@@ -73,6 +78,7 @@
 		F00100190000000000000001 /* GitHubSourcesSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubSourcesSyncService.swift; sourceTree = "<group>"; };
 		F00100200000000000000001 /* BriefingNotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BriefingNotificationManager.swift; sourceTree = "<group>"; };
 		F00100210000000000000001 /* ReaderPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReaderPreferences.swift; sourceTree = "<group>"; };
+		F00100230000000000000001 /* MovieReminderManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieReminderManager.swift; sourceTree = "<group>"; };
 		F00100060000000000000001 /* EditorialTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorialTheme.swift; sourceTree = "<group>"; };
 		F00100070000000000000001 /* StoryArtworkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryArtworkView.swift; sourceTree = "<group>"; };
 		F00100080000000000000001 /* PublisherMasthead.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublisherMasthead.swift; sourceTree = "<group>"; };
@@ -85,6 +91,8 @@
 		F00100150000000000000001 /* SourcesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SourcesView.swift; sourceTree = "<group>"; };
 		F00100160000000000000001 /* SettingsSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSheetView.swift; sourceTree = "<group>"; };
 		F00100170000000000000001 /* RootAdaptiveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootAdaptiveView.swift; sourceTree = "<group>"; };
+		F00100240000000000000001 /* MoviesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoviesView.swift; sourceTree = "<group>"; };
+		F00100250000000000000001 /* MovieDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieDetailView.swift; sourceTree = "<group>"; };
 		F00200010000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F00200020000000000000001 /* seed_stories.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = seed_stories.json; sourceTree = "<group>"; };
 		F00200030000000000000001 /* seed_briefing.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = seed_briefing.json; sourceTree = "<group>"; };
@@ -160,6 +168,7 @@
 			isa = PBXGroup;
 			children = (
 				F00100020000000000000001 /* NewsModels.swift */,
+				F00100220000000000000001 /* MovieModels.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -174,6 +183,7 @@
 				F00100190000000000000001 /* GitHubSourcesSyncService.swift */,
 				F00100200000000000000001 /* BriefingNotificationManager.swift */,
 				F00100210000000000000001 /* ReaderPreferences.swift */,
+				F00100230000000000000001 /* MovieReminderManager.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -197,6 +207,8 @@
 				F00100120000000000000001 /* StoryDetailView.swift */,
 				F00100140000000000000001 /* BriefingView.swift */,
 				F00100150000000000000001 /* SourcesView.swift */,
+				F00100240000000000000001 /* MoviesView.swift */,
+				F00100250000000000000001 /* MovieDetailView.swift */,
 				F00100160000000000000001 /* SettingsSheetView.swift */,
 			);
 			path = Views;
@@ -327,6 +339,7 @@
 			files = (
 				B00100010000000000000001 /* EcuadorNewsApp.swift in Sources */,
 				B00100020000000000000001 /* NewsModels.swift in Sources */,
+				B00100220000000000000001 /* MovieModels.swift in Sources */,
 				B00100030000000000000001 /* KeychainHelper.swift in Sources */,
 				B00100040000000000000001 /* NewsService.swift in Sources */,
 				B00100050000000000000001 /* NewsStore.swift in Sources */,
@@ -334,6 +347,7 @@
 				B00100190000000000000001 /* GitHubSourcesSyncService.swift in Sources */,
 				B00100200000000000000001 /* BriefingNotificationManager.swift in Sources */,
 				B00100210000000000000001 /* ReaderPreferences.swift in Sources */,
+				B00100230000000000000001 /* MovieReminderManager.swift in Sources */,
 				B00100060000000000000001 /* EditorialTheme.swift in Sources */,
 				B00100070000000000000001 /* StoryArtworkView.swift in Sources */,
 				B00100080000000000000001 /* PublisherMasthead.swift in Sources */,
@@ -346,6 +360,8 @@
 				B00100150000000000000001 /* SourcesView.swift in Sources */,
 				B00100160000000000000001 /* SettingsSheetView.swift in Sources */,
 				B00100170000000000000001 /* RootAdaptiveView.swift in Sources */,
+				B00100240000000000000001 /* MoviesView.swift in Sources */,
+				B00100250000000000000001 /* MovieDetailView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
