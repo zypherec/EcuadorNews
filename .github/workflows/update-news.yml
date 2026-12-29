@@ -16,18 +16,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-and-publish:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: "pip"
@@ -36,12 +32,10 @@ jobs:
       - name: Install bot dependencies
         run: pip install -r bot/requirements.txt
 
-      - name: Restore SQLite history, AI summary & cinema cache
-        uses: actions/cache@v4
+      - name: Restore SQLite history & AI summary cache
+        uses: actions/cache@v6
         with:
-          path: |
-            bot/data/news.db
-            bot/data/movies.json
+          path: bot/data/news.db
           key: ecuadornews-db-${{ github.run_id }}
           restore-keys: |
             ecuadornews-db-
@@ -50,17 +44,23 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-flash-latest' }}
-          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: python3 bot/run.py --publish-dir public
 
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Upload static feed artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: public
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
