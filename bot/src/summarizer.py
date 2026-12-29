@@ -559,6 +559,8 @@ def _can_reuse_cached_briefing(
     highlights = cached.get("highlights") or []
     if not highlights or not all(isinstance(h, dict) and h.get("short_title") for h in highlights[:4]):
         return False
+    if not cached.get("number_of_the_day") or not cached.get("what_to_watch"):
+        return False
     try:
         prev_dt = datetime.fromisoformat(str(cached.get("generated_at") or ""))
         age_min = (datetime.now(ECUADOR_TZ) - prev_dt).total_seconds() / 60.0
@@ -634,6 +636,9 @@ def _build_daily_briefing(
         ),
         "key_themes": _derive_fallback_themes(chosen),
         "audio_script": _build_fallback_audio_script(greeting, date_human, default_highlights),
+        "number_of_the_day": None,
+        "what_to_watch": [],
+        "debate_of_the_day": None,
         "highlights": default_highlights,
     }
 
@@ -641,15 +646,18 @@ def _build_daily_briefing(
         return briefing
 
     prompt = (
-        f"Eres el editor jefe de EcuadorNews (estilo Morning Brew / Apple News+). "
-        f"Redacta el Briefing Diario ({edition}, {date_human}) para un lector en Ecuador.\n"
-        "Con base estricta en estas historias (sin inventar datos), devuelve un objeto JSON con:\n"
-        '- "headline": titular editorial atractivo y sintético del día (máx. 85 caracteres)\n'
-        '- "intro": "Pulso de Ecuador" en 2 a 3 frases claras resumiendo los grandes ejes del día\n'
-        '- "key_themes": arreglo de 3 a 4 etiquetas cortas de los temas del día (ej. "Ciberseguridad", "Movilidad Quito", "Clima & El Niño")\n'
-        '- "audio_script": guion natural hablado en español para leer en voz alta (~75 a 110 segundos, empezando con el saludo del momento del día y cubriendo las 4 o 5 noticias más importantes de forma fluida, sin viñetas ni símbolos raros)\n'
-        '- "items": objeto donde cada clave es el story_id y su valor es {"short_title": "titular periodístico completo y claro en MÁX. 60 caracteres sin puntos suspensivos para widget", "takeaway": "qué pasó en 1-2 frases directas", "why_it_matters": "por qué importa o cómo impacta a la gente en Ecuador en 1 frase clara (máx. 150 caracteres)"}\n\n'
-        f"Historias:\n{json.dumps([{'story_id': s.story_id, 'title': s.title, 'category': s.category, 'geo_tag': s.geo_tag, 'sources_count': s.sources_count, 'one_liner': s.one_liner, 'bullets': s.ai_bullets[:2]} for s in chosen], ensure_ascii=False)}"
+        f"Eres el editor jefe de EcuadorNews (estilo The Economist Espresso / Axios Smart Brevity). "
+        f"Redacta el Informe Ejecutivo ({edition}, {date_human}) para un lector en Ecuador.\n"
+        "Con base estricta en estas historias (sin inventar datos ni cifras), devuelve un objeto JSON con:\n"
+        '- "headline": titular editorial atractivo y sintético del día (máx. 80 caracteres)\n'
+        '- "intro": "Pulso de Ecuador" en 2 frases claras resumiendo los grandes ejes del día\n'
+        '- "key_themes": arreglo de 3 a 4 etiquetas cortas de los temas del día (ej. "Ciberseguridad", "Movilidad Quito", "Lluvias")\n'
+        '- "audio_script": guion natural hablado en español para leer en voz alta (~75 a 105 segundos, empezando con el saludo del momento del día y cubriendo las 4 noticias más importantes de forma fluida, sin viñetas ni símbolos raros)\n'
+        '- "number_of_the_day": objeto con el dato numérico o fecha más reveladora del día tomada estrictamente de las historias: {"value": "ej. 20 familias o 1 ene 2027 o 6 medios (máx. 18 chars)", "label": "etiqueta corta (máx. 42 chars)", "context": "explicación en 1 frase clara (máx. 135 chars)", "story_id": "id de la historia correspondiente"}\n'
+        '- "what_to_watch": arreglo de 2 a 3 avisos prácticos de qué vigilar en las próximas 24–48 horas en Ecuador según las noticias (feriados, suspensiones, lluvias, plazos, decisiones): [{"when": "Hoy | Mañana | 48h | fecha corta (máx. 12 chars)", "title": "título concreto (máx. 55 chars)", "detail": "detalle práctico en 1 frase (máx. 125 chars)", "story_id": "id relacionado o null"}]\n'
+        '- "debate_of_the_day": objeto destacando 1 sola historia multi-medio con dos ángulos distintos entre medios (o null si no aplica): {"story_id": "id", "topic": "tema central en máx. 65 chars", "angle_a": "Medio A: qué prioriza en 1 frase (máx. 115 chars)", "angle_b": "Medio B: qué prioriza en 1 frase (máx. 115 chars)"}\n'
+        '- "items": objeto donde cada clave es el story_id y su valor es {"short_title": "titular periodístico completo y claro en MÁX. 60 caracteres sin puntos suspensivos", "takeaway": "qué pasó en 1 frase directa (máx. 135 chars)", "why_it_matters": "por qué importa o cómo impacta a la gente en Ecuador en 1 frase clara (máx. 135 chars)"}\n\n'
+        f"Historias:\n{json.dumps([{'story_id': s.story_id, 'title': s.title, 'category': s.category, 'geo_tag': s.geo_tag, 'sources_count': s.sources_count, 'one_liner': s.one_liner, 'bullets': s.ai_bullets[:2], 'perspectives': s.perspectives} for s in chosen], ensure_ascii=False)}"
     )
 
     try:
@@ -672,6 +680,42 @@ def _build_daily_briefing(
                     briefing["key_themes"] = clean_themes
             if res.get("audio_script"):
                 briefing["audio_script"] = str(res["audio_script"]).strip()
+
+            num = res.get("number_of_the_day")
+            if isinstance(num, dict) and str(num.get("value") or "").strip():
+                briefing["number_of_the_day"] = {
+                    "value": str(num["value"]).strip()[:24],
+                    "label": str(num.get("label") or "").strip()[:55],
+                    "context": str(num.get("context") or "").strip()[:160],
+                    "story_id": str(num.get("story_id") or "").strip() or None,
+                }
+
+            raw_watch = res.get("what_to_watch")
+            if isinstance(raw_watch, list):
+                clean_watch = []
+                for w in raw_watch[:3]:
+                    if not isinstance(w, dict) or not str(w.get("title") or "").strip():
+                        continue
+                    clean_watch.append(
+                        {
+                            "when": str(w.get("when") or "Pronto").strip()[:16],
+                            "title": str(w["title"]).strip()[:70],
+                            "detail": str(w.get("detail") or "").strip()[:150],
+                            "story_id": str(w.get("story_id") or "").strip() or None,
+                        }
+                    )
+                if clean_watch:
+                    briefing["what_to_watch"] = clean_watch
+
+            deb = res.get("debate_of_the_day")
+            if isinstance(deb, dict) and str(deb.get("topic") or "").strip() and str(deb.get("angle_a") or "").strip():
+                briefing["debate_of_the_day"] = {
+                    "story_id": str(deb.get("story_id") or "").strip() or None,
+                    "topic": str(deb["topic"]).strip()[:80],
+                    "angle_a": str(deb["angle_a"]).strip()[:140],
+                    "angle_b": str(deb.get("angle_b") or "").strip()[:140],
+                }
+
             items = res.get("items") or res.get("takeaways") or {}
             if isinstance(items, dict):
                 for hl in briefing["highlights"]:

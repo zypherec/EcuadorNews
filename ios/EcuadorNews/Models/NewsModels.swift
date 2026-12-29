@@ -162,6 +162,50 @@ struct CoverageItem: Codable, Identifiable, Hashable, Sendable {
 
 // MARK: - Daily Briefing Contract (matches bot/public/briefing.json)
 
+struct BriefingNumberOfTheDay: Codable, Hashable, Sendable {
+    let value: String
+    let label: String
+    let context: String
+    let storyId: String?
+
+    enum CodingKeys: String, CodingKey {
+        case value
+        case label
+        case context
+        case storyId = "story_id"
+    }
+}
+
+struct BriefingWatchItem: Codable, Identifiable, Hashable, Sendable {
+    let when: String
+    let title: String
+    let detail: String
+    let storyId: String?
+
+    var id: String { "\(when)-\(title)" }
+
+    enum CodingKeys: String, CodingKey {
+        case when
+        case title
+        case detail
+        case storyId = "story_id"
+    }
+}
+
+struct BriefingDebateOfTheDay: Codable, Hashable, Sendable {
+    let storyId: String?
+    let topic: String
+    let angleA: String
+    let angleB: String
+
+    enum CodingKeys: String, CodingKey {
+        case storyId = "story_id"
+        case topic
+        case angleA = "angle_a"
+        case angleB = "angle_b"
+    }
+}
+
 struct DailyBriefing: Codable, Identifiable, Hashable, Sendable {
     let id: String
     let edition: String
@@ -175,6 +219,9 @@ struct DailyBriefing: Codable, Identifiable, Hashable, Sendable {
     let intro: String
     let keyThemes: [String]?
     let audioScript: String?
+    let numberOfTheDay: BriefingNumberOfTheDay?
+    let whatToWatch: [BriefingWatchItem]?
+    let debateOfTheDay: BriefingDebateOfTheDay?
     let highlights: [BriefingHighlight]
 
     var editionTitle: String {
@@ -229,6 +276,9 @@ struct DailyBriefing: Codable, Identifiable, Hashable, Sendable {
         case intro
         case keyThemes = "key_themes"
         case audioScript = "audio_script"
+        case numberOfTheDay = "number_of_the_day"
+        case whatToWatch = "what_to_watch"
+        case debateOfTheDay = "debate_of_the_day"
         case highlights
     }
 }
@@ -236,6 +286,7 @@ struct DailyBriefing: Codable, Identifiable, Hashable, Sendable {
 struct BriefingHighlight: Codable, Identifiable, Hashable, Sendable {
     let storyId: String
     let title: String
+    let shortTitle: String?
     let takeaway: String
     let whyItMatters: String?
     let category: String
@@ -245,6 +296,13 @@ struct BriefingHighlight: Codable, Identifiable, Hashable, Sendable {
     let leadUrl: String
 
     var id: String { storyId }
+
+    var displayShortTitle: String {
+        if let shortTitle, !shortTitle.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return shortTitle
+        }
+        return title
+    }
 
     var resolvedWhyItMatters: String {
         if let whyItMatters, !whyItMatters.isEmpty { return whyItMatters }
@@ -264,6 +322,7 @@ struct BriefingHighlight: Codable, Identifiable, Hashable, Sendable {
     enum CodingKeys: String, CodingKey {
         case storyId = "story_id"
         case title
+        case shortTitle = "short_title"
         case takeaway
         case whyItMatters = "why_it_matters"
         case category
