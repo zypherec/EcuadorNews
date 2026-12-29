@@ -230,8 +230,6 @@ final class NewsStore {
         switch selectedCinemaSection {
         case .nowPlaying:
             return feed.nowPlaying
-        case .newReleases:
-            return feed.nowPlaying.filter(\.isNewRelease)
         case .upcoming:
             return feed.upcoming
         }

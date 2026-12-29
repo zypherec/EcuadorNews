@@ -24,6 +24,14 @@ US_TO_EC_CERT = {
     "R": "15+",
     "NC-17": "18+",
     "NR": "TP",
+    # Mexican ratings often returned as fallback for LatAm
+    "AA": "ATP",
+    "A": "ATP",
+    "B": "12+",
+    "B15": "15+",
+    "B-15": "15+",
+    "C": "18+",
+    "D": "18+",
 }
 
 
@@ -69,7 +77,9 @@ def _extract_release_and_cert(detail: dict[str, Any], fallback_date: str) -> tup
         raw_dt = str(picked.get("release_date") or "")[:10]
         if len(raw_dt) == 10:
             ec_date = raw_dt
-        ec_cert = str(picked.get("certification") or "").strip()
+        raw_c = str(picked.get("certification") or "").strip()
+        if raw_c:
+            ec_cert = US_TO_EC_CERT.get(raw_c.upper(), raw_c)
 
     if not ec_cert:
         for iso_code in ("EC", "MX", "CO", "US"):
@@ -228,7 +238,10 @@ def _can_reuse_movies_cache(cache_path: Path, max_age_hours: float = 12.0) -> di
         payload = json.loads(cache_path.read_text(encoding="utf-8"))
         if not isinstance(payload, dict):
             return None
-        if not (payload.get("now_playing") or payload.get("upcoming")):
+        # Require schema 1.1+ AND both now_playing & upcoming populated
+        if payload.get("schema_version") != "1.1":
+            return None
+        if not payload.get("now_playing") or not payload.get("upcoming"):
             return None
         gen_str = str(payload.get("generated_at") or "")
         gen_dt = datetime.fromisoformat(gen_str)
@@ -294,20 +307,58 @@ def fetch_and_export_ecuador_movies(
                 )
                 up_raw.extend(res_up.get("results") or [])
 
-            # Deduplicate & cap to top 18 now_playing + top 14 upcoming for a snappy ~45 KB JSON
+            # Supplement with official TMDB Discover theatrical queries (EC often has sparse manual future dates)
+            recent_from = (today_ec - timedelta(days=45)).isoformat()
+            today_str = today_ec.isoformat()
+            tomorrow_str = (today_ec + timedelta(days=2)).isoformat()
+            future_to = (today_ec + timedelta(days=240)).isoformat()
+
+            if len(now_raw) < 14:
+                res_disc_now = _tmdb_get(
+                    client,
+                    "/discover/movie",
+                    base_params,
+                    {
+                        "language": "es-EC",
+                        "sort_by": "popularity.desc",
+                        "with_release_type": "2|3",
+                        "primary_release_date.gte": recent_from,
+                        "primary_release_date.lte": today_str,
+                        "page": 1,
+                    },
+                )
+                now_raw.extend(res_disc_now.get("results") or [])
+
+            for disc_page in (1, 2):
+                res_disc_up = _tmdb_get(
+                    client,
+                    "/discover/movie",
+                    base_params,
+                    {
+                        "language": "es-EC",
+                        "sort_by": "popularity.desc",
+                        "with_release_type": "2|3",
+                        "primary_release_date.gte": tomorrow_str,
+                        "primary_release_date.lte": future_to,
+                        "page": disc_page,
+                    },
+                )
+                up_raw.extend(res_disc_up.get("results") or [])
+
+            # Deduplicate & cap to top 16 now_playing + top 16 upcoming for a snappy ~55 KB JSON
             seen_ids: set[int] = set()
             tasks: list[tuple[dict[str, Any], str]] = []
 
             for item in sorted(now_raw, key=lambda x: float(x.get("popularity") or 0), reverse=True):
                 mid = item.get("id")
-                if mid and int(mid) not in seen_ids and len(tasks) < 18:
+                if mid and int(mid) not in seen_ids and item.get("poster_path") and len(tasks) < 16:
                     seen_ids.add(int(mid))
                     tasks.append((item, "now_playing"))
 
             up_count = 0
             for item in sorted(up_raw, key=lambda x: float(x.get("popularity") or 0), reverse=True):
                 mid = item.get("id")
-                if mid and int(mid) not in seen_ids and up_count < 14:
+                if mid and int(mid) not in seen_ids and item.get("poster_path") and up_count < 16:
                     seen_ids.add(int(mid))
                     tasks.append((item, "upcoming"))
                     up_count += 1
@@ -351,7 +402,7 @@ def fetch_and_export_ecuador_movies(
                 genre_set.add(g)
 
         payload: dict[str, Any] = {
-            "schema_version": "1.0",
+            "schema_version": "1.1",
             "generated_at": now_ecuador_iso(),
             "region": "EC",
             "source": "TMDB",

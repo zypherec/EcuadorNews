@@ -2,15 +2,13 @@ import Foundation
 
 enum CinemaSection: String, CaseIterable, Identifiable, Hashable {
     case nowPlaying = "En Cartelera"
-    case newReleases = "Estrenos"
     case upcoming = "Próximamente"
 
     var id: String { rawValue }
 
     var compactLabel: String {
         switch self {
-        case .nowPlaying: return "Cartelera"
-        case .newReleases: return "Estrenos"
+        case .nowPlaying: return "En Cartelera"
         case .upcoming: return "Próximamente"
         }
     }
@@ -18,7 +16,6 @@ enum CinemaSection: String, CaseIterable, Identifiable, Hashable {
     var sectionHeading: String {
         switch self {
         case .nowPlaying: return "EN SALAS DE ECUADOR"
-        case .newReleases: return "ESTRENOS RECIENTES EC"
         case .upcoming: return "PRÓXIMAMENTE EN CINES"
         }
     }
@@ -141,6 +138,17 @@ struct MovieItem: Codable, Identifiable, Hashable, Sendable {
         df.timeZone = TimeZone(identifier: "America/Guayaquil") ?? TimeZone(secondsFromGMT: -5 * 3600)
         df.dateFormat = "yyyy-MM-dd"
         return df.date(from: releaseDateEC)
+    }
+
+    var releaseDateCompactEC: String {
+        guard let dt = releaseDateObject else {
+            return releaseDateEC.isEmpty ? "Pronto" : releaseDateEC
+        }
+        let df = DateFormatter()
+        df.locale = Locale(identifier: "es_EC")
+        df.timeZone = TimeZone(identifier: "America/Guayaquil") ?? TimeZone(secondsFromGMT: -5 * 3600)
+        df.dateFormat = "d MMM"
+        return df.string(from: dt)
     }
 
     var releaseDateShortEC: String {

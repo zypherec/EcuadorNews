@@ -368,14 +368,16 @@ struct MoviesView: View {
                         .foregroundStyle(.primary)
                         .lineLimit(2)
                         .multilineTextAlignment(.leading)
+                        .frame(minHeight: 34, alignment: .topLeading)
 
-                    Text("\(movie.genres.first ?? "Cine") · \(movie.releaseDateShortEC)")
+                    Text("\(movie.genres.first ?? "Cine") · \(movie.releaseDateCompactEC)")
                         .font(.caption2.weight(.medium))
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                 }
                 .padding(10)
             }
+            .frame(maxHeight: .infinity, alignment: .top)
             .background(EditorialTheme.cardSurface)
             .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
             .overlay(
@@ -451,8 +453,7 @@ struct MoviesView: View {
 
     private func featuredBadgeText(for movie: MovieItem) -> String {
         switch store.selectedCinemaSection {
-        case .nowPlaying: return "DESTACADA EN ECUADOR"
-        case .newReleases: return "ESTRENO DE TEMPORADA"
+        case .nowPlaying: return movie.isNewRelease ? "ESTRENO EN ECUADOR" : "DESTACADA EN ECUADOR"
         case .upcoming: return "PRÓXIMAMENTE"
         }
     }
