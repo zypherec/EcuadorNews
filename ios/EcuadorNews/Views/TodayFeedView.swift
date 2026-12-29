@@ -294,21 +294,21 @@ struct TodayFeedView: View {
         return HStack(spacing: 10) {
             // Left Bento Tile: Quito GPS Weather + EV / Pico y Placa
             Button(action: onOpenQuito) {
-                VStack(alignment: .leading, spacing: 5) {
-                    HStack(spacing: 6) {
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(spacing: 5) {
                         Image(systemName: weather?.symbolName ?? "cloud.sun.fill")
                             .symbolRenderingMode(.multicolor)
-                            .font(.system(size: 18))
+                            .font(.system(size: 16))
 
                         Text(weather.map { "\(Int(round($0.temperatureC)))°C" } ?? "Quito")
-                            .font(.system(size: 16, weight: .black))
+                            .font(.system(size: 15, weight: .black))
                             .foregroundStyle(.primary)
                             .lineLimit(1)
 
                         Spacer(minLength: 2)
 
                         Image(systemName: "chevron.right")
-                            .font(.system(size: 10, weight: .bold))
+                            .font(.system(size: 9.5, weight: .bold))
                             .foregroundStyle(.tertiary)
                     }
 
@@ -322,6 +322,7 @@ struct TodayFeedView: View {
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle((weather?.currentRainProbability ?? 0) >= 50 ? .blue : .secondary)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.88)
 
                     Text(
                         pico.isUserExemptEV
@@ -332,34 +333,35 @@ struct TodayFeedView: View {
                     .foregroundStyle(pico.isUserRestrictedToday ? EditorialTheme.crimson : .green)
                     .lineLimit(1)
                 }
-                .padding(11)
+                .padding(.horizontal, 11)
+                .padding(.vertical, 10)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                .background(EditorialTheme.cardSurface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .background(EditorialTheme.cardSurface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .overlay(
-                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
                         .stroke(Color.primary.opacity(0.05), lineWidth: 1)
                 )
             }
             .buttonStyle(.plain)
 
-            // Right Bento Tile: Briefing IA
+            // Right Bento Tile: Briefing IA (compact, zero truncation, symmetrical with Quito tile)
             if let briefing = store.briefing {
                 Button(action: onOpenBriefing) {
-                    VStack(alignment: .leading, spacing: 5) {
+                    VStack(alignment: .leading, spacing: 4) {
                         HStack(spacing: 5) {
                             Image(systemName: "sparkles")
-                                .font(.system(size: 10, weight: .bold))
+                                .font(.system(size: 9.5, weight: .bold))
                                 .foregroundStyle(.white)
-                                .frame(width: 20, height: 20)
+                                .frame(width: 19, height: 19)
                                 .background(EditorialTheme.crimson, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
 
                             Text("Briefing")
-                                .font(.system(size: 13.5, weight: .bold))
+                                .font(.system(size: 14, weight: .bold))
                                 .foregroundStyle(.primary)
                                 .lineLimit(1)
 
                             Text("\(briefing.resolvedReadingMinutes)m")
-                                .font(.system(size: 10, weight: .heavy))
+                                .font(.system(size: 9.5, weight: .heavy))
                                 .foregroundStyle(EditorialTheme.crimson)
                                 .padding(.horizontal, 5)
                                 .padding(.vertical, 1.5)
@@ -368,21 +370,27 @@ struct TodayFeedView: View {
                             Spacer(minLength: 2)
 
                             Image(systemName: "chevron.right")
-                                .font(.system(size: 10, weight: .bold))
+                                .font(.system(size: 9.5, weight: .bold))
                                 .foregroundStyle(EditorialTheme.crimson)
                         }
 
-                        Text(briefing.headline)
-                            .font(.system(size: 11, weight: .medium))
+                        Text("\(briefing.editionTitle) lista")
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(.primary)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.9)
+
+                        Text("\(briefing.highlights.count) claves · \(briefing.generatedBy == "gemini" ? "Gemini IA" : "Resumen")")
+                            .font(.system(size: 10.5, weight: .semibold))
                             .foregroundStyle(.secondary)
-                            .lineLimit(2)
-                            .multilineTextAlignment(.leading)
+                            .lineLimit(1)
                     }
-                    .padding(11)
+                    .padding(.horizontal, 11)
+                    .padding(.vertical, 10)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                    .background(EditorialTheme.cardSurface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                    .background(EditorialTheme.cardSurface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                     .overlay(
-                        RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        RoundedRectangle(cornerRadius: 16, style: .continuous)
                             .stroke(Color.primary.opacity(0.05), lineWidth: 1)
                     )
                 }
