@@ -191,10 +191,10 @@ final class NewsStore {
             }
         }
         return matched.sorted { lhs, rhs in
-            if lhs.importanceScore != rhs.importanceScore {
-                return lhs.importanceScore > rhs.importanceScore
+            if lhs.updatedAt != rhs.updatedAt {
+                return lhs.updatedAt > rhs.updatedAt
             }
-            return lhs.updatedAt > rhs.updatedAt
+            return lhs.importanceScore > rhs.importanceScore
         }
     }
 

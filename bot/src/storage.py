@@ -405,10 +405,36 @@ class NewsStorage:
         self,
         output_path: Path,
         stories: list[StoryCluster],
-        limit: int = 220,
+        limit: int = 160,
+        niche_per_source_limit: int = 15,
+        niche_total_limit: int = 140,
     ) -> None:
         output_path.parent.mkdir(parents=True, exist_ok=True)
-        sliced = stories[:limit]
+        # Partition into guaranteed buckets so specialized niche feeds are never cut off
+        # by higher-scoring multi-source Ecuador general headlines.
+        general_stories = [s for s in stories if s.feed_scope != "niche"][:limit]
+        niche_candidates = sorted(
+            [s for s in stories if s.feed_scope == "niche"],
+            key=lambda s: (s.updated_at, s.importance_score),
+            reverse=True,
+        )
+        niche_by_source_count: dict[str, int] = {}
+        niche_selected: list[StoryCluster] = []
+        for s in niche_candidates:
+            src_key = (
+                s.articles[0].get("source_id", s.lead_source)
+                if s.articles
+                else s.lead_source
+            ).lower()
+            used = niche_by_source_count.get(src_key, 0)
+            if used >= niche_per_source_limit:
+                continue
+            niche_by_source_count[src_key] = used + 1
+            niche_selected.append(s)
+            if len(niche_selected) >= niche_total_limit:
+                break
+
+        sliced = general_stories + niche_selected
 
         categories_count: dict[str, int] = {}
         subcategories_tree: dict[str, dict[str, int]] = {}

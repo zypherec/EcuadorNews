@@ -360,6 +360,24 @@ struct SourcesView: View {
 
     @ViewBuilder
     private var mySourcesContent: some View {
+        if !nicheSources.isEmpty {
+            HStack {
+                Text("ESPECIALIZADAS · SOLO SECCIONES")
+                    .font(.caption.weight(.heavy))
+                    .tracking(0.8)
+                    .foregroundStyle(.green)
+                Spacer()
+                Text("\(nicheSources.count) activas")
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(.top, 2)
+
+            ForEach(nicheSources) { source in
+                sourceRowCard(source)
+            }
+        }
+
         HStack {
             Text("PRENSA ECUADOR · PORTADA")
                 .font(.caption.weight(.heavy))
@@ -370,25 +388,25 @@ struct SourcesView: View {
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
         }
-        .padding(.top, 2)
+        .padding(.top, nicheSources.isEmpty ? 2 : 8)
 
         ForEach(generalSources) { source in
             sourceRowCard(source)
         }
 
-        HStack {
-            Text("ESPECIALIZADAS · SOLO SECCIONES")
-                .font(.caption.weight(.heavy))
-                .tracking(0.8)
-                .foregroundStyle(.green)
-            Spacer()
-            Text("\(nicheSources.count) activas")
-                .font(.caption2)
-                .foregroundStyle(.tertiary)
-        }
-        .padding(.top, 8)
-
         if nicheSources.isEmpty {
+            HStack {
+                Text("ESPECIALIZADAS · SOLO SECCIONES")
+                    .font(.caption.weight(.heavy))
+                    .tracking(0.8)
+                    .foregroundStyle(.green)
+                Spacer()
+                Text("0 activas")
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(.top, 8)
+
             Button {
                 withAnimation(.snappy(duration: 0.2)) {
                     store.sourcesDisplayMode = .discover
@@ -407,10 +425,6 @@ struct SourcesView: View {
                 .background(EditorialTheme.cardSurface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             }
             .buttonStyle(.plain)
-        } else {
-            ForEach(nicheSources) { source in
-                sourceRowCard(source)
-            }
         }
     }
 
