@@ -37,6 +37,7 @@ struct RootAdaptiveView: View {
                     BriefingView(
                         isSplitMode: isUnfolded,
                         onSelectStory: { handleSelectStory($0, in: .briefing) },
+                        onOpenQuito: { store.selectedTab = .quito },
                         onOpenSettings: { showSettings = true }
                     )
                 }
@@ -209,6 +210,11 @@ struct RootAdaptiveView: View {
                 } : nil
             )
             .id(story.storyId)
+        } else if store.selectedTab == .briefing {
+            BriefingSecondaryPaneView(
+                onSelectStory: { handleSelectStory($0, in: .briefing) },
+                onOpenQuito: { store.selectedTab = .quito }
+            )
         } else {
             contextualEmptyDetailPane
         }

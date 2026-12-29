@@ -1,9 +1,23 @@
 import SwiftUI
 
+struct BriefingRecommendation: Identifiable {
+    let id: String
+    let icon: String
+    let tint: Color
+    let tag: String
+    let title: String
+    let detail: String
+    let actionTab: AppTab?
+}
+
+/// Primary Briefing view:
+/// - Compact (5.4"): Full vertical stack (Hero + Audio -> Para tener en cuenta -> Cifra -> Qué vigilar -> Debate)
+/// - Unfolded (7.6" Left Pane): Masthead + Hero Editorial Card + Audio Player (+ quick metadata footer)
 struct BriefingView: View {
     @Environment(NewsStore.self) private var store
     var isSplitMode: Bool = false
     let onSelectStory: (Story) -> Void
+    var onOpenQuito: (() -> Void)? = nil
     var onOpenSettings: (() -> Void)? = nil
 
     @State private var audioPlayer = BriefingAudioPlayer()
@@ -20,19 +34,31 @@ struct BriefingView: View {
                     mastheadRow(briefing)
                     editorialHeroCard(briefing)
 
-                    // 1. La Cifra del Día
-                    if let stat = resolvedNumberOfTheDay(from: briefing) {
-                        numberOfTheDayCard(stat)
-                    }
-
-                    // 2. Qué vigilar en 24–48 h (Clean Editorial Vertical Timeline)
-                    if let watchItems = briefing.whatToWatch, !watchItems.isEmpty {
-                        whatToWatchCard(watchItems)
-                    }
-
-                    // 3. El Debate del Día (Contrasting Media Angles)
-                    if let debate = resolvedDebateOfTheDay(from: briefing) {
-                        debateOfTheDayCard(debate)
+                    if isSplitMode {
+                        // Clean subtle cue on 7.6" left pane (all executive blocks live on the right pane!)
+                        HStack(spacing: 10) {
+                            Image(systemName: "rectangle.righthalf.inset.filled")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(EditorialTheme.crimson)
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text("Panel ejecutivo a la derecha")
+                                    .font(.caption.weight(.bold))
+                                    .foregroundStyle(.primary)
+                                Text("Recomendaciones del día, Cifra, Radar 48 h y Debate de medios.")
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                        }
+                        .padding(13)
+                        .background(EditorialTheme.cardSurface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    } else {
+                        // Compact 5.4": show the full executive digest inline vertically
+                        BriefingExecutiveBlocksStack(
+                            briefing: briefing,
+                            onSelectStory: onSelectStory,
+                            onOpenQuito: onOpenQuito
+                        )
                     }
                 } else {
                     ContentUnavailableView(
@@ -52,6 +78,10 @@ struct BriefingView: View {
         .toolbar(.hidden, for: .navigationBar)
         .refreshable {
             await store.refresh()
+            await OpenMeteoService.shared.refreshIfNeeded(
+                for: QuitoLocationService.shared.currentCoordinate,
+                force: true
+            )
         }
         .onDisappear {
             audioPlayer.stop()
@@ -104,7 +134,7 @@ struct BriefingView: View {
     // MARK: - Crimson Editorial Hero + Audio Briefing Player
 
     private func editorialHeroCard(_ briefing: DailyBriefing) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 15) {
             HStack(spacing: 8) {
                 Text(briefing.editionTitle.uppercased())
                     .font(.system(size: 10, weight: .heavy))
@@ -126,14 +156,14 @@ struct BriefingView: View {
             }
 
             Text(briefing.headline)
-                .font(EditorialTheme.serifTitle(22, weight: .bold))
+                .font(EditorialTheme.serifTitle(isSplitMode ? 24 : 22, weight: .bold))
                 .foregroundStyle(.white)
                 .fixedSize(horizontal: false, vertical: true)
 
             Text(briefing.intro)
-                .font(.subheadline)
+                .font(isSplitMode ? .body : .subheadline)
                 .foregroundStyle(.white.opacity(0.92))
-                .lineSpacing(3)
+                .lineSpacing(3.5)
 
             // Subtle edge-faded "Temas del día" chips
             let themes = briefing.resolvedThemes
@@ -225,10 +255,10 @@ struct BriefingView: View {
                     .animation(.linear(duration: 0.2), value: audioPlayer.progress)
                 }
             }
-            .padding(11)
+            .padding(12)
             .background(.black.opacity(0.24), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
-        .padding(18)
+        .padding(isSplitMode ? 20 : 18)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
             LinearGradient(
@@ -244,8 +274,141 @@ struct BriefingView: View {
         )
         .shadow(color: EditorialTheme.crimson.opacity(0.22), radius: 14, y: 6)
     }
+}
 
-    // MARK: - 1. La Cifra del Día
+/// Right-hand executive digest pane for Unfolded 7.6" iPhone Duo (paired next to the Crimson Hero on the left).
+struct BriefingSecondaryPaneView: View {
+    @Environment(NewsStore.self) private var store
+    let onSelectStory: (Story) -> Void
+    var onOpenQuito: (() -> Void)? = nil
+
+    var body: some View {
+        ScrollView {
+            if let briefing = store.briefing {
+                BriefingExecutiveBlocksStack(
+                    briefing: briefing,
+                    onSelectStory: onSelectStory,
+                    onOpenQuito: onOpenQuito
+                )
+                .padding(.horizontal, 18)
+                .padding(.top, 14)
+                .padding(.bottom, 32)
+            } else {
+                ContentUnavailableView(
+                    "Briefing en preparación",
+                    systemImage: "sparkles",
+                    description: Text("El panel ejecutivo aparecerá aquí en unos segundos.")
+                )
+                .padding(.top, 80)
+            }
+        }
+        .background(EditorialTheme.pageBackground)
+    }
+}
+
+/// Shared executive blocks rendered in 5.4" (below Hero) and in 7.6" (on the Right Pane).
+struct BriefingExecutiveBlocksStack: View {
+    @Environment(NewsStore.self) private var store
+    let briefing: DailyBriefing
+    let onSelectStory: (Story) -> Void
+    var onOpenQuito: (() -> Void)? = nil
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 15) {
+            // 1. Personalized Assistant Recommendations (Weather GPS, Upcoming Holidays, Mobility/EV, Services)
+            let recs = buildSmartRecommendations()
+            if !recs.isEmpty {
+                recommendationsCard(recs)
+            }
+
+            // 2. La Cifra del Día
+            if let stat = resolvedNumberOfTheDay(from: briefing) {
+                numberOfTheDayCard(stat)
+            }
+
+            // 3. Qué vigilar en 24–48 h (Clean Editorial Vertical Timeline)
+            if let watchItems = briefing.whatToWatch, !watchItems.isEmpty {
+                whatToWatchCard(watchItems)
+            }
+
+            // 4. El Debate del Día (Contrasting Media Angles)
+            if let debate = resolvedDebateOfTheDay(from: briefing) {
+                debateOfTheDayCard(debate)
+            }
+        }
+    }
+
+    // MARK: - 1. Para tener en cuenta hoy (Smart AI-style Personal Assistant Card)
+
+    private func recommendationsCard(_ items: [BriefingRecommendation]) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 6) {
+                Image(systemName: "wand.and.stars")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(EditorialTheme.crimson)
+                Text("PARA TENER EN CUENTA HOY")
+                    .font(.system(size: 10.5, weight: .heavy))
+                    .tracking(0.8)
+                    .foregroundStyle(EditorialTheme.crimson)
+                Spacer()
+                Text("Personalizado")
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+
+            VStack(spacing: 9) {
+                ForEach(items) { rec in
+                    Button {
+                        if rec.actionTab == .quito {
+                            onOpenQuito?()
+                        }
+                    } label: {
+                        HStack(alignment: .top, spacing: 11) {
+                            Image(systemName: rec.icon)
+                                .font(.system(size: 14, weight: .bold))
+                                .foregroundStyle(rec.tint)
+                                .frame(width: 32, height: 32)
+                                .background(rec.tint.opacity(0.13), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+
+                            VStack(alignment: .leading, spacing: 2) {
+                                HStack(spacing: 6) {
+                                    Text(rec.tag.uppercased())
+                                        .font(.system(size: 9, weight: .heavy))
+                                        .tracking(0.5)
+                                        .foregroundStyle(rec.tint)
+                                    Spacer()
+                                    if rec.actionTab != nil {
+                                        Image(systemName: "chevron.right")
+                                            .font(.system(size: 9.5, weight: .bold))
+                                            .foregroundStyle(.tertiary)
+                                    }
+                                }
+                                Text(rec.title)
+                                    .font(.caption.weight(.bold))
+                                    .foregroundStyle(.primary)
+                                    .multilineTextAlignment(.leading)
+                                Text(rec.detail)
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                                    .lineSpacing(2)
+                                    .multilineTextAlignment(.leading)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                        .padding(10)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color(uiColor: .tertiarySystemFill).opacity(0.55), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+        .padding(16)
+        .background(EditorialTheme.cardSurface, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .shadow(color: .black.opacity(0.05), radius: 10, y: 4)
+    }
+
+    // MARK: - 2. La Cifra del Día
 
     private func numberOfTheDayCard(_ stat: BriefingNumberOfTheDay) -> some View {
         Button {
@@ -267,7 +430,7 @@ struct BriefingView: View {
                         .minimumScaleFactor(0.75)
                         .lineLimit(1)
                 }
-                .frame(minWidth: 100, alignment: .leading)
+                .frame(minWidth: 96, alignment: .leading)
 
                 Rectangle()
                     .fill(Color.primary.opacity(0.10))
@@ -301,7 +464,7 @@ struct BriefingView: View {
         .buttonStyle(.plain)
     }
 
-    // MARK: - 2. Qué vigilar en 24–48 h (Clean Vertical Editorial Timeline)
+    // MARK: - 3. Qué vigilar en 24–48 h (Clean Vertical Editorial Timeline)
 
     private func whatToWatchCard(_ items: [BriefingWatchItem]) -> some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -328,7 +491,6 @@ struct BriefingView: View {
                         }
                     } label: {
                         HStack(alignment: .top, spacing: 12) {
-                            // Clean vertical timeline rail (dot + hairline)
                             VStack(spacing: 0) {
                                 Circle()
                                     .fill(EditorialTheme.crimson)
@@ -390,7 +552,7 @@ struct BriefingView: View {
         .shadow(color: .black.opacity(0.05), radius: 10, y: 4)
     }
 
-    // MARK: - 3. El Debate del Día (Contrasting Media Angles)
+    // MARK: - 4. El Debate del Día (Contrasting Media Angles)
 
     private func debateOfTheDayCard(_ debate: BriefingDebateOfTheDay) -> some View {
         Button {
@@ -454,6 +616,112 @@ struct BriefingView: View {
             .shadow(color: .black.opacity(0.05), radius: 10, y: 4)
         }
         .buttonStyle(.plain)
+    }
+
+    // MARK: - Smart Personal Assistant Recommendations (Real Live Signals)
+
+    private func buildSmartRecommendations() -> [BriefingRecommendation] {
+        var list: [BriefingRecommendation] = []
+        let pico = PicoYPlacaEngine.shared
+        let weather = OpenMeteoService.shared.snapshot
+        let sector = QuitoLocationService.shared.locationLabel.components(separatedBy: ",").first ?? "Quito"
+
+        // 1. Weather recommendation (rain / high UV / cold night)
+        if let weather {
+            let maxRain = weather.hourly.prefix(6).map(\.rainProbability).max() ?? 0
+            if maxRain >= 50 {
+                let hint = weather.nextRainHint ?? "Lluvia probable (\(maxRain)%)"
+                list.append(
+                    BriefingRecommendation(
+                        id: "rec_rain",
+                        icon: "umbrella.fill",
+                        tint: .blue,
+                        tag: "Clima · \(sector)",
+                        title: "Lleva paraguas o chaqueta impermeable",
+                        detail: "\(hint) en las próximas horas (\(Int(round(weather.temperatureC)))°C ahora). Conduce con precaución.",
+                        actionTab: .quito
+                    )
+                )
+            } else if weather.uvIndex >= 6 {
+                list.append(
+                    BriefingRecommendation(
+                        id: "rec_uv",
+                        icon: "sun.max.fill",
+                        tint: .orange,
+                        tag: "Radiación · \(sector)",
+                        title: "Índice UV \(weather.uvCategory.label.lowercased()) (UV \(Int(round(weather.uvIndex))))",
+                        detail: "Usa protector solar y gafas si sales al mediodía en \(sector).",
+                        actionTab: .quito
+                    )
+                )
+            }
+        }
+
+        // 2. Upcoming official holiday in Ecuador / Quito
+        if let holiday = pico.nextUpcomingHoliday(withinDays: 45) {
+            let whenTitle: String
+            switch holiday.daysAway {
+            case 0: whenTitle = "Hoy es feriado: \(holiday.name)"
+            case 1: whenTitle = "Mañana es feriado: \(holiday.name)"
+            default: whenTitle = "En \(holiday.daysAway) días: \(holiday.name)"
+            }
+            list.append(
+                BriefingRecommendation(
+                    id: "rec_holiday",
+                    icon: "calendar.badge.clock",
+                    tint: .purple,
+                    tag: "Feriado Ecuador",
+                    title: whenTitle,
+                    detail: "\(holiday.dateText) — Planifica trámites y viajes con anticipación (libre circulación en Quito).",
+                    actionTab: .quito
+                )
+            )
+        }
+
+        // 3. Mobility / Route alerts or Pico y Placa suspension
+        if let alertRoute = QuitoMobilityManager.shared.activeRoutes.first(where: { $0.hasAlert }) {
+            let corridor = alertRoute.matchedAlerts.first?.corridor ?? alertRoute.primaryRoadSummary
+            list.append(
+                BriefingRecommendation(
+                    id: "rec_route",
+                    icon: "car.side.fill",
+                    tint: EditorialTheme.crimson,
+                    tag: "Tu ruta a \(alertRoute.place.name)",
+                    title: "Toma precaución en \(corridor)",
+                    detail: "Tiempo estimado actual: \(alertRoute.expectedMinutes) min (\(alertRoute.severity.rawValue.lowercased())). Revisa el mapa en Quito.",
+                    actionTab: .quito
+                )
+            )
+        } else if let picoNotice = store.quitoFeed?.picoYPlacaNotice {
+            list.append(
+                BriefingRecommendation(
+                    id: "rec_pico_notice",
+                    icon: "megaphone.fill",
+                    tint: .orange,
+                    tag: "Movilidad Quito",
+                    title: picoNotice.title,
+                    detail: "Reportado por \(picoNotice.sourceName). Verifica los detalles antes de salir.",
+                    actionTab: .quito
+                )
+            )
+        } else {
+            let status = pico.evaluate()
+            if status.isUserRestrictedToday {
+                list.append(
+                    BriefingRecommendation(
+                        id: "rec_pico_today",
+                        icon: "exclamationmark.octagon.fill",
+                        tint: EditorialTheme.crimson,
+                        tag: "Pico y Placa Hoy",
+                        title: status.headline,
+                        detail: status.subtitle,
+                        actionTab: .quito
+                    )
+                )
+            }
+        }
+
+        return Array(list.prefix(3))
     }
 
     // MARK: - Smart Fallbacks

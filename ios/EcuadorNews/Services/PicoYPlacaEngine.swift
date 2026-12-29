@@ -221,6 +221,50 @@ final class PicoYPlacaEngine {
         }
     }
 
+    struct UpcomingHoliday: Sendable {
+        let name: String
+        let dateText: String
+        let daysAway: Int
+    }
+
+    /// Returns the next official Ecuador / Quito holiday within the next 45 days.
+    func nextUpcomingHoliday(from date: Date = .now, withinDays: Int = 45) -> UpcomingHoliday? {
+        let tz = TimeZone(identifier: "America/Guayaquil") ?? TimeZone(secondsFromGMT: -5 * 3600)!
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = tz
+
+        let inDF = DateFormatter()
+        inDF.locale = Locale(identifier: "en_US_POSIX")
+        inDF.timeZone = tz
+        inDF.dateFormat = "yyyy-MM-dd"
+
+        let outDF = DateFormatter()
+        outDF.locale = Locale(identifier: "es_EC")
+        outDF.timeZone = tz
+        outDF.dateFormat = "d 'de' MMMM"
+
+        let startToday = cal.startOfDay(for: date)
+        var best: (days: Int, name: String, dt: Date)?
+
+        for (key, name) in Self.holidays {
+            guard let dt = inDF.date(from: key) else { continue }
+            let startHol = cal.startOfDay(for: dt)
+            let days = cal.dateComponents([.day], from: startToday, to: startHol).day ?? -1
+            if days >= 0 && days <= withinDays {
+                if best == nil || days < best!.days {
+                    best = (days, name, dt)
+                }
+            }
+        }
+
+        guard let best else { return nil }
+        return UpcomingHoliday(
+            name: best.name,
+            dateText: outDF.string(from: best.dt),
+            daysAway: best.days
+        )
+    }
+
     private func restrictedWeekdayNumber(for digit: Int) -> Int {
         switch digit {
         case 1, 2: return 2 // Mon
