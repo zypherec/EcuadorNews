@@ -32,10 +32,38 @@
 		B00200020000000000000001 /* seed_stories.json in Resources */ = {isa = PBXBuildFile; fileRef = F00200020000000000000001 /* seed_stories.json */; };
 		B00200030000000000000001 /* seed_briefing.json in Resources */ = {isa = PBXBuildFile; fileRef = F00200030000000000000001 /* seed_briefing.json */; };
 		B00200050000000000000001 /* seed_sources.json in Resources */ = {isa = PBXBuildFile; fileRef = F00200050000000000000001 /* seed_sources.json */; };
+		B00300010000000000000001 /* WidgetFeedProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00300010000000000000001 /* WidgetFeedProvider.swift */; };
+		B00300020000000000000001 /* EcuadorNewsWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00300020000000000000001 /* EcuadorNewsWidgets.swift */; };
+		B00300030000000000000001 /* EcuadorNewsWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A00200010000000000000001 /* EcuadorNewsWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		CP0100010000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = P00100010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = T00200010000000000000001;
+			remoteInfo = EcuadorNewsWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E00100010000000000000001 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B00300030000000000000001 /* EcuadorNewsWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		A00100010000000000000001 /* EcuadorNews.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EcuadorNews.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A00200010000000000000001 /* EcuadorNewsWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = EcuadorNewsWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		F00100010000000000000001 /* EcuadorNewsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EcuadorNewsApp.swift; sourceTree = "<group>"; };
 		F00100020000000000000001 /* NewsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsModels.swift; sourceTree = "<group>"; };
 		F00100030000000000000001 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
@@ -62,10 +90,20 @@
 		F00200030000000000000001 /* seed_briefing.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = seed_briefing.json; sourceTree = "<group>"; };
 		F00200050000000000000001 /* seed_sources.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = seed_sources.json; sourceTree = "<group>"; };
 		F00200040000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F00300010000000000000001 /* WidgetFeedProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetFeedProvider.swift; sourceTree = "<group>"; };
+		F00300020000000000000001 /* EcuadorNewsWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EcuadorNewsWidgets.swift; sourceTree = "<group>"; };
+		F00300030000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		D00100010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D00200010000000000000001 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -79,6 +117,7 @@
 			isa = PBXGroup;
 			children = (
 				G00100010000000000000001 /* EcuadorNews */,
+				G00200010000000000000001 /* EcuadorNewsWidgets */,
 				G00000020000000000000001 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -87,6 +126,7 @@
 			isa = PBXGroup;
 			children = (
 				A00100010000000000000001 /* EcuadorNews.app */,
+				A00200010000000000000001 /* EcuadorNewsWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -104,6 +144,16 @@
 				G00100070000000000000001 /* Resources */,
 			);
 			path = EcuadorNews;
+			sourceTree = "<group>";
+		};
+		G00200010000000000000001 /* EcuadorNewsWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				F00300010000000000000001 /* WidgetFeedProvider.swift */,
+				F00300020000000000000001 /* EcuadorNewsWidgets.swift */,
+				F00300030000000000000001 /* Info.plist */,
+			);
+			path = EcuadorNewsWidgets;
 			sourceTree = "<group>";
 		};
 		G00100020000000000000001 /* Models */ = {
@@ -182,15 +232,34 @@
 				S00100010000000000000001 /* Sources */,
 				D00100010000000000000001 /* Frameworks */,
 				R00100010000000000000001 /* Resources */,
+				E00100010000000000000001 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				TD0100010000000000000001 /* PBXTargetDependency */,
 			);
 			name = EcuadorNews;
 			productName = EcuadorNews;
 			productReference = A00100010000000000000001 /* EcuadorNews.app */;
 			productType = "com.apple.product-type.application";
+		};
+		T00200010000000000000001 /* EcuadorNewsWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C00300010000000000000001 /* Build configuration list for PBXNativeTarget "EcuadorNewsWidgets" */;
+			buildPhases = (
+				S00200010000000000000001 /* Sources */,
+				D00200010000000000000001 /* Frameworks */,
+				R00200010000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = EcuadorNewsWidgets;
+			productName = EcuadorNewsWidgets;
+			productReference = A00200010000000000000001 /* EcuadorNewsWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -203,6 +272,9 @@
 				LastUpgradeCheck = 2730;
 				TargetAttributes = {
 					T00100010000000000000001 = {
+						CreatedOnToolsVersion = 27.3;
+					};
+					T00200010000000000000001 = {
 						CreatedOnToolsVersion = 27.3;
 					};
 				};
@@ -222,6 +294,7 @@
 			projectRoot = "";
 			targets = (
 				T00100010000000000000001 /* EcuadorNews */,
+				T00200010000000000000001 /* EcuadorNewsWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -235,6 +308,13 @@
 				B00200020000000000000001 /* seed_stories.json in Resources */,
 				B00200030000000000000001 /* seed_briefing.json in Resources */,
 				B00200050000000000000001 /* seed_sources.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		R00200010000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -269,7 +349,24 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		S00200010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00300010000000000000001 /* WidgetFeedProvider.swift in Sources */,
+				B00300020000000000000001 /* EcuadorNewsWidgets.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		TD0100010000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = T00200010000000000000001 /* EcuadorNewsWidgets */;
+			targetProxy = CP0100010000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		C10100010000000000000001 /* Debug */ = {
@@ -360,6 +457,54 @@
 			};
 			name = Release;
 		};
+		C30100010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = TX228229SV;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = EcuadorNewsWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = ec.ecuadornews.app.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C30100020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = TX228229SV;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = EcuadorNewsWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = ec.ecuadornews.app.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -377,6 +522,15 @@
 			buildConfigurations = (
 				C20100010000000000000001 /* Debug */,
 				C20100020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C00300010000000000000001 /* Build configuration list for PBXNativeTarget "EcuadorNewsWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C30100010000000000000001 /* Debug */,
+				C30100020000000000000001 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

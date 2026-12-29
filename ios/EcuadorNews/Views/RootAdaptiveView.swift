@@ -62,6 +62,9 @@ struct RootAdaptiveView: View {
                 store.selectedTab = .briefing
             }
         }
+        .onOpenURL { url in
+            handleDeepLink(url)
+        }
         // Reset right-pane selection cleanly whenever switching tabs in unfolded 7.6" mode
         .onChange(of: store.selectedTab) { _, _ in
             store.selectedStoryID = nil
@@ -92,6 +95,32 @@ struct RootAdaptiveView: View {
             case .today: todayPath.append(story)
             case .briefing: briefingPath.append(story)
             case .sources: sourcesPath.append(story)
+            }
+        }
+    }
+
+    private func handleDeepLink(_ url: URL) {
+        guard url.scheme?.lowercased() == "ecuadornews" else { return }
+        let host = url.host?.lowercased() ?? ""
+
+        if host == "briefing" {
+            store.selectedTab = .briefing
+            return
+        }
+
+        if host == "story" {
+            let storyID = url.pathComponents.dropFirst().first ?? ""
+            guard !storyID.isEmpty else { return }
+            store.selectedTab = .today
+            if let matched = store.story(withID: storyID) {
+                handleSelectStory(matched, in: .today)
+            } else {
+                Task {
+                    await store.refresh()
+                    if let matched = store.story(withID: storyID) {
+                        handleSelectStory(matched, in: .today)
+                    }
+                }
             }
         }
     }
