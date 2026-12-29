@@ -6,6 +6,7 @@ struct TodayFeedView: View {
     let isSplitMode: Bool
     let onSelectStory: (Story) -> Void
     let onOpenBriefing: () -> Void
+    let onOpenQuito: () -> Void
     let onOpenSettings: () -> Void
 
     @State private var isSearching = false
@@ -168,6 +169,11 @@ struct TodayFeedView: View {
                 )
                 .padding(.horizontal, -16)
 
+                // Compact Quito Weather (GPS) + Pico y Placa Strip
+                if store.searchText.isEmpty {
+                    quitoPortadaStrip
+                }
+
                 // Briefing Diario Banner
                 if let briefing = store.briefing, store.searchText.isEmpty {
                     Button(action: onOpenBriefing) {
@@ -317,6 +323,84 @@ struct TodayFeedView: View {
         .toolbar(.hidden, for: .navigationBar)
         .refreshable {
             await store.refresh()
+            await OpenMeteoService.shared.refreshIfNeeded(
+                for: QuitoLocationService.shared.currentCoordinate,
+                force: true
+            )
         }
+    }
+
+    private var quitoPortadaStrip: some View {
+        let weather = OpenMeteoService.shared.snapshot
+        let locationLabel = QuitoLocationService.shared.locationLabel
+        let pico = PicoYPlacaEngine.shared.evaluate()
+
+        return Button(action: onOpenQuito) {
+            HStack(spacing: 10) {
+                if let weather {
+                    Image(systemName: weather.symbolName)
+                        .symbolRenderingMode(.multicolor)
+                        .font(.system(size: 20))
+                        .frame(width: 28)
+                } else {
+                    Image(systemName: "cloud.sun.fill")
+                        .symbolRenderingMode(.multicolor)
+                        .font(.system(size: 18))
+                        .frame(width: 28)
+                }
+
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: 5) {
+                        if let weather {
+                            Text("\(Int(round(weather.temperatureC)))°C · \(locationLabel.components(separatedBy: ",").first ?? "Quito")")
+                                .font(.caption.weight(.bold))
+                                .foregroundStyle(.primary)
+                                .lineLimit(1)
+                            if let rain = weather.nextRainHint {
+                                Text("·")
+                                    .font(.caption2)
+                                    .foregroundStyle(.tertiary)
+                                Text(rain)
+                                    .font(.caption2.weight(.bold))
+                                    .foregroundStyle(.blue)
+                                    .lineLimit(1)
+                            }
+                        } else {
+                            Text("\(locationLabel) · Clima en vivo")
+                                .font(.caption.weight(.bold))
+                                .foregroundStyle(.primary)
+                                .lineLimit(1)
+                        }
+                    }
+
+                    Text(pico.stripLabel)
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(pico.isUserRestrictedToday ? EditorialTheme.crimson : .green)
+                        .lineLimit(1)
+                }
+
+                Spacer(minLength: 4)
+
+                HStack(spacing: 3) {
+                    Text("Quito")
+                        .font(.system(size: 10, weight: .heavy))
+                        .foregroundStyle(pico.isUserRestrictedToday ? EditorialTheme.crimson : .green)
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 3)
+                        .background(
+                            (pico.isUserRestrictedToday ? EditorialTheme.crimsonSoft : Color.green.opacity(0.13)),
+                            in: Capsule()
+                        )
+                    Image(systemName: "chevron.right")
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(.tertiary)
+                }
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 9)
+            .background(EditorialTheme.cardSurface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .shadow(color: .black.opacity(0.04), radius: 6, y: 2)
+        }
+        .buttonStyle(.plain)
     }
 }
