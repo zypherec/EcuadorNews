@@ -105,26 +105,47 @@ def _first_sentence(text: str, max_len: int = 180) -> str:
     return sent
 
 
+def _split_sentences(text: str) -> list[str]:
+    clean = re.sub(r"\s+", " ", (text or "")).strip()
+    if not clean:
+        return []
+    parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", clean) if p.strip()]
+    return parts
+
+
 def _build_extractive_summary(story: StoryCluster) -> tuple[str, list[str]]:
-    """Build crisp fallback summary & bullets when Gemini API is unavailable."""
-    one_liner = _first_sentence(story.extractive_summary, max_len=165)
-    if not one_liner or one_liner.lower().startswith("reportado por"):
-        one_liner = story.title
+    """Build crisp fallback summary & non-duplicate bullets when Gemini API is unavailable."""
+    raw_summary = (story.extractive_summary or "").strip()
+    sentences = (
+        []
+        if not raw_summary or raw_summary.lower().startswith("reportado por")
+        else _split_sentences(raw_summary)
+    )
+
+    one_liner = _first_sentence(sentences[0], max_len=165) if sentences else story.title
+    norm_one_liner = one_liner.lower().strip(" .…")
+    norm_title = story.title.lower().strip(" .…")
 
     bullets: list[str] = []
-    if story.extractive_summary and not story.extractive_summary.startswith("Reportado por"):
-        bullets.append(_first_sentence(story.extractive_summary, max_len=210))
+    # Use subsequent sentences from the RSS extract (never duplicating one_liner)
+    for sent in sentences[1:]:
+        trimmed = _first_sentence(sent, max_len=210)
+        norm_s = trimmed.lower().strip(" .…")
+        if len(norm_s) < 20 or norm_s == norm_one_liner or norm_s == norm_title:
+            continue
+        if trimmed not in bullets:
+            bullets.append(trimmed)
+        if len(bullets) >= 3:
+            break
 
     # Add distinct angles from additional sources covering the same story
-    seen_titles = {story.title.lower().strip()}
+    seen_titles = {norm_title, norm_one_liner}
     for art in story.articles:
         t = (art.get("title") or "").strip()
-        if t and t.lower() not in seen_titles and len(bullets) < 3:
-            seen_titles.add(t.lower())
+        nt = t.lower().strip(" .…")
+        if t and nt not in seen_titles and len(bullets) < 3:
+            seen_titles.add(nt)
             bullets.append(f"{art['source_name']}: {t}")
-
-    if not bullets:
-        bullets.append(f"Publicado por {story.lead_source} en la sección {story.category}.")
 
     return one_liner, bullets[:3]
 

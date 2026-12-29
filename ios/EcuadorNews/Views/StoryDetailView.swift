@@ -13,6 +13,55 @@ struct StoryDetailView: View {
     private var prefs: ReaderPreferences { ReaderPreferences.shared }
     private var theme: ReaderPaperTheme { prefs.paperTheme }
 
+    /// Bullets deduplicated against the subtitle (`oneLiner`) and headline (`title`),
+    /// falling back to extra RSS extract sentences when available.
+    private var distinctBullets: [String] {
+        let normOneLiner = normalizedComparable(story.oneLiner)
+        let normTitle = normalizedComparable(story.title)
+
+        var filtered: [String] = []
+        for bullet in story.bullets {
+            let trimmed = bullet.trimmingCharacters(in: .whitespacesAndNewlines)
+            let norm = normalizedComparable(trimmed)
+            guard !norm.isEmpty else { continue }
+            if norm == normOneLiner || norm == normTitle { continue }
+            if !normOneLiner.isEmpty && (normOneLiner.hasPrefix(norm) || norm.hasPrefix(normOneLiner)) {
+                // Only keep if bullet adds substantial new text (> 35 extra chars)
+                if norm.count <= normOneLiner.count + 35 { continue }
+            }
+            if !filtered.contains(trimmed) {
+                filtered.append(trimmed)
+            }
+        }
+
+        if filtered.isEmpty,
+           story.summarySource != "gemini",
+           let rawExtract = story.coverage.first(where: { !$0.summary.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty })?.summary {
+            let sentences = rawExtract
+                .replacingOccurrences(of: "\n", with: " ")
+                .components(separatedBy: ". ")
+                .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+                .filter { $0.count >= 25 }
+            for sentence in sentences.dropFirst() {
+                let candidate = sentence.hasSuffix(".") || sentence.hasSuffix("?") || sentence.hasSuffix("!")
+                    ? sentence
+                    : "\(sentence)."
+                let norm = normalizedComparable(candidate)
+                if norm != normOneLiner && norm != normTitle && !normOneLiner.contains(norm) {
+                    filtered.append(candidate)
+                }
+                if filtered.count >= 3 { break }
+            }
+        }
+
+        return filtered
+    }
+
+    private func normalizedComparable(_ text: String) -> String {
+        text.trimmingCharacters(in: CharacterSet.whitespacesAndNewlines.union(.punctuationCharacters))
+            .lowercased()
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
@@ -125,11 +174,13 @@ struct StoryDetailView: View {
                         Text(story.relativeTimeText)
                             .font(.caption2.weight(.medium))
                             .foregroundStyle(theme.secondaryTextColor)
-                        Text("·")
-                            .foregroundStyle(theme.secondaryTextColor.opacity(0.6))
-                        Text("Score \(Int(story.importanceScore))/100")
-                            .font(.caption2.weight(.semibold))
-                            .foregroundStyle(theme.secondaryTextColor)
+                        if !story.isNicheFeed {
+                            Text("·")
+                                .foregroundStyle(theme.secondaryTextColor.opacity(0.6))
+                            Text("Score \(Int(story.importanceScore))/100")
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(theme.secondaryTextColor)
+                        }
                     }
                     .padding(.top, 2)
                 }
@@ -156,21 +207,25 @@ struct StoryDetailView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
                 .shadow(color: .black.opacity(0.10), radius: 12, y: 5)
 
-                // "En 15 segundos" Summary Box
-                if !story.bullets.isEmpty {
+                // "En 15 segundos" Summary Box (only shown when bullets add genuinely new info beyond subtitle)
+                let summaryBullets = distinctBullets
+                if !summaryBullets.isEmpty {
                     VStack(alignment: .leading, spacing: 12) {
                         HStack {
-                            Label("Resumen en 15 segundos", systemImage: "sparkles")
+                            Label(
+                                story.summarySource == "gemini" ? "Resumen en 15 segundos" : "Más detalles",
+                                systemImage: story.summarySource == "gemini" ? "sparkles" : "text.alignleft"
+                            )
                                 .font(.footnote.weight(.bold))
                                 .foregroundStyle(EditorialTheme.crimson)
                             Spacer()
-                            Text(story.summarySource == "gemini" ? "Gemini IA" : "Automático")
+                            Text(story.summarySource == "gemini" ? "Gemini IA" : "Extracto RSS")
                                 .font(.caption2.weight(.semibold))
                                 .foregroundStyle(theme.secondaryTextColor)
                         }
 
                         VStack(alignment: .leading, spacing: 10) {
-                            ForEach(story.bullets, id: \.self) { bullet in
+                            ForEach(summaryBullets, id: \.self) { bullet in
                                 HStack(alignment: .top, spacing: 10) {
                                     Circle()
                                         .fill(EditorialTheme.crimson)
