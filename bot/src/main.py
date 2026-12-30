@@ -9,6 +9,7 @@ from .fetcher import backfill_missing_images, enrich_missing_images, fetch_all_s
 from .normalizer import now_ecuador_iso
 from .publisher import publish_static_feed
 from .quito import build_and_export_quito_feed
+from .reader_extractor import build_and_export_niche_articles
 from .storage import NewsStorage
 from .summarizer import _current_edition, enrich_stories_and_briefing
 
@@ -21,6 +22,7 @@ DEFAULT_STORIES_EXPORT = BOT_DIR / "data" / "stories.json"
 DEFAULT_BRIEFING_EXPORT = BOT_DIR / "data" / "briefing.json"
 DEFAULT_SOURCES_EXPORT = BOT_DIR / "data" / "sources_status.json"
 DEFAULT_QUITO_EXPORT = BOT_DIR / "data" / "quito.json"
+DEFAULT_NICHE_ARTICLES_EXPORT = BOT_DIR / "data" / "niche_articles.json"
 DEFAULT_PUBLISH_DIR = REPO_DIR / "public"
 DEFAULT_ENV = BOT_DIR / ".env"
 
@@ -221,6 +223,13 @@ def main() -> int:
         encoding="utf-8",
     )
 
+    # Full-text structured blocks for specialized niche articles (native magazine reader)
+    niche_count = build_and_export_niche_articles(
+        stories=stories,
+        output_path=DEFAULT_NICHE_ARTICLES_EXPORT,
+    )
+    print(f"[INFO] Artículos completos de lectura nicho exportados: {niche_count}")
+
     # Quito local mobility, Pico y Placa suspensions & municipal services radar (0 extra API keys)
     build_and_export_quito_feed(
         stories=stories,
@@ -233,10 +242,12 @@ def main() -> int:
         publish_dir=args.publish_dir,
         sources_json_path=DEFAULT_SOURCES_EXPORT,
         quito_json_path=DEFAULT_QUITO_EXPORT,
+        niche_articles_json_path=DEFAULT_NICHE_ARTICLES_EXPORT,
         meta_extra={
             "sources_ok": sources_ok,
             "sources_failed": sources_failed,
             "total_articles_in_db": storage.total_articles(),
+            "niche_reader_articles": niche_count,
         },
     )
 

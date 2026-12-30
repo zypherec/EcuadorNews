@@ -42,6 +42,7 @@ final class NewsStore {
 
     var stories: [Story] = []
     var sectionsTree: [SectionTreeNode] = []
+    var nicheArticles: [String: NicheArticleContent] = [:]
     var briefing: DailyBriefing?
     var sources: [NewsSourceStatus] = []
     var quitoFeed: QuitoFeedResponse?
@@ -179,11 +180,46 @@ final class NewsStore {
         return result
     }
 
-    // MARK: - Thematic Sections & Subsections
+    // MARK: - Thematic Sections & Subsections (Strict Niche vs Ecuador Separation)
 
-    func stories(forSection section: ThematicSection, subcategory: String? = nil) -> [Story] {
-        var matched = stories.filter {
-            $0.category.caseInsensitiveCompare(section.category) == .orderedSame
+    /// Specialized niche themes where the user has at least 1 active niche source or niche story.
+    var activeNicheSections: [ThematicSection] {
+        CuratedFeedCatalog.nicheSections.filter { sec in
+            let hasFollowedSource = sources.contains { src in
+                src.enabled
+                    && src.isNiche
+                    && (src.defaultCategory ?? "").caseInsensitiveCompare(sec.category) == .orderedSame
+            }
+            let hasNicheStory = stories.contains { st in
+                st.isNicheFeed && st.category.caseInsensitiveCompare(sec.category) == .orderedSame
+            }
+            return hasFollowedSource || hasNicheStory
+        }
+    }
+
+    func nicheSourceNames(forSection section: ThematicSection) -> String {
+        let names = sources
+            .filter {
+                $0.enabled
+                    && $0.isNiche
+                    && ($0.defaultCategory ?? "").caseInsensitiveCompare(section.category) == .orderedSame
+            }
+            .map(\.name)
+        if !names.isEmpty {
+            return names.joined(separator: " · ")
+        }
+        return section.subtitle
+    }
+
+    func stories(
+        forSection section: ThematicSection,
+        scope: SectionScope,
+        subcategory: String? = nil
+    ) -> [Story] {
+        var matched = stories.filter { story in
+            let matchesCat = story.category.caseInsensitiveCompare(section.category) == .orderedSame
+            let matchesScope = (scope == .niche) ? story.isNicheFeed : !story.isNicheFeed
+            return matchesCat && matchesScope
         }
         if let sub = subcategory, !sub.isEmpty, sub != "Todo" {
             matched = matched.filter {
@@ -191,28 +227,47 @@ final class NewsStore {
             }
         }
         return matched.sorted { lhs, rhs in
-            if lhs.updatedAt != rhs.updatedAt {
+            if scope == .niche {
+                if lhs.updatedAt != rhs.updatedAt { return lhs.updatedAt > rhs.updatedAt }
+                return lhs.importanceScore > rhs.importanceScore
+            } else {
+                if lhs.importanceScore != rhs.importanceScore { return lhs.importanceScore > rhs.importanceScore }
                 return lhs.updatedAt > rhs.updatedAt
             }
-            return lhs.importanceScore > rhs.importanceScore
         }
     }
 
-    func storyCount(forSection section: ThematicSection) -> Int {
-        stories.filter { $0.category.caseInsensitiveCompare(section.category) == .orderedSame }.count
+    func storyCount(forSection section: ThematicSection, scope: SectionScope) -> Int {
+        stories.filter { story in
+            let matchesCat = story.category.caseInsensitiveCompare(section.category) == .orderedSame
+            let matchesScope = (scope == .niche) ? story.isNicheFeed : !story.isNicheFeed
+            return matchesCat && matchesScope
+        }.count
     }
 
-    func availableSubcategories(forSection section: ThematicSection) -> [String] {
+    func availableSubcategories(forSection section: ThematicSection, scope: SectionScope) -> [String] {
+        let scopedStories = stories(forSection: section, scope: scope, subcategory: nil)
+        let presentSubs = Set(scopedStories.map(\.resolvedSubcategory).filter { !$0.isEmpty })
+
         var list = ["Todo"]
-        for sub in section.defaultSubsections where !list.contains(sub) {
-            list.append(sub)
-        }
-        if let node = sectionsTree.first(where: { $0.category.caseInsensitiveCompare(section.category) == .orderedSame }) {
-            for item in node.subcategories where !item.name.isEmpty && !list.contains(item.name) {
-                list.append(item.name)
+        for sub in section.defaultSubsections {
+            if (presentSubs.isEmpty || presentSubs.contains(sub)) && !list.contains(sub) {
+                list.append(sub)
             }
         }
+        for sub in presentSubs.sorted() where !list.contains(sub) {
+            list.append(sub)
+        }
         return list
+    }
+
+    func nicheArticle(for storyID: String) -> NicheArticleContent? {
+        nicheArticles[storyID]
+    }
+
+    func readingMinutes(for story: Story) -> Int? {
+        guard story.isNicheFeed else { return nil }
+        return nicheArticles[story.storyId]?.readingMinutes
     }
 
     func isCuratedFeedFollowed(_ suggestion: CuratedFeedSuggestion) -> Bool {
@@ -325,6 +380,9 @@ final class NewsStore {
         }
         if let q = outcome.quito {
             self.quitoFeed = q
+        }
+        if let na = outcome.nicheArticles {
+            self.nicheArticles = na.articles
         }
         if let s = outcome.sources {
             self.sources = s.sources

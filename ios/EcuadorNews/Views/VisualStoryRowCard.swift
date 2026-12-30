@@ -5,6 +5,7 @@ struct VisualStoryRowCard: View {
     let isSelected: Bool
     var isRead: Bool = false
     var showSubcategory: Bool = false
+    var readingMinutes: Int? = nil
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
@@ -50,12 +51,17 @@ struct VisualStoryRowCard: View {
                     Text("·")
                         .foregroundStyle(.tertiary)
 
-                    Label(
-                        story.sourcesCount == 1 ? story.geoTag : "\(story.sourcesCount) medios",
-                        systemImage: story.sourcesCount > 1 ? "square.stack.3d.up.fill" : "mappin.and.ellipse"
-                    )
-                    .foregroundStyle(story.sourcesCount > 1 ? EditorialTheme.crimson : .secondary)
-                    .fontWeight(story.sourcesCount > 1 ? .semibold : .regular)
+                    if let mins = readingMinutes, mins > 0 {
+                        Label("\(mins) min", systemImage: "book.closed")
+                            .foregroundStyle(.secondary)
+                    } else {
+                        Label(
+                            story.sourcesCount == 1 ? story.geoTag : "\(story.sourcesCount) medios",
+                            systemImage: story.sourcesCount > 1 ? "square.stack.3d.up.fill" : "mappin.and.ellipse"
+                        )
+                        .foregroundStyle(story.sourcesCount > 1 ? EditorialTheme.crimson : .secondary)
+                        .fontWeight(story.sourcesCount > 1 ? .semibold : .regular)
+                    }
                 }
                 .font(.caption2)
             }

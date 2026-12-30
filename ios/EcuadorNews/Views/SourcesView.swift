@@ -6,7 +6,7 @@ struct SourcesView: View {
     var onSelectSourceCompact: ((NewsSourceStatus) -> Void)? = nil
     let onSelectStory: (Story) -> Void
 
-    @State private var selectedSourceInSplit: NewsSourceStatus?
+    @State private var splitSourcePath = NavigationPath()
     @State private var showAddSheet = false
     @State private var showTokenSheet = false
     @State private var sourcePendingDelete: NewsSourceStatus?
@@ -33,40 +33,29 @@ struct SourcesView: View {
 
     var body: some View {
         Group {
-            if isSplitMode, let activeSource = selectedSourceInSplit {
-                SourceStoriesListView(
-                    source: activeSource,
-                    isSplitMode: true,
-                    onBackInSplit: {
-                        withAnimation(.snappy(duration: 0.2)) {
-                            selectedSourceInSplit = nil
+            if isSplitMode {
+                // Native NavigationStack inside 7.6" left pane for native iOS Back button & swipe-back gesture
+                NavigationStack(path: $splitSourcePath) {
+                    sourcesRootScroll
+                        .navigationDestination(for: NewsSourceStatus.self) { activeSource in
+                            SourceStoriesListView(
+                                source: activeSource,
+                                isSplitMode: true,
+                                onSelectStory: onSelectStory
+                            )
                         }
-                    },
-                    onSelectStory: onSelectStory
-                )
-            } else {
-                ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 14) {
-                        sourcesHubHeader
-
-                        if store.sourcesDisplayMode == .discover {
-                            discoverCatalogContent
-                        } else {
-                            mySourcesContent
-                        }
+                }
+                .onChange(of: splitSourcePath.count) { _, newCount in
+                    if newCount == 0 {
+                        store.selectedStoryID = nil
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 28)
                 }
-                .refreshable {
-                    await store.refresh()
-                }
+            } else {
+                sourcesRootScroll
             }
         }
         .ignoresSafeArea(edges: isSplitMode ? .trailing : [])
         .background(EditorialTheme.pageBackground)
-        .navigationTitle("Fuentes")
-        .toolbar(.hidden, for: .navigationBar)
         .sheet(isPresented: $showAddSheet) {
             AddSourceSheetView()
         }
@@ -88,6 +77,28 @@ struct SourcesView: View {
         } message: { target in
             Text("Dejarás de recibir noticias de \(target.name).")
         }
+    }
+
+    private var sourcesRootScroll: some View {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 14) {
+                sourcesHubHeader
+
+                if store.sourcesDisplayMode == .discover {
+                    discoverCatalogContent
+                } else {
+                    mySourcesContent
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 28)
+        }
+        .refreshable {
+            await store.refresh()
+        }
+        .background(EditorialTheme.pageBackground)
+        .navigationTitle("Fuentes")
+        .toolbar(.hidden, for: .navigationBar)
     }
 
     // MARK: - Header & 2-Mode Switcher (Descubrir | Mis Fuentes)
@@ -420,9 +431,8 @@ struct SourcesView: View {
         HStack(spacing: 12) {
             Button {
                 if isSplitMode {
-                    withAnimation(.snappy(duration: 0.2)) {
-                        selectedSourceInSplit = source
-                    }
+                    store.selectedStoryID = nil
+                    splitSourcePath.append(source)
                 } else {
                     onSelectSourceCompact?(source)
                 }
@@ -501,7 +511,8 @@ struct SourcesView: View {
         .contextMenu {
             Button {
                 if isSplitMode {
-                    withAnimation(.snappy) { selectedSourceInSplit = source }
+                    store.selectedStoryID = nil
+                    splitSourcePath.append(source)
                 } else {
                     onSelectSourceCompact?(source)
                 }
@@ -526,112 +537,66 @@ struct SourcesView: View {
     }
 }
 
-// MARK: - Filtered Stories for a Single Source (Native NavigationStack push on 5.4" + Pinned Back on 7.6")
+// MARK: - Filtered Stories for a Single Source (Native iOS Back Button in Both 5.4" & 7.6")
 
 struct SourceStoriesListView: View {
     @Environment(NewsStore.self) private var store
     let source: NewsSourceStatus
     var isSplitMode: Bool = false
-    var onBackInSplit: (() -> Void)? = nil
     let onSelectStory: (Story) -> Void
 
     var body: some View {
         let items = store.stories(forSource: source)
 
-        VStack(spacing: 0) {
-            if isSplitMode {
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack(spacing: 10) {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 12) {
+                HStack {
+                    Text("\(source.region.replacingOccurrences(of: " / Nacional", with: "")) · \(source.typeBadge)")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Text("\(items.count) noticias")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(EditorialTheme.crimson)
+                }
+                .padding(.bottom, 2)
+
+                if items.isEmpty {
+                    ContentUnavailableView(
+                        "Sin noticias recientes",
+                        systemImage: "newspaper",
+                        description: Text("Aún no hay historias recientes de \(source.name) en la edición actual.")
+                    )
+                    .padding(.top, 40)
+                } else {
+                    ForEach(items) { story in
                         Button {
-                            onBackInSplit?()
+                            onSelectStory(story)
                         } label: {
-                            Label("Fuentes", systemImage: "chevron.left")
-                                .font(.subheadline.weight(.bold))
-                                .foregroundStyle(.white)
-                                .padding(.horizontal, 13)
-                                .padding(.vertical, 7)
-                                .background(EditorialTheme.crimson, in: Capsule())
+                            VisualStoryRowCard(
+                                story: story,
+                                isSelected: isSplitMode && store.selectedStory?.storyId == story.storyId,
+                                isRead: store.isRead(story.storyId),
+                                readingMinutes: store.readingMinutes(for: story)
+                            )
                         }
                         .buttonStyle(.plain)
-
-                        Spacer()
-
-                        Text("\(items.count) noticias")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(.secondary)
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 5)
-                            .background(EditorialTheme.cardSurface, in: Capsule())
-                    }
-
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(source.name)
-                            .font(.system(size: 24, weight: .black))
-                        Text("\(source.region.replacingOccurrences(of: " / Nacional", with: "")) · \(source.typeBadge) · \(source.cleanDomain)")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
                     }
                 }
-                .padding(.horizontal, 16)
-                .padding(.top, 10)
-                .padding(.bottom, 12)
-                .background(EditorialTheme.pageBackground)
-
-                Divider()
             }
-
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: 12) {
-                    if !isSplitMode {
-                        HStack {
-                            Text("\(source.region.replacingOccurrences(of: " / Nacional", with: "")) · \(source.typeBadge)")
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(.secondary)
-                            Spacer()
-                            Text("\(items.count) noticias")
-                                .font(.caption.weight(.bold))
-                                .foregroundStyle(EditorialTheme.crimson)
-                        }
-                        .padding(.bottom, 2)
-                    }
-
-                    if items.isEmpty {
-                        ContentUnavailableView(
-                            "Sin noticias recientes",
-                            systemImage: "newspaper",
-                            description: Text("Aún no hay historias recientes de \(source.name) en la edición actual.")
-                        )
-                        .padding(.top, 40)
-                    } else {
-                        ForEach(items) { story in
-                            Button {
-                                onSelectStory(story)
-                            } label: {
-                                VisualStoryRowCard(
-                                    story: story,
-                                    isSelected: isSplitMode && store.selectedStory?.storyId == story.storyId,
-                                    isRead: store.isRead(story.storyId)
-                                )
-                            }
-                            .buttonStyle(.plain)
-                        }
-                    }
-                }
-                .padding(.horizontal, 16)
-                .padding(.top, 12)
-                .padding(.bottom, 28)
-            }
-            .id(source.id)
-            .refreshable {
-                await store.refresh()
-            }
+            .padding(.horizontal, 16)
+            .padding(.top, 12)
+            .padding(.bottom, 28)
+        }
+        .id(source.id)
+        .refreshable {
+            await store.refresh()
         }
         .ignoresSafeArea(edges: isSplitMode ? .trailing : [])
         .background(EditorialTheme.pageBackground)
         .navigationTitle(source.name)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar(isSplitMode ? .hidden : .visible, for: .navigationBar)
+        .toolbar(.visible, for: .navigationBar)
     }
 }
 

@@ -430,6 +430,60 @@ struct NewsSourceStatus: Codable, Identifiable, Hashable, Sendable {
     }
 }
 
+// MARK: - Full-Text Niche Magazine Articles Contract (matches bot/public/niche_articles.json)
+
+struct NicheArticlesResponse: Codable, Sendable {
+    let schemaVersion: String
+    let generatedAt: String
+    let count: Int
+    let articles: [String: NicheArticleContent]
+
+    enum CodingKeys: String, CodingKey {
+        case schemaVersion = "schema_version"
+        case generatedAt = "generated_at"
+        case count
+        case articles
+    }
+}
+
+struct NicheArticleContent: Codable, Hashable, Sendable {
+    let storyId: String
+    let author: String?
+    let readingMinutes: Int
+    let wordCount: Int
+    let extractionSource: String
+    let blocks: [ArticleContentBlock]
+
+    var hasFullBody: Bool {
+        wordCount >= 80 && blocks.count >= 2
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case storyId = "story_id"
+        case author
+        case readingMinutes = "reading_minutes"
+        case wordCount = "word_count"
+        case extractionSource = "extraction_source"
+        case blocks
+    }
+}
+
+struct ArticleContentBlock: Codable, Identifiable, Hashable, Sendable {
+    let type: String
+    let text: String?
+    let url: String?
+    let caption: String?
+
+    var id: String {
+        "\(type)_\((text ?? url ?? "").prefix(48))"
+    }
+
+    var resolvedImageURL: URL? {
+        guard let url, !url.isEmpty else { return nil }
+        return URL(string: url)
+    }
+}
+
 // MARK: - Date Formatting (Ecuador Timezone)
 
 enum EditorialDateFormatter {

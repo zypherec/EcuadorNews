@@ -39,6 +39,7 @@ class NewsStorage:
                     categories TEXT NOT NULL DEFAULT '[]',
                     published_at TEXT NOT NULL,
                     fetched_at TEXT NOT NULL,
+                    content_html TEXT NOT NULL DEFAULT '',
                     story_id TEXT,
                     ai_summary TEXT,
                     importance_score REAL NOT NULL DEFAULT 0.0
@@ -105,6 +106,9 @@ class NewsStorage:
                 """
             )
             # Safe migration for existing SQLite caches in GitHub Actions
+            art_cols = {row["name"] for row in conn.execute("PRAGMA table_info(articles)").fetchall()}
+            if "content_html" not in art_cols:
+                conn.execute("ALTER TABLE articles ADD COLUMN content_html TEXT NOT NULL DEFAULT ''")
             cols = {row["name"] for row in conn.execute("PRAGMA table_info(stories)").fetchall()}
             if "subcategory" not in cols:
                 conn.execute("ALTER TABLE stories ADD COLUMN subcategory TEXT NOT NULL DEFAULT ''")
@@ -132,7 +136,7 @@ class NewsStorage:
                     continue
 
                 dup = conn.execute(
-                    "SELECT id, image_url FROM articles WHERE url = ? OR normalized_title = ? LIMIT 1",
+                    "SELECT id, image_url, content_html FROM articles WHERE url = ? OR normalized_title = ? LIMIT 1",
                     (article.url, article.normalized_title),
                 ).fetchone()
                 if dup:
@@ -141,6 +145,11 @@ class NewsStorage:
                             "UPDATE articles SET image_url = ? WHERE id = ?",
                             (article.image_url, dup["id"]),
                         )
+                    if not (dup["content_html"] or "").strip() and article.content_html:
+                        conn.execute(
+                            "UPDATE articles SET content_html = ? WHERE id = ?",
+                            (article.content_html, dup["id"]),
+                        )
                     skipped += 1
                     continue
 
@@ -148,8 +157,8 @@ class NewsStorage:
                     """
                     INSERT OR IGNORE INTO articles (
                         id, source_id, source_name, region, title, normalized_title,
-                        url, summary, image_url, author, categories, published_at, fetched_at
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        url, summary, image_url, author, categories, published_at, fetched_at, content_html
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         article.id,
@@ -165,6 +174,7 @@ class NewsStorage:
                         json.dumps(article.categories, ensure_ascii=False),
                         article.published_at,
                         article.fetched_at,
+                        article.content_html,
                     ),
                 )
                 inserted += 1
@@ -334,7 +344,7 @@ class NewsStorage:
                 """
                 SELECT id, source_id, source_name, region, title, url, summary,
                        image_url, author, categories, published_at, fetched_at,
-                       story_id, ai_summary, importance_score
+                       content_html, story_id, ai_summary, importance_score
                 FROM articles
                 ORDER BY published_at DESC
                 LIMIT ?
@@ -365,7 +375,7 @@ class NewsStorage:
                     """
                     SELECT id, source_id, source_name, region, title, url, summary,
                            image_url, author, categories, published_at, fetched_at,
-                           story_id, ai_summary, importance_score
+                           content_html, story_id, ai_summary, importance_score
                     FROM articles
                     WHERE source_id = ?
                     ORDER BY published_at DESC

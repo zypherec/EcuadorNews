@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct StoryDetailView: View {
+    @Environment(NewsStore.self) private var store
+
     let story: Story
     var isUnfoldedSplit: Bool = false
     var isFocusReading: Bool = false
@@ -12,6 +14,10 @@ struct StoryDetailView: View {
 
     private var prefs: ReaderPreferences { ReaderPreferences.shared }
     private var theme: ReaderPaperTheme { prefs.paperTheme }
+    private var fullNicheArticle: NicheArticleContent? {
+        guard story.isNicheFeed else { return nil }
+        return store.nicheArticle(for: story.storyId)
+    }
 
     /// Bullets deduplicated against the subtitle (`oneLiner`) and headline (`title`),
     /// falling back to extra RSS extract sentences when available.
@@ -167,14 +173,29 @@ struct StoryDetailView: View {
                             .lineSpacing(3)
                     }
 
-                    HStack(spacing: 8) {
+                    HStack(spacing: 6) {
                         PublisherMasthead(sourceName: story.leadSource, fontSize: 12)
+                        if let author = fullNicheArticle?.author, !author.isEmpty {
+                            Text("·")
+                                .foregroundStyle(theme.secondaryTextColor.opacity(0.6))
+                            Text(author)
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(theme.secondaryTextColor)
+                                .lineLimit(1)
+                        }
                         Text("·")
                             .foregroundStyle(theme.secondaryTextColor.opacity(0.6))
                         Text(story.relativeTimeText)
                             .font(.caption2.weight(.medium))
                             .foregroundStyle(theme.secondaryTextColor)
-                        if !story.isNicheFeed {
+                        if let mins = fullNicheArticle?.readingMinutes, mins > 0 {
+                            Text("·")
+                                .foregroundStyle(theme.secondaryTextColor.opacity(0.6))
+                            Text("\(mins) min de lectura")
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(theme.secondaryTextColor)
+                                .lineLimit(1)
+                        } else if !story.isNicheFeed {
                             Text("·")
                                 .foregroundStyle(theme.secondaryTextColor.opacity(0.6))
                             Text("Score \(Int(story.importanceScore))/100")
@@ -207,133 +228,15 @@ struct StoryDetailView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
                 .shadow(color: .black.opacity(0.10), radius: 12, y: 5)
 
-                // "En 15 segundos" Summary Box (only shown when bullets add genuinely new info beyond subtitle)
-                let summaryBullets = distinctBullets
-                if !summaryBullets.isEmpty {
-                    VStack(alignment: .leading, spacing: 12) {
-                        HStack {
-                            Label(
-                                story.summarySource == "gemini" ? "Resumen en 15 segundos" : "Más detalles",
-                                systemImage: story.summarySource == "gemini" ? "sparkles" : "text.alignleft"
-                            )
-                                .font(.footnote.weight(.bold))
-                                .foregroundStyle(EditorialTheme.crimson)
-                            Spacer()
-                            if story.summarySource == "gemini" {
-                                Text("IA")
-                                    .font(.caption2.weight(.bold))
-                                    .foregroundStyle(EditorialTheme.crimson)
-                            }
-                        }
-
-                        VStack(alignment: .leading, spacing: 10) {
-                            ForEach(summaryBullets, id: \.self) { bullet in
-                                HStack(alignment: .top, spacing: 10) {
-                                    Circle()
-                                        .fill(EditorialTheme.crimson)
-                                        .frame(width: 6, height: 6)
-                                        .padding(.top, 7)
-                                    Text(bullet)
-                                        .font(prefs.bodyFont(base: 15))
-                                        .foregroundStyle(theme.primaryTextColor)
-                                        .lineSpacing(3)
-                                }
-                            }
-                        }
-                    }
-                    .padding(16)
-                    .background(
-                        LinearGradient(
-                            colors: [
-                                EditorialTheme.crimson.opacity(theme == .dark ? 0.14 : 0.08),
-                                Color.indigo.opacity(theme == .dark ? 0.12 : 0.06),
-                                Color.cyan.opacity(theme == .dark ? 0.08 : 0.05),
-                            ],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        ),
-                        in: RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 20, style: .continuous)
-                            .stroke(EditorialTheme.crimson.opacity(0.20), lineWidth: 1)
-                    )
-                }
-
-                // "Cómo lo cubre cada medio" — shown only when real Gemini IA perspectives are available
-                if let perspectives = story.perspectives,
-                   perspectives.generatedBy == "gemini",
-                   perspectives.angles.count >= 2 {
-                    perspectivesSection(perspectives)
-                }
-
-                // Multi-Source Coverage Comparator
-                VStack(alignment: .leading, spacing: 12) {
-                    HStack {
-                        Text("COBERTURA (\(story.coverage.count))")
-                            .font(.caption.weight(.heavy))
-                            .tracking(0.6)
-                            .foregroundStyle(theme.secondaryTextColor)
-                        Spacer()
-                    }
-
-                    ForEach(story.coverage) { item in
-                        Button {
-                            readerURL = item.resolvedURL
-                        } label: {
-                            VStack(alignment: .leading, spacing: 6) {
-                                HStack {
-                                    PublisherMasthead(sourceName: item.sourceName)
-                                    Spacer()
-                                    HStack(spacing: 4) {
-                                        Text(item.shortHourEC)
-                                        Image(systemName: "arrow.up.right")
-                                    }
-                                    .font(.caption2.weight(.semibold))
-                                    .foregroundStyle(theme.secondaryTextColor)
-                                }
-
-                                Text(item.title)
-                                    .font(prefs.bodyFont(base: 14.5, weight: .bold))
-                                    .foregroundStyle(theme.primaryTextColor)
-                                    .multilineTextAlignment(.leading)
-
-                                if !item.summary.isEmpty {
-                                    Text(item.summary)
-                                        .font(prefs.bodyFont(base: 12.5))
-                                        .foregroundStyle(theme.secondaryTextColor)
-                                        .lineLimit(2)
-                                        .multilineTextAlignment(.leading)
-                                }
-                            }
-                            .padding(14)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(theme.surfaceColor, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                    .stroke(theme.primaryTextColor.opacity(0.06), lineWidth: 1)
-                            )
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-
-                // Primary CTA -> Safari Reader Mode
-                if let leadURL = story.resolvedLeadURL {
-                    Button {
-                        readerURL = leadURL
-                    } label: {
-                        Label("Leer artículo original en \(story.leadSource)", systemImage: "doc.plaintext")
-                            .font(.subheadline.weight(.bold))
-                            .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 14)
-                            .background(EditorialTheme.crimson, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                    }
-                    .buttonStyle(.plain)
-                    .padding(.top, 4)
+                // Body: Native Full Magazine Reader for Niche Feeds vs AI Brief & Multi-Source Coverage for Ecuador Press
+                if story.isNicheFeed {
+                    nicheMagazineBodySection
+                } else {
+                    ecuadorNewsBodySection
                 }
             }
+            .frame(maxWidth: isFocusReading ? 660 : .infinity, alignment: .leading)
+            .frame(maxWidth: .infinity, alignment: .center)
             .padding(.horizontal, 20)
             .padding(.vertical, 16)
         }
@@ -344,6 +247,305 @@ struct StoryDetailView: View {
         .sheet(item: $readerURL) { url in
             SafariReaderView(url: url)
                 .ignoresSafeArea()
+        }
+    }
+
+    // MARK: - Native Magazine Reader (Specialized Niche Articles)
+
+    @ViewBuilder
+    private var nicheMagazineBodySection: some View {
+        if let article = fullNicheArticle, article.hasFullBody {
+            VStack(alignment: .leading, spacing: 16) {
+                ForEach(Array(article.blocks.enumerated()), id: \.offset) { _, block in
+                    nicheBlockView(block)
+                }
+            }
+            .padding(.top, 4)
+
+            Divider()
+                .overlay(theme.primaryTextColor.opacity(0.10))
+                .padding(.top, 8)
+
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Publicado en \(story.leadSource)")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(theme.secondaryTextColor)
+                    Text("\(article.readingMinutes) min de lectura")
+                        .font(.caption2)
+                        .foregroundStyle(theme.secondaryTextColor.opacity(0.75))
+                }
+
+                Spacer()
+
+                if let leadURL = story.resolvedLeadURL {
+                    Button {
+                        readerURL = leadURL
+                    } label: {
+                        Label("Ver en web", systemImage: "arrow.up.right")
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(theme.primaryTextColor)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 8)
+                            .background(theme.subtleSurfaceColor, in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding(.bottom, 8)
+        } else {
+            // Fallback when a site is JS-protected / paywalled or still syncing full text
+            let extraLines = distinctBullets
+            if !extraLines.isEmpty {
+                VStack(alignment: .leading, spacing: 14) {
+                    ForEach(extraLines, id: \.self) { para in
+                        Text(para)
+                            .font(prefs.bodyFont(base: 16))
+                            .foregroundStyle(theme.primaryTextColor)
+                            .lineSpacing(6)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .padding(.top, 4)
+            }
+
+            if let leadURL = story.resolvedLeadURL {
+                Button {
+                    readerURL = leadURL
+                } label: {
+                    Label("Leer artículo completo en \(story.leadSource)", systemImage: "doc.plaintext")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                        .background(EditorialTheme.crimson, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .padding(.top, 6)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func nicheBlockView(_ block: ArticleContentBlock) -> some View {
+        switch block.type {
+        case "heading":
+            if let text = block.text, !text.isEmpty {
+                Text(text)
+                    .font(prefs.headlineFont(base: 19))
+                    .foregroundStyle(theme.primaryTextColor)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 8)
+            }
+
+        case "quote":
+            if let text = block.text, !text.isEmpty {
+                HStack(alignment: .top, spacing: 12) {
+                    RoundedRectangle(cornerRadius: 2)
+                        .fill(EditorialTheme.crimson)
+                        .frame(width: 3.5)
+
+                    Text(text)
+                        .font(prefs.headlineFont(base: 15.5))
+                        .italic()
+                        .foregroundStyle(theme.primaryTextColor.opacity(0.92))
+                        .lineSpacing(5)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(14)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(EditorialTheme.crimson.opacity(theme == .dark ? 0.14 : 0.06), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            }
+
+        case "list_item":
+            if let text = block.text, !text.isEmpty {
+                HStack(alignment: .top, spacing: 10) {
+                    Circle()
+                        .fill(EditorialTheme.crimson)
+                        .frame(width: 6, height: 6)
+                        .padding(.top, 8)
+                    Text(text)
+                        .font(prefs.bodyFont(base: 15.5))
+                        .foregroundStyle(theme.primaryTextColor)
+                        .lineSpacing(5)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(.leading, 4)
+            }
+
+        case "image":
+            if let imgURL = block.resolvedImageURL {
+                VStack(alignment: .leading, spacing: 6) {
+                    AsyncImage(url: imgURL) { phase in
+                        switch phase {
+                        case .success(let image):
+                            image
+                                .resizable()
+                                .scaledToFill()
+                                .frame(maxWidth: .infinity)
+                                .frame(minHeight: 160, maxHeight: 260)
+                                .clipped()
+                                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        case .empty:
+                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .fill(theme.subtleSurfaceColor)
+                                .frame(height: 180)
+                                .overlay(ProgressView().tint(EditorialTheme.crimson))
+                        default:
+                            EmptyView()
+                        }
+                    }
+
+                    if let caption = block.caption, !caption.isEmpty {
+                        Text(caption)
+                            .font(.caption)
+                            .foregroundStyle(theme.secondaryTextColor)
+                            .lineSpacing(2)
+                    }
+                }
+                .padding(.vertical, 4)
+            }
+
+        default:
+            if let text = block.text, !text.isEmpty {
+                Text(text)
+                    .font(prefs.bodyFont(base: 16))
+                    .foregroundStyle(theme.primaryTextColor)
+                    .lineSpacing(6)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    // MARK: - Ecuador General News Body (AI Summary + Perspectives + Multi-Source Coverage)
+
+    @ViewBuilder
+    private var ecuadorNewsBodySection: some View {
+        // "En 15 segundos" Summary Box (only shown when bullets add genuinely new info beyond subtitle)
+        let summaryBullets = distinctBullets
+        if !summaryBullets.isEmpty {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack {
+                    Label(
+                        story.summarySource == "gemini" ? "Resumen en 15 segundos" : "Más detalles",
+                        systemImage: story.summarySource == "gemini" ? "sparkles" : "text.alignleft"
+                    )
+                        .font(.footnote.weight(.bold))
+                        .foregroundStyle(EditorialTheme.crimson)
+                    Spacer()
+                    if story.summarySource == "gemini" {
+                        Text("IA")
+                            .font(.caption2.weight(.bold))
+                            .foregroundStyle(EditorialTheme.crimson)
+                    }
+                }
+
+                VStack(alignment: .leading, spacing: 10) {
+                    ForEach(summaryBullets, id: \.self) { bullet in
+                        HStack(alignment: .top, spacing: 10) {
+                            Circle()
+                                .fill(EditorialTheme.crimson)
+                                .frame(width: 6, height: 6)
+                                .padding(.top, 7)
+                            Text(bullet)
+                                .font(prefs.bodyFont(base: 15))
+                                .foregroundStyle(theme.primaryTextColor)
+                                .lineSpacing(3)
+                        }
+                    }
+                }
+            }
+            .padding(16)
+            .background(
+                LinearGradient(
+                    colors: [
+                        EditorialTheme.crimson.opacity(theme == .dark ? 0.14 : 0.08),
+                        Color.indigo.opacity(theme == .dark ? 0.12 : 0.06),
+                        Color.cyan.opacity(theme == .dark ? 0.08 : 0.05),
+                    ],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                ),
+                in: RoundedRectangle(cornerRadius: 20, style: .continuous)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .stroke(EditorialTheme.crimson.opacity(0.20), lineWidth: 1)
+            )
+        }
+
+        // "Cómo lo cubre cada medio" — shown only when real Gemini IA perspectives are available
+        if let perspectives = story.perspectives,
+           perspectives.generatedBy == "gemini",
+           perspectives.angles.count >= 2 {
+            perspectivesSection(perspectives)
+        }
+
+        // Multi-Source Coverage Comparator
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text("COBERTURA (\(story.coverage.count))")
+                    .font(.caption.weight(.heavy))
+                    .tracking(0.6)
+                    .foregroundStyle(theme.secondaryTextColor)
+                Spacer()
+            }
+
+            ForEach(story.coverage) { item in
+                Button {
+                    readerURL = item.resolvedURL
+                } label: {
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack {
+                            PublisherMasthead(sourceName: item.sourceName)
+                            Spacer()
+                            HStack(spacing: 4) {
+                                Text(item.shortHourEC)
+                                Image(systemName: "arrow.up.right")
+                            }
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(theme.secondaryTextColor)
+                        }
+
+                        Text(item.title)
+                            .font(prefs.bodyFont(base: 14.5, weight: .bold))
+                            .foregroundStyle(theme.primaryTextColor)
+                            .multilineTextAlignment(.leading)
+
+                        if !item.summary.isEmpty {
+                            Text(item.summary)
+                                .font(prefs.bodyFont(base: 12.5))
+                                .foregroundStyle(theme.secondaryTextColor)
+                                .lineLimit(2)
+                                .multilineTextAlignment(.leading)
+                        }
+                    }
+                    .padding(14)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(theme.surfaceColor, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                            .stroke(theme.primaryTextColor.opacity(0.06), lineWidth: 1)
+                    )
+                }
+                .buttonStyle(.plain)
+            }
+        }
+
+        // Primary CTA -> Safari Reader Mode
+        if let leadURL = story.resolvedLeadURL {
+            Button {
+                readerURL = leadURL
+            } label: {
+                Label("Leer artículo original en \(story.leadSource)", systemImage: "doc.plaintext")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 14)
+                    .background(EditorialTheme.crimson, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            }
+            .buttonStyle(.plain)
+            .padding(.top, 4)
         }
     }
 

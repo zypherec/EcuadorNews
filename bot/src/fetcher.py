@@ -170,6 +170,15 @@ def fetch_source(source: Source, timeout: float = 15.0, max_items: int = 30) -> 
         if source.type == "google_news" and normalize_title(summary).startswith(norm_title[:40]):
             summary = ""
 
+        # Preserve rich RSS HTML body only for specialized niche feeds (native magazine reader)
+        content_html = ""
+        if source.feed_scope == "niche":
+            content_blocks = entry.get("content") or []
+            rich_html = str(content_blocks[0].get("value") or "") if content_blocks else ""
+            raw_sum_str = str(raw_summary or "")
+            best_html = rich_html if len(rich_html) >= len(raw_sum_str) else raw_sum_str
+            content_html = best_html[:60_000]
+
         article = Article(
             id=make_article_id(canonical_url, norm_title),
             source_id=source.id,
@@ -184,6 +193,7 @@ def fetch_source(source: Source, timeout: float = 15.0, max_items: int = 30) -> 
             categories=_extract_categories(entry),
             published_at=parse_published_date(entry),
             fetched_at=fetched_at,
+            content_html=content_html,
         )
         articles.append(article)
 

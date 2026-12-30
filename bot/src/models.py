@@ -31,6 +31,7 @@ class Article:
     categories: list[str] = field(default_factory=list)
     published_at: str = ""
     fetched_at: str = ""
+    content_html: str = ""
 
 
 @dataclass

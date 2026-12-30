@@ -2,6 +2,16 @@ import SwiftUI
 
 // MARK: - Thematic Sections (Dedicated Channels with Subsections)
 
+enum SectionScope: String, Hashable, Sendable {
+    case niche
+    case ecuador
+}
+
+struct SectionDestination: Hashable, Sendable {
+    let section: ThematicSection
+    let scope: SectionScope
+}
+
 struct ThematicSection: Identifiable, Hashable, Sendable {
     let id: String
     let category: String
@@ -56,9 +66,21 @@ struct CuratedFeedSuggestion: Identifiable, Hashable, Sendable {
 }
 
 enum CuratedFeedCatalog {
-    static let sections: [ThematicSection] = [
+    /// Thematic channels fed EXCLUSIVELY by specialized niche sources (magazine reading experience).
+    static let nicheSections: [ThematicSection] = [
         ThematicSection(
-            id: "deportes",
+            id: "niche_tecnologia",
+            category: "Tecnología",
+            title: "Tecnología & IA",
+            subtitle: "Apple & iOS · IA · Gadgets",
+            sfSymbol: "cpu.fill",
+            discoverTopic: "Tech & IA",
+            defaultSubsections: ["Apple & iOS", "Inteligencia Artificial", "Gadgets y Apps", "Ciberseguridad"],
+            startRed: 0.15, startGreen: 0.39, startBlue: 0.92,
+            endRed: 0.12, endGreen: 0.11, endBlue: 0.29
+        ),
+        ThematicSection(
+            id: "niche_deportes",
             category: "Deportes",
             title: "Deportes",
             subtitle: "LigaPro · La Tri · Internacional",
@@ -69,18 +91,7 @@ enum CuratedFeedCatalog {
             endRed: 0.02, endGreen: 0.37, endBlue: 0.27
         ),
         ThematicSection(
-            id: "tecnologia",
-            category: "Tecnología",
-            title: "Tecnología & IA",
-            subtitle: "IA · Apple & iOS · Ciberseguridad",
-            sfSymbol: "cpu.fill",
-            discoverTopic: "Tech & IA",
-            defaultSubsections: ["Inteligencia Artificial", "Apple & iOS", "Ciberseguridad", "Gadgets y Apps"],
-            startRed: 0.15, startGreen: 0.39, startBlue: 0.92,
-            endRed: 0.12, endGreen: 0.11, endBlue: 0.29
-        ),
-        ThematicSection(
-            id: "motor_ev",
+            id: "niche_motor_ev",
             category: "Motor & EVs",
             title: "Motor & EVs",
             subtitle: "Autos Eléctricos · Lanzamientos · F1",
@@ -91,18 +102,33 @@ enum CuratedFeedCatalog {
             endRed: 0.07, endGreen: 0.37, endBlue: 0.35
         ),
         ThematicSection(
-            id: "economia",
+            id: "niche_economia",
             category: "Economía",
-            title: "Economía",
-            subtitle: "SRI · Banca · Empresas · Energía",
+            title: "Negocios & Finanzas",
+            subtitle: "Banca · Mercados · Empresas",
             sfSymbol: "chart.line.uptrend.xyaxis",
             discoverTopic: "Negocios & Mundo",
-            defaultSubsections: ["Impuestos y SRI", "Banca y Mercados", "Empleo y Empresas", "Energía y Petróleo"],
+            defaultSubsections: ["Banca y Mercados", "Empleo y Empresas", "Energía y Petróleo", "Impuestos y SRI"],
             startRed: 0.85, startGreen: 0.47, startBlue: 0.02,
             endRed: 0.47, endGreen: 0.21, endBlue: 0.06
         ),
         ThematicSection(
-            id: "politica",
+            id: "niche_internacional",
+            category: "Internacional",
+            title: "Mundo & Reportajes",
+            subtitle: "América Latina · EE. UU. · Global",
+            sfSymbol: "globe.americas.fill",
+            discoverTopic: "Negocios & Mundo",
+            defaultSubsections: ["América Latina", "EE. UU. y Europa", "Mundo"],
+            startRed: 0.31, startGreen: 0.27, startBlue: 0.90,
+            endRed: 0.12, endGreen: 0.10, endBlue: 0.29
+        ),
+    ]
+
+    /// National Ecuador sections fed EXCLUSIVELY by general Ecuadorian press (no niche overlap).
+    static let ecuadorSections: [ThematicSection] = [
+        ThematicSection(
+            id: "ec_politica",
             category: "Política",
             title: "Política",
             subtitle: "Gobierno · Asamblea · Municipios",
@@ -113,7 +139,18 @@ enum CuratedFeedCatalog {
             endRed: 0.23, endGreen: 0.03, endBlue: 0.39
         ),
         ThematicSection(
-            id: "seguridad",
+            id: "ec_economia",
+            category: "Economía",
+            title: "Economía",
+            subtitle: "SRI · Banca · Energía",
+            sfSymbol: "chart.line.uptrend.xyaxis",
+            discoverTopic: "Negocios & Mundo",
+            defaultSubsections: ["Impuestos y SRI", "Banca y Mercados", "Empleo y Empresas", "Energía y Petróleo"],
+            startRed: 0.85, startGreen: 0.47, startBlue: 0.02,
+            endRed: 0.47, endGreen: 0.21, endBlue: 0.06
+        ),
+        ThematicSection(
+            id: "ec_seguridad",
             category: "Seguridad",
             title: "Seguridad",
             subtitle: "Operativos · Justicia · Emergencias",
@@ -124,7 +161,7 @@ enum CuratedFeedCatalog {
             endRed: 0.50, endGreen: 0.11, endBlue: 0.11
         ),
         ThematicSection(
-            id: "sociedad",
+            id: "ec_sociedad",
             category: "Sociedad",
             title: "Sociedad",
             subtitle: "Clima y Vías · Salud · Movilidad",
@@ -135,7 +172,29 @@ enum CuratedFeedCatalog {
             endRed: 0.05, endGreen: 0.29, endBlue: 0.43
         ),
         ThematicSection(
-            id: "internacional",
+            id: "ec_deportes",
+            category: "Deportes",
+            title: "Deportes EC",
+            subtitle: "LigaPro · La Tri · Ciclismo",
+            sfSymbol: "soccerball",
+            discoverTopic: "Deportes",
+            defaultSubsections: ["LigaPro", "La Tri", "Fútbol Internacional", "Motor y Otros"],
+            startRed: 0.09, startGreen: 0.54, startBlue: 0.29,
+            endRed: 0.03, endGreen: 0.30, endBlue: 0.22
+        ),
+        ThematicSection(
+            id: "ec_tecnologia",
+            category: "Tecnología",
+            title: "Tecnología EC",
+            subtitle: "Ciberseguridad · Servicios",
+            sfSymbol: "lock.shield.fill",
+            discoverTopic: "Tech & IA",
+            defaultSubsections: ["Ciberseguridad", "Gadgets y Apps", "Inteligencia Artificial"],
+            startRed: 0.07, startGreen: 0.32, startBlue: 0.62,
+            endRed: 0.08, endGreen: 0.16, endBlue: 0.34
+        ),
+        ThematicSection(
+            id: "ec_internacional",
             category: "Internacional",
             title: "Mundo",
             subtitle: "América Latina · EE. UU. · Global",
@@ -146,6 +205,8 @@ enum CuratedFeedCatalog {
             endRed: 0.12, endGreen: 0.10, endBlue: 0.29
         ),
     ]
+
+    static let sections: [ThematicSection] = ecuadorSections
 
     static let discoverTopics: [String] = [
         "Todos",
@@ -185,14 +246,14 @@ enum CuratedFeedCatalog {
         ),
         CuratedFeedSuggestion(
             id: "espn_deportes",
-            name: "ESPN Deportes",
-            url: "https://www.espn.com.ec/espn/rss/news",
+            name: "ESPN Fútbol",
+            url: "https://www.espn.com/espn/rss/soccer/news",
             type: "rss",
             topicGroup: "Deportes",
             defaultCategory: "Deportes",
             region: "Internacional",
-            language: "ES",
-            summary: "Fútbol internacional, Champions, Fórmula 1, NBA y tenis.",
+            language: "EN",
+            summary: "Fútbol internacional, Champions League, Premier y torneos globales.",
             initials: "ES",
             red: 0.86, green: 0.15, blue: 0.15
         ),

@@ -37,8 +37,8 @@ struct RootAdaptiveView: View {
                 adaptiveSplitContainer(path: $sectionsPath) {
                     SectionsView(
                         isSplitMode: isUnfolded,
-                        onSelectSectionCompact: { section in
-                            sectionsPath.append(section)
+                        onSelectSectionCompact: { destination in
+                            sectionsPath.append(destination)
                         },
                         onSelectStory: { handleSelectStory($0, in: .sections) },
                         onOpenDiscover: { topic in
@@ -194,9 +194,9 @@ struct RootAdaptiveView: View {
             // iPhone Duo Outer Display (5.4", compact): true NavigationStack with native Back button & swipe-back gesture
             NavigationStack(path: path) {
                 primary()
-                    .navigationDestination(for: ThematicSection.self) { section in
+                    .navigationDestination(for: SectionDestination.self) { destination in
                         SectionFeedView(
-                            section: section,
+                            destination: destination,
                             isSplitMode: false,
                             onSelectStory: { story in
                                 handleSelectStory(story, in: .sections)

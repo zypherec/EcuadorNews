@@ -19,6 +19,7 @@ struct NewsFetchOutcome: Sendable {
     let briefing: DailyBriefing?
     let sources: SourcesFeedResponse?
     let quito: QuitoFeedResponse?
+    let nicheArticles: NicheArticlesResponse?
     let originLabel: String
 }
 
@@ -42,6 +43,7 @@ actor NewsService {
     private var cachedBriefingURL: URL { cacheDirectory.appendingPathComponent("briefing.json") }
     private var cachedSourcesURL: URL { cacheDirectory.appendingPathComponent("sources.json") }
     private var cachedQuitoURL: URL { cacheDirectory.appendingPathComponent("quito.json") }
+    private var cachedNicheArticlesURL: URL { cacheDirectory.appendingPathComponent("niche_articles.json") }
 
     func fetchLive(baseURLString: String) async throws -> NewsFetchOutcome {
         let normalizedBase = baseURLString.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -50,7 +52,8 @@ actor NewsService {
         guard let storiesURL = URL(string: "\(normalizedBase)/stories.json"),
               let briefingURL = URL(string: "\(normalizedBase)/briefing.json"),
               let sourcesURL = URL(string: "\(normalizedBase)/sources.json"),
-              let quitoURL = URL(string: "\(normalizedBase)/quito.json") else {
+              let quitoURL = URL(string: "\(normalizedBase)/quito.json"),
+              let nicheURL = URL(string: "\(normalizedBase)/niche_articles.json") else {
             throw URLError(.badURL)
         }
 
@@ -58,6 +61,7 @@ actor NewsService {
         async let briefingResult = try? session.data(from: briefingURL)
         async let sourcesResult = try? session.data(from: sourcesURL)
         async let quitoResult = try? session.data(from: quitoURL)
+        async let nicheResult = try? session.data(from: nicheURL)
 
         let (storiesData, storiesResp) = try await storiesResult
         if let http = storiesResp as? HTTPURLResponse, !(200...299).contains(http.statusCode) {
@@ -98,11 +102,24 @@ actor NewsService {
             quito = cachedDecoded
         }
 
+        var nicheArticles: NicheArticlesResponse?
+        if let (nicheData, nicheResp) = await nicheResult,
+           let http = nicheResp as? HTTPURLResponse,
+           (200...299).contains(http.statusCode),
+           let decoded = try? decoder.decode(NicheArticlesResponse.self, from: nicheData) {
+            nicheArticles = decoded
+            try? nicheData.write(to: cachedNicheArticlesURL, options: .atomic)
+        } else if let cachedData = try? Data(contentsOf: cachedNicheArticlesURL),
+                  let cachedDecoded = try? decoder.decode(NicheArticlesResponse.self, from: cachedData) {
+            nicheArticles = cachedDecoded
+        }
+
         return NewsFetchOutcome(
             feed: feed,
             briefing: briefing,
             sources: sources,
             quito: quito,
+            nicheArticles: nicheArticles,
             originLabel: storiesURL.host ?? "Servidor"
         )
     }
@@ -120,7 +137,16 @@ actor NewsService {
                 ?? loadBundledSources(decoder: decoder)
             let quito = (try? Data(contentsOf: cachedQuitoURL))
                 .flatMap { try? decoder.decode(QuitoFeedResponse.self, from: $0) }
-            return NewsFetchOutcome(feed: feed, briefing: briefing, sources: sources, quito: quito, originLabel: "Caché offline")
+            let nicheArticles = (try? Data(contentsOf: cachedNicheArticlesURL))
+                .flatMap { try? decoder.decode(NicheArticlesResponse.self, from: $0) }
+            return NewsFetchOutcome(
+                feed: feed,
+                briefing: briefing,
+                sources: sources,
+                quito: quito,
+                nicheArticles: nicheArticles,
+                originLabel: "Caché offline"
+            )
         }
 
         // 2. Fall back to bundled real snapshot so first launch is instant & rich
@@ -131,7 +157,14 @@ actor NewsService {
                 .flatMap { try? Data(contentsOf: $0) }
                 .flatMap { try? decoder.decode(DailyBriefing.self, from: $0) }
             let sources = loadBundledSources(decoder: decoder)
-            return NewsFetchOutcome(feed: feed, briefing: briefing, sources: sources, quito: nil, originLabel: "Edición precargada")
+            return NewsFetchOutcome(
+                feed: feed,
+                briefing: briefing,
+                sources: sources,
+                quito: nil,
+                nicheArticles: nil,
+                originLabel: "Edición precargada"
+            )
         }
 
         return nil
