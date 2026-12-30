@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-30T16:45:16-05:00",
+  "generated_at": "2026-12-30T17:15:17-05:00",
   "source": "grok_x",
   "pulse": {
     "headline": "Avioneta de la FAE se accidenta en Cuenca; siguen las filas por gasolina en Quito",
@@ -25,23 +25,6 @@
         "2138383019979178344"
       ],
       "updated_at": "2026-12-30T16:35:44-05:00"
-    },
-    {
-      "id": "quito_movilidad",
-      "title": "Cierre parcial en la av. Mariscal Sucre y vías bloqueadas por deslizamientos",
-      "summary": "La AMT cerró dos carriles de la av. Mariscal Sucre, sentido sur-norte, por un siniestro de tránsito, y habilitó el carril central del Túnel Guayasamín para aliviar la congestión. El ECU 911 reporta cerradas la vía Calacalí–San Miguel de los Bancos y la vía Rumisitana–Las Antenas por deslizamientos.",
-      "community_pulse": "Usuarios preguntan al ECU 911 si la vía Calacalí–Los Bancos sigue cerrada; uno dice que al llamar al ECU le informaron que estaba habilitada.",
-      "urgency": "alta",
-      "category": "Movilidad",
-      "city": "Quito",
-      "image_url": "https://pbs.twimg.com/media/Ha0Oj_SW0AAKWDw.jpg",
-      "post_ids": [
-        "2138380019760259571",
-        "2138381418862346275",
-        "2138241198531756505",
-        "2138367833293934752"
-      ],
-      "updated_at": "2026-12-30T16:07:14-05:00"
     },
     {
       "id": "gasolina_quito",
@@ -74,19 +57,21 @@
       "updated_at": "2026-12-30T16:30:05-05:00"
     },
     {
-      "id": "caicedo_doblete",
-      "title": "Moisés Caicedo marca un doblete con el Chelsea ante el Ipswich Town",
-      "summary": "El volante ecuatoriano anotó dos goles en la victoria 2-0 del Chelsea frente al Ipswich Town en la Premier League. Es su primer doblete con el club londinense.",
-      "community_pulse": "Aficionados y cuentas deportivas celebran el golazo de volea del doblete y destacan que es el primer doblete de Caicedo con el Chelsea.",
-      "urgency": "normal",
-      "category": "Deportes",
-      "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/Ha0Sd4hW8AA0pZD.jpg",
+      "id": "quito_movilidad",
+      "title": "Cierre parcial en la av. Mariscal Sucre y vías bloqueadas por deslizamientos",
+      "summary": "La AMT cerró dos carriles de la av. Mariscal Sucre, sentido sur-norte, por un siniestro de tránsito, y habilitó el carril central del Túnel Guayasamín para aliviar la congestión. El ECU 911 reporta cerradas la vía Calacalí–San Miguel de los Bancos y la vía Rumisitana–Las Antenas por deslizamientos.",
+      "community_pulse": "Usuarios preguntan al ECU 911 si la vía Calacalí–Los Bancos sigue cerrada; uno dice que al llamar al ECU le informaron que estaba habilitada.",
+      "urgency": "alta",
+      "category": "Movilidad",
+      "city": "Quito",
+      "image_url": "https://pbs.twimg.com/media/Ha0Oj_SW0AAKWDw.jpg",
       "post_ids": [
-        "2138386892102008936",
-        "2138379054109831555"
+        "2138380019760259571",
+        "2138381418862346275",
+        "2138241198531756505",
+        "2138367833293934752"
       ],
-      "updated_at": "2026-12-30T16:28:59-05:00"
+      "updated_at": "2026-12-30T16:07:14-05:00"
     },
     {
       "id": "caso_goleada",
@@ -101,6 +86,21 @@
         "2138352359751204964"
       ],
       "updated_at": "2026-12-30T14:11:45-05:00"
+    },
+    {
+      "id": "caicedo_doblete",
+      "title": "Moisés Caicedo marca un doblete con el Chelsea ante el Ipswich Town",
+      "summary": "El volante ecuatoriano anotó dos goles en la victoria 2-0 del Chelsea frente al Ipswich Town en la Premier League. Es su primer doblete con el club londinense.",
+      "community_pulse": "Aficionados y cuentas deportivas celebran el golazo de volea del doblete y destacan que es el primer doblete de Caicedo con el Chelsea.",
+      "urgency": "normal",
+      "category": "Deportes",
+      "city": "Nacional",
+      "image_url": "https://pbs.twimg.com/media/Ha0Sd4hW8AA0pZD.jpg",
+      "post_ids": [
+        "2138386892102008936",
+        "2138379054109831555"
+      ],
+      "updated_at": "2026-12-30T16:28:59-05:00"
     }
   ],
   "posts": [
