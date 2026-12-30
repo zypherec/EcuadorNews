@@ -70,8 +70,10 @@ actor GitHubSourcesSyncService {
     private let session: URLSession
 
     init() {
-        let cfg = URLSessionConfiguration.default
+        let cfg = URLSessionConfiguration.ephemeral
         cfg.timeoutIntervalForRequest = 20
+        cfg.requestCachePolicy = .reloadIgnoringLocalAndRemoteCacheData
+        cfg.urlCache = nil
         self.session = URLSession(configuration: cfg)
     }
 
@@ -241,52 +243,67 @@ actor GitHubSourcesSyncService {
         let cleanToken = token.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !cleanToken.isEmpty else { throw GitHubSyncError.missingToken }
 
-        let contentsURL = URL(string: "https://api.github.com/repos/\(repo)/contents/\(configPath)?ref=\(branch)")!
-        var getReq = URLRequest(url: contentsURL)
-        getReq.httpMethod = "GET"
-        applyHeaders(&getReq, token: cleanToken)
+        var lastError: Error?
+        // Retry once automatically on HTTP 409 (stale SHA from back-to-back source toggles)
+        for attempt in 0..<2 {
+            let cacheBust = Int(Date().timeIntervalSince1970 * 1000) + attempt
+            let contentsURL = URL(string: "https://api.github.com/repos/\(repo)/contents/\(configPath)?ref=\(branch)&t=\(cacheBust)")!
+            var getReq = URLRequest(url: contentsURL)
+            getReq.httpMethod = "GET"
+            getReq.cachePolicy = .reloadIgnoringLocalAndRemoteCacheData
+            applyHeaders(&getReq, token: cleanToken)
+            getReq.setValue("no-cache", forHTTPHeaderField: "Cache-Control")
 
-        let (getData, getResp) = try await session.data(for: getReq)
-        if let http = getResp as? HTTPURLResponse, !(200...299).contains(http.statusCode) {
-            let msg = parseGitHubMessage(from: getData)
-            throw GitHubSyncError.apiError(http.statusCode, msg)
+            let (getData, getResp) = try await session.data(for: getReq)
+            if let http = getResp as? HTTPURLResponse, !(200...299).contains(http.statusCode) {
+                let msg = parseGitHubMessage(from: getData)
+                throw GitHubSyncError.apiError(http.statusCode, msg)
+            }
+
+            let fileResp = try JSONDecoder().decode(GitHubContentsResponse.self, from: getData)
+            let strippedBase64 = fileResp.content.replacingOccurrences(of: "\n", with: "")
+            guard let decodedJSON = Data(base64Encoded: strippedBase64) else {
+                throw GitHubSyncError.invalidInput("No se pudo decodificar sources.json desde GitHub.")
+            }
+
+            var fileModel = try JSONDecoder().decode(GitHubSourcesFile.self, from: decodedJSON)
+            try transform(&fileModel.sources)
+
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = [.prettyPrinted, .withoutEscapingSlashes]
+            var updatedJSON = try encoder.encode(fileModel)
+            updatedJSON.append(0x0A) // trailing newline
+
+            let putURL = URL(string: "https://api.github.com/repos/\(repo)/contents/\(configPath)")!
+            var putReq = URLRequest(url: putURL)
+            putReq.httpMethod = "PUT"
+            putReq.cachePolicy = .reloadIgnoringLocalAndRemoteCacheData
+            applyHeaders(&putReq, token: cleanToken)
+            putReq.httpBody = try JSONSerialization.data(withJSONObject: [
+                "message": commitMessage,
+                "content": updatedJSON.base64EncodedString(),
+                "sha": fileResp.sha,
+                "branch": branch,
+            ])
+
+            let (putData, putResp) = try await session.data(for: putReq)
+            if let http = putResp as? HTTPURLResponse {
+                if (200...299).contains(http.statusCode) {
+                    // Trigger the cloud bot immediately so the new/updated source is scraped & summarized right away
+                    try? await triggerWorkflow(repo: repo, token: cleanToken)
+                    return fileModel.sources
+                }
+                if http.statusCode == 409 && attempt == 0 {
+                    try? await Task.sleep(for: .milliseconds(450))
+                    continue
+                }
+                let msg = parseGitHubMessage(from: putData)
+                lastError = GitHubSyncError.apiError(http.statusCode, msg)
+                break
+            }
         }
 
-        let fileResp = try JSONDecoder().decode(GitHubContentsResponse.self, from: getData)
-        let strippedBase64 = fileResp.content.replacingOccurrences(of: "\n", with: "")
-        guard let decodedJSON = Data(base64Encoded: strippedBase64) else {
-            throw GitHubSyncError.invalidInput("No se pudo decodificar sources.json desde GitHub.")
-        }
-
-        var fileModel = try JSONDecoder().decode(GitHubSourcesFile.self, from: decodedJSON)
-        try transform(&fileModel.sources)
-
-        let encoder = JSONEncoder()
-        encoder.outputFormatting = [.prettyPrinted, .withoutEscapingSlashes]
-        var updatedJSON = try encoder.encode(fileModel)
-        updatedJSON.append(0x0A) // trailing newline
-
-        let putURL = URL(string: "https://api.github.com/repos/\(repo)/contents/\(configPath)")!
-        var putReq = URLRequest(url: putURL)
-        putReq.httpMethod = "PUT"
-        applyHeaders(&putReq, token: cleanToken)
-        putReq.httpBody = try JSONSerialization.data(withJSONObject: [
-            "message": commitMessage,
-            "content": updatedJSON.base64EncodedString(),
-            "sha": fileResp.sha,
-            "branch": branch,
-        ])
-
-        let (putData, putResp) = try await session.data(for: putReq)
-        if let http = putResp as? HTTPURLResponse, !(200...299).contains(http.statusCode) {
-            let msg = parseGitHubMessage(from: putData)
-            throw GitHubSyncError.apiError(http.statusCode, msg)
-        }
-
-        // Trigger the cloud bot immediately so the new/updated source is scraped & summarized right away
-        try? await triggerWorkflow(repo: repo, token: cleanToken)
-
-        return fileModel.sources
+        throw lastError ?? GitHubSyncError.apiError(409, "Conflicto al actualizar sources.json en GitHub.")
     }
 
     private func applyHeaders(_ req: inout URLRequest, token: String) {

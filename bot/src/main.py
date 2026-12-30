@@ -150,7 +150,12 @@ def main() -> int:
         print("Modo --skip-fetch: procesando noticias existentes en SQLite...")
 
     # Phase 2: Cluster, classify, rank, summarize, and build Daily Briefing
-    recent_pool = storage.get_recent_articles(limit=800)
+    niche_source_ids = [s.id for s in sources if s.feed_scope == "niche"]
+    recent_pool = storage.get_recent_articles(
+        limit=800,
+        guaranteed_source_ids=niche_source_ids,
+        per_source_min=15,
+    )
     stories = cluster_articles(
         recent_pool,
         source_priorities=source_priorities,

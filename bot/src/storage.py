@@ -323,7 +323,12 @@ class NewsStorage:
                 ),
             )
 
-    def get_recent_articles(self, limit: int = 400) -> list[dict[str, Any]]:
+    def get_recent_articles(
+        self,
+        limit: int = 800,
+        guaranteed_source_ids: list[str] | None = None,
+        per_source_min: int = 15,
+    ) -> list[dict[str, Any]]:
         with self._connect() as conn:
             rows = conn.execute(
                 """
@@ -337,14 +342,40 @@ class NewsStorage:
                 (limit,),
             ).fetchall()
 
-        results: list[dict[str, Any]] = []
-        for row in rows:
-            item = dict(row)
-            try:
-                item["categories"] = json.loads(item["categories"] or "[]")
-            except Exception:
-                item["categories"] = []
-            results.append(item)
+            results: list[dict[str, Any]] = []
+            seen_ids: set[str] = set()
+
+            def _append_row(row: sqlite3.Row) -> None:
+                if row["id"] in seen_ids:
+                    return
+                seen_ids.add(row["id"])
+                item = dict(row)
+                try:
+                    item["categories"] = json.loads(item["categories"] or "[]")
+                except Exception:
+                    item["categories"] = []
+                results.append(item)
+
+            for row in rows:
+                _append_row(row)
+
+            # Guarantee slower/specialized niche sources always contribute their freshest articles
+            for sid in guaranteed_source_ids or []:
+                extra_rows = conn.execute(
+                    """
+                    SELECT id, source_id, source_name, region, title, url, summary,
+                           image_url, author, categories, published_at, fetched_at,
+                           story_id, ai_summary, importance_score
+                    FROM articles
+                    WHERE source_id = ?
+                    ORDER BY published_at DESC
+                    LIMIT ?
+                    """,
+                    (sid, per_source_min),
+                ).fetchall()
+                for row in extra_rows:
+                    _append_row(row)
+
         return results
 
     def get_articles_missing_images(self, limit: int = 60) -> list[dict[str, Any]]:
