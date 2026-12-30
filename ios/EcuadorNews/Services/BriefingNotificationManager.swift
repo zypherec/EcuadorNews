@@ -70,7 +70,7 @@ final class BriefingNotificationManager: NSObject, UNUserNotificationCenterDeleg
                 id: Self.morningIdentifier,
                 date: morningDate,
                 title: "Buenos días · Briefing de Ecuador",
-                body: "Tu resumen matutino con Gemini IA está listo para leer o escuchar en 2 minutos."
+                body: "Tu resumen matutino está listo para leer o escuchar."
             )
         }
 

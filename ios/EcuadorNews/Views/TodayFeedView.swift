@@ -277,7 +277,7 @@ struct TodayFeedView: View {
                             $0.currentRainProbability >= 40
                                 ? "\(sectorName) · Lluvia \($0.currentRainProbability)%"
                                 : "\(sectorName) · \($0.conditionLabel)"
-                        } ?? "Clima GPS en vivo"
+                        } ?? "Actualizando clima..."
                     )
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle((weather?.currentRainProbability ?? 0) >= 50 ? .blue : .secondary)
@@ -340,7 +340,7 @@ struct TodayFeedView: View {
                             .lineLimit(1)
                             .minimumScaleFactor(0.9)
 
-                        Text("\(briefing.highlights.count) claves · \(briefing.generatedBy == "gemini" ? "Gemini IA" : "Resumen")")
+                        Text("\(briefing.highlights.count) claves del día")
                             .font(.system(size: 10.5, weight: .semibold))
                             .foregroundStyle(.secondary)
                             .lineLimit(1)

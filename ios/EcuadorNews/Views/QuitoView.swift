@@ -97,7 +97,7 @@ struct QuitoView: View {
                     Image(systemName: locationService.hasLiveGPS ? "location.fill" : "location")
                         .font(.system(size: 10, weight: .bold))
                         .foregroundStyle(locationService.hasLiveGPS ? .blue : .secondary)
-                    Text(locationService.hasLiveGPS ? "\(locationService.locationLabel) · GPS en vivo" : "Quito · Esperando GPS")
+                    Text(locationService.hasLiveGPS ? locationService.locationLabel : "Quito")
                         .font(.caption.weight(.medium))
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
@@ -164,10 +164,6 @@ struct QuitoView: View {
                             .padding(.horizontal, 8)
                             .padding(.vertical, 3)
                             .background((uv.isHigh ? Color.orange.opacity(0.15) : Color(uiColor: .tertiarySystemFill)), in: Capsule())
-
-                        Text("Open-Meteo")
-                            .font(.system(size: 9.5, weight: .medium))
-                            .foregroundStyle(.tertiary)
                     }
                 }
 
@@ -246,7 +242,7 @@ struct QuitoView: View {
             } else {
                 HStack(spacing: 10) {
                     ProgressView()
-                    Text("Cargando clima GPS en Quito...")
+                    Text("Actualizando clima...")
                         .font(.caption.weight(.medium))
                         .foregroundStyle(.secondary)
                 }
@@ -468,7 +464,7 @@ struct QuitoView: View {
                     Image(systemName: "checkmark.circle.fill")
                         .font(.caption)
                         .foregroundStyle(.green)
-                    Text("Estás en **\(herePlace.name)** — monitoreando rutas hacia tus otros destinos.")
+                    Text("Ubicación actual: **\(herePlace.name)**")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }
@@ -483,9 +479,9 @@ struct QuitoView: View {
                     Image(systemName: "house.and.flag.fill")
                         .font(.title3)
                         .foregroundStyle(EditorialTheme.crimson)
-                    Text("Guarda tu Casa y tu Oficina")
+                    Text("Agrega tus lugares frecuentes")
                         .font(.subheadline.weight(.bold))
-                    Text("Solo guardas tus lugares (no rutas fijas). Según dónde estés por GPS, monitoreamos el tráfico en vivo hacia tus otros destinos y te avisamos si hay alertas en el camino.")
+                    Text("Guarda Casa, Oficina u otros destinos para ver tiempos de viaje y alertas en tu ruta.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -496,13 +492,13 @@ struct QuitoView: View {
             } else if mobility.isCalculatingRoutes && mobility.activeRoutes.isEmpty {
                 HStack(spacing: 8) {
                     ProgressView()
-                    Text("Calculando tráfico en vivo desde tu ubicación...")
+                    Text("Calculando tráfico...")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
                 .padding(.vertical, 6)
             } else if mobility.activeRoutes.isEmpty {
-                Text("Ya te encuentras en tu único lugar guardado. Agrega un segundo lugar (ej. Oficina o Casa) para monitorear el trayecto.")
+                Text("Agrega otro destino frecuente para ver tiempos de viaje y alertas.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             } else {
@@ -632,7 +628,7 @@ struct QuitoView: View {
                 HStack(spacing: 8) {
                     Image(systemName: "checkmark.seal.fill")
                         .foregroundStyle(.green)
-                    Text("Sin cortes masivos de agua o luz reportados en medios de Quito hoy.")
+                    Text("Sin cortes de agua o luz reportados hoy.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }

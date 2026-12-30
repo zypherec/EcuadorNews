@@ -239,9 +239,9 @@ struct EcuadorNewsEntry: TimelineEntry, @unchecked Sendable {
                 sourcesCount: 4,
                 imageUrl: nil,
                 leadSource: "EcuadorNews",
-                oneLiner: "Resumen curado de 16 medios ecuatorianos con Gemini IA.",
+                oneLiner: "Las noticias clave de Ecuador en un solo lugar.",
                 widgetHeadline: "Las noticias clave de Ecuador en vivo",
-                widgetSummary: "Resumen curado de 16 medios ecuatorianos con contexto claro de Gemini IA.",
+                widgetSummary: "Resumen diario de los principales medios de Ecuador.",
                 summarySource: "gemini",
                 updatedAt: ""
             ),

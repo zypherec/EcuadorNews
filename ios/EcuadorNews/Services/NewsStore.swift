@@ -311,7 +311,7 @@ final class NewsStore {
             if stories.isEmpty, let fallback = await service.loadOfflineFallback() {
                 apply(fallback)
             }
-            statusMessage = "Sin conexión con \(feedBaseURL). Mostrando última edición guardada."
+            statusMessage = "Sin conexión. Mostrando la última edición guardada."
         }
 
         isLoading = false
@@ -403,7 +403,7 @@ final class NewsStore {
             )
             let updated = try await githubSync.addSource(newItem, repo: githubRepo, token: currentToken())
             mergeUpdatedCloudSources(updated)
-            sourcesSyncBanner = "'\(newItem.name)' guardada en GitHub y bot actualizado en la nube (~40 s)."
+            sourcesSyncBanner = "\(newItem.name) agregada."
             return true
         } catch {
             sourcesSyncError = error.localizedDescription
@@ -426,7 +426,7 @@ final class NewsStore {
                         token: currentToken()
                     )
                     mergeUpdatedCloudSources(updated)
-                    sourcesSyncBanner = "'\(suggestion.name)' quitada de tus fuentes en la nube."
+                    sourcesSyncBanner = "\(suggestion.name) eliminada."
                 } else {
                     let updated = try await githubSync.setSourceEnabled(
                         sourceID: existing.id,
@@ -435,13 +435,13 @@ final class NewsStore {
                         token: currentToken()
                     )
                     mergeUpdatedCloudSources(updated)
-                    sourcesSyncBanner = "'\(suggestion.name)' reactivada para \(suggestion.defaultCategory) (~40 s)."
+                    sourcesSyncBanner = "\(suggestion.name) activada."
                 }
             } else {
                 let item = GitHubSourcesSyncService.fromCurated(suggestion)
                 let updated = try await githubSync.addSource(item, repo: githubRepo, token: currentToken())
                 mergeUpdatedCloudSources(updated)
-                sourcesSyncBanner = "'\(suggestion.name)' sumada a \(suggestion.defaultCategory) sin saturar Portada (~40 s)."
+                sourcesSyncBanner = "\(suggestion.name) agregada a \(suggestion.defaultCategory)."
             }
             return true
         } catch {
@@ -464,7 +464,7 @@ final class NewsStore {
                 token: currentToken()
             )
             mergeUpdatedCloudSources(updated)
-            sourcesSyncBanner = "'\(source.name)' \(enabled ? "activada" : "pausada") en el bot de la nube (~40 s)."
+            sourcesSyncBanner = "\(source.name) \(enabled ? "activada" : "pausada")."
         } catch {
             sourcesSyncError = error.localizedDescription
         }
@@ -483,7 +483,7 @@ final class NewsStore {
                 token: currentToken()
             )
             mergeUpdatedCloudSources(updated)
-            sourcesSyncBanner = "'\(source.name)' eliminada del bot en la nube."
+            sourcesSyncBanner = "\(source.name) eliminada."
         } catch {
             sourcesSyncError = error.localizedDescription
         }
@@ -497,7 +497,7 @@ final class NewsStore {
 
         do {
             try await githubSync.triggerWorkflow(repo: githubRepo, token: currentToken())
-            sourcesSyncBanner = "Bot disparado en GitHub Actions. En ~40 s desliza para refrescar."
+            sourcesSyncBanner = "Actualización iniciada."
         } catch {
             sourcesSyncError = error.localizedDescription
         }

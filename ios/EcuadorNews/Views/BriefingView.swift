@@ -55,7 +55,7 @@ struct BriefingView: View {
                             ContentUnavailableView(
                                 "Briefing en preparación",
                                 systemImage: "sparkles",
-                                description: Text("Desliza hacia abajo para cargar el resumen editorial de Ecuador.")
+                                description: Text("Desliza hacia abajo para actualizar.")
                             )
                             .padding(.top, 56)
                         }
@@ -112,7 +112,7 @@ struct BriefingView: View {
             }
 
             Label(
-                briefing.generatedBy == "gemini" ? "Gemini IA" : "Edición rápida",
+                briefing.generatedBy == "gemini" ? "Resumen IA" : "Edición rápida",
                 systemImage: "sparkles"
             )
             .font(.caption2.weight(.bold))
@@ -212,8 +212,8 @@ struct BriefingView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(
                             audioPlayer.isPlaying
-                                ? (audioPlayer.isPaused ? "Briefing en pausa" : "Reproduciendo Briefing...")
-                                : "Escuchar Briefing de Ecuador"
+                                ? (audioPlayer.isPaused ? "En pausa" : "Reproduciendo...")
+                                : "Escuchar Briefing"
                         )
                         .font(.caption.weight(.bold))
                         .foregroundStyle(.white)
@@ -221,7 +221,7 @@ struct BriefingView: View {
                         Text(
                             audioPlayer.isPlaying
                                 ? "\(Int(audioPlayer.progress * 100))% completado"
-                                : "Resumen hablado en español · ~1 min"
+                                : "Audio · ~1 min"
                         )
                         .font(.caption2)
                         .foregroundStyle(.white.opacity(0.78))
@@ -298,7 +298,7 @@ struct BriefingSecondaryPaneView: View {
                 ContentUnavailableView(
                     "Briefing en preparación",
                     systemImage: "sparkles",
-                    description: Text("El panel ejecutivo aparecerá aquí en unos segundos.")
+                    description: Text("Cargando resumen del día...")
                 )
                 .padding(.top, 80)
             }
@@ -567,7 +567,7 @@ struct BriefingExecutiveBlocksStack: View {
                     Image(systemName: "scale.3d")
                         .font(.caption.weight(.bold))
                         .foregroundStyle(EditorialTheme.crimson)
-                    Text("EL DEBATE DEL DÍA · CONTRASTE DE MEDIOS")
+                    Text("EL DEBATE DEL DÍA")
                         .font(.system(size: 10, weight: .heavy))
                         .tracking(0.6)
                         .foregroundStyle(EditorialTheme.crimson)
@@ -639,7 +639,7 @@ struct BriefingExecutiveBlocksStack: View {
                         tint: .blue,
                         tag: "Clima · \(sector)",
                         title: "Lleva paraguas o chaqueta impermeable",
-                        detail: "\(hint) en las próximas horas (\(Int(round(weather.temperatureC)))°C ahora). Conduce con precaución.",
+                        detail: "\(hint) en las próximas horas (\(Int(round(weather.temperatureC)))°C).",
                         actionTab: .quito
                     )
                 )
@@ -673,7 +673,7 @@ struct BriefingExecutiveBlocksStack: View {
                     tint: .purple,
                     tag: "Feriado Ecuador",
                     title: whenTitle,
-                    detail: "\(holiday.dateText) — Planifica trámites y viajes con anticipación (libre circulación en Quito).",
+                    detail: "\(holiday.dateText) · Libre circulación en Quito.",
                     actionTab: .quito
                 )
             )
@@ -689,7 +689,7 @@ struct BriefingExecutiveBlocksStack: View {
                     tint: EditorialTheme.crimson,
                     tag: "Tu ruta a \(alertRoute.place.name)",
                     title: "Toma precaución en \(corridor)",
-                    detail: "Tiempo estimado actual: \(alertRoute.expectedMinutes) min (\(alertRoute.severity.rawValue.lowercased())). Revisa el mapa en Quito.",
+                    detail: "Estimado: \(alertRoute.expectedMinutes) min (\(alertRoute.severity.rawValue.lowercased())).",
                     actionTab: .quito
                 )
             )
@@ -701,7 +701,7 @@ struct BriefingExecutiveBlocksStack: View {
                     tint: .orange,
                     tag: "Movilidad Quito",
                     title: picoNotice.title,
-                    detail: "Reportado por \(picoNotice.sourceName). Verifica los detalles antes de salir.",
+                    detail: "Reportado por \(picoNotice.sourceName).",
                     actionTab: .quito
                 )
             )

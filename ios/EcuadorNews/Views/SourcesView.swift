@@ -74,19 +74,19 @@ struct SourcesView: View {
             GitHubTokenSheetView()
         }
         .confirmationDialog(
-            "¿Eliminar fuente del bot?",
+            "¿Eliminar fuente?",
             isPresented: Binding(
                 get: { sourcePendingDelete != nil },
                 set: { if !$0 { sourcePendingDelete = nil } }
             ),
             presenting: sourcePendingDelete
         ) { target in
-            Button("Eliminar '\(target.name)' en GitHub", role: .destructive) {
+            Button("Eliminar \(target.name)", role: .destructive) {
                 Task { await store.deleteCloudSource(target) }
             }
             Button("Cancelar", role: .cancel) {}
         } message: { target in
-            Text("Se quitará '\(target.name)' de bot/config/sources.json en GitHub y el bot dejará de recogerla en la nube.")
+            Text("Dejarás de recibir noticias de \(target.name).")
         }
     }
 
@@ -105,7 +105,7 @@ struct SourcesView: View {
                         .font(.system(size: 29, weight: .black))
                         .foregroundStyle(EditorialTheme.crimson)
                 }
-                Text("\(enabledCount) de \(store.sources.count) medios activos en la nube")
+                Text("\(enabledCount) medios activos")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
             }
@@ -165,10 +165,10 @@ struct SourcesView: View {
                         .background(EditorialTheme.crimson, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
 
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Conectar automatización GitHub")
+                        Text("Conectar sincronización")
                             .font(.subheadline.weight(.bold))
                             .foregroundStyle(.primary)
-                        Text("Sigue medios de Descubrir o agrega RSS desde tu iPhone directo a la nube.")
+                        Text("Configura tu token para agregar o pausar medios.")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.leading)
@@ -194,7 +194,7 @@ struct SourcesView: View {
             HStack(spacing: 10) {
                 ProgressView()
                     .tint(EditorialTheme.crimson)
-                Text("Sincronizando con GitHub y disparando el bot...")
+                Text("Actualizando fuentes...")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
                 Spacer()
@@ -260,18 +260,6 @@ struct SourcesView: View {
         }
         .contentMargins(.horizontal, 16, for: .scrollContent)
         .padding(.horizontal, -16)
-
-        HStack(spacing: 8) {
-            Image(systemName: "checkmark.shield.fill")
-                .font(.caption)
-                .foregroundStyle(.green)
-            Text("Al seguir un medio especializado se suma a su **Sección** correspondiente sin saturar tu Portada.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-        }
-        .padding(11)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(EditorialTheme.cardSurface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
 
         ForEach(filteredSuggestions) { suggestion in
             curatedSuggestionCard(suggestion)
@@ -362,13 +350,13 @@ struct SourcesView: View {
     private var mySourcesContent: some View {
         if !nicheSources.isEmpty {
             HStack {
-                Text("ESPECIALIZADAS · SOLO SECCIONES")
+                Text("ESPECIALIZADAS")
                     .font(.caption.weight(.heavy))
                     .tracking(0.8)
                     .foregroundStyle(.green)
                 Spacer()
-                Text("\(nicheSources.count) activas")
-                    .font(.caption2)
+                Text("\(nicheSources.count)")
+                    .font(.caption2.weight(.semibold))
                     .foregroundStyle(.tertiary)
             }
             .padding(.top, 2)
@@ -379,13 +367,13 @@ struct SourcesView: View {
         }
 
         HStack {
-            Text("PRENSA ECUADOR · PORTADA")
+            Text("PRENSA DE ECUADOR")
                 .font(.caption.weight(.heavy))
                 .tracking(0.8)
                 .foregroundStyle(EditorialTheme.crimson)
             Spacer()
-            Text("Toca para filtrar")
-                .font(.caption2)
+            Text("\(generalSources.count)")
+                .font(.caption2.weight(.semibold))
                 .foregroundStyle(.tertiary)
         }
         .padding(.top, nicheSources.isEmpty ? 2 : 8)
@@ -396,14 +384,11 @@ struct SourcesView: View {
 
         if nicheSources.isEmpty {
             HStack {
-                Text("ESPECIALIZADAS · SOLO SECCIONES")
+                Text("ESPECIALIZADAS")
                     .font(.caption.weight(.heavy))
                     .tracking(0.8)
                     .foregroundStyle(.green)
                 Spacer()
-                Text("0 activas")
-                    .font(.caption2)
-                    .foregroundStyle(.tertiary)
             }
             .padding(.top, 8)
 
@@ -415,7 +400,7 @@ struct SourcesView: View {
                 HStack(spacing: 10) {
                     Image(systemName: "plus.circle.fill")
                         .foregroundStyle(EditorialTheme.crimson)
-                    Text("Aún no sigues medios especializados. Explora 13 sugerencias en Descubrir.")
+                    Text("Explora medios especializados en Descubrir.")
                         .font(.caption.weight(.medium))
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.leading)
@@ -528,13 +513,13 @@ struct SourcesView: View {
                 Button {
                     Task { await store.toggleCloudSource(source, enabled: !source.enabled) }
                 } label: {
-                    Label(source.enabled ? "Pausar en el bot" : "Reactivar en el bot", systemImage: source.enabled ? "pause.circle" : "play.circle")
+                    Label(source.enabled ? "Pausar" : "Reactivar", systemImage: source.enabled ? "pause.circle" : "play.circle")
                 }
 
                 Button(role: .destructive) {
                     sourcePendingDelete = source
                 } label: {
-                    Label("Eliminar fuente del bot", systemImage: "trash")
+                    Label("Eliminar", systemImage: "trash")
                 }
             }
         }
@@ -701,12 +686,12 @@ private struct AddSourceSheetView: View {
                     }
                 }
 
-                Section("Ubicación en la app") {
-                    Toggle("Solo en Sección dedicada (no saturar Portada)", isOn: $isNicheOnly)
+                Section("Ubicación") {
+                    Toggle("Mostrar solo en su sección", isOn: $isNicheOnly)
                         .tint(EditorialTheme.crimson)
 
                     if isNicheOnly {
-                        Picker("Sección destino", selection: $targetSection) {
+                        Picker("Sección", selection: $targetSection) {
                             ForEach(sectionOptions, id: \.self) { sec in
                                 Text(sec).tag(sec)
                             }
@@ -715,10 +700,9 @@ private struct AddSourceSheetView: View {
                 }
 
                 if let preview = previewItem {
-                    Section("Vista previa para el bot en GitHub") {
-                        LabeledContent("ID", value: preview.id)
-                        LabeledContent("Tipo", value: preview.type == "rss" ? "RSS directo" : "Google News (EC)")
-                        LabeledContent("Destino", value: isNicheOnly ? "Solo \(targetSection)" : "Portada + Secciones")
+                    Section("Vista previa") {
+                        LabeledContent("Tipo", value: preview.type == "rss" ? "RSS directo" : "Google News")
+                        LabeledContent("Sección", value: isNicheOnly ? targetSection : "Portada y Secciones")
                         Text(preview.url)
                             .font(.caption2)
                             .foregroundStyle(.secondary)
@@ -757,7 +741,7 @@ private struct AddSourceSheetView: View {
                             if store.isSyncingSources {
                                 ProgressView()
                             } else {
-                                Label("Guardar en la nube y ejecutar bot", systemImage: "icloud.and.arrow.up.fill")
+                                Label("Agregar fuente", systemImage: "plus.circle.fill")
                                     .fontWeight(.bold)
                             }
                             Spacer()
@@ -766,7 +750,7 @@ private struct AddSourceSheetView: View {
                     .foregroundStyle(EditorialTheme.crimson)
                     .disabled(store.isSyncingSources || name.trimmingCharacters(in: .whitespaces).isEmpty || rawInput.trimmingCharacters(in: .whitespaces).isEmpty)
                 } footer: {
-                    Text("Se actualizará bot/config/sources.json en tu repo \(store.githubRepo) y GitHub Actions empezará a recoger y clasificar este medio automáticamente.")
+                    Text("Este medio se sumará a tu catálogo y se actualizará automáticamente.")
                 }
             }
             .navigationTitle("Agregar fuente")

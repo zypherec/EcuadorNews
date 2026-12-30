@@ -78,7 +78,7 @@ struct SettingsSheetView: View {
                 } header: {
                     Text("Recordatorios del Briefing")
                 } footer: {
-                    Text("Notificaciones locales en tu iPhone Duo. Al tocarlas te llevan directo al Briefing del día.")
+                    Text("Recibe un aviso diario cuando tu Briefing esté listo.")
                 }
 
                 // Read History Controls
@@ -97,27 +97,27 @@ struct SettingsSheetView: View {
                 }
 
                 // Feed Source URL
-                Section("Fuente del Bot (JSON Feed)") {
+                Section("Servidor de noticias") {
                     TextField("https://zypherec.github.io/EcuadorNews", text: $draftURL)
                         .keyboardType(.URL)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
 
-                    Button("Usar nube 24/7 (GitHub Pages)") {
+                    Button("Usar servidor principal") {
                         draftURL = NewsStore.defaultCloudBaseURL
                     }
                     .foregroundStyle(EditorialTheme.crimson)
 
-                    Button("Usar servidor local del Simulador (127.0.0.1:8787)") {
+                    Button("Usar servidor local (127.0.0.1:8787)") {
                         draftURL = NewsStore.defaultLocalBaseURL
                     }
                     .foregroundStyle(.secondary)
                 }
 
-                Section("Automatización de Fuentes (GitHub)") {
+                Section("Sincronización de fuentes") {
                     LabeledContent("Repositorio", value: store.githubRepo)
-                    LabeledContent("Token GitHub", value: store.hasGitHubToken ? "Conectado (Keychain)" : "No configurado")
-                    Button(store.hasGitHubToken ? "Actualizar o desconectar token" : "Conectar token de GitHub") {
+                    LabeledContent("Estado", value: store.hasGitHubToken ? "Conectado" : "Sin conectar")
+                    Button(store.hasGitHubToken ? "Administrar token" : "Conectar token") {
                         showGitHubTokenSheet = true
                     }
                     .foregroundStyle(EditorialTheme.crimson)

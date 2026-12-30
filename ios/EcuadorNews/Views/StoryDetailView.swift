@@ -219,9 +219,11 @@ struct StoryDetailView: View {
                                 .font(.footnote.weight(.bold))
                                 .foregroundStyle(EditorialTheme.crimson)
                             Spacer()
-                            Text(story.summarySource == "gemini" ? "Gemini IA" : "Extracto RSS")
-                                .font(.caption2.weight(.semibold))
-                                .foregroundStyle(theme.secondaryTextColor)
+                            if story.summarySource == "gemini" {
+                                Text("IA")
+                                    .font(.caption2.weight(.bold))
+                                    .foregroundStyle(EditorialTheme.crimson)
+                            }
                         }
 
                         VStack(alignment: .leading, spacing: 10) {
@@ -268,14 +270,11 @@ struct StoryDetailView: View {
                 // Multi-Source Coverage Comparator
                 VStack(alignment: .leading, spacing: 12) {
                     HStack {
-                        Text("COBERTURA COMPLETA (\(story.coverage.count))")
+                        Text("COBERTURA (\(story.coverage.count))")
                             .font(.caption.weight(.heavy))
                             .tracking(0.6)
                             .foregroundStyle(theme.secondaryTextColor)
                         Spacer()
-                        Text("Toca un medio para leer")
-                            .font(.caption2)
-                            .foregroundStyle(theme.secondaryTextColor.opacity(0.75))
                     }
 
                     ForEach(story.coverage) { item in
@@ -360,7 +359,7 @@ struct StoryDetailView: View {
                     .font(.footnote.weight(.bold))
                     .foregroundStyle(theme.primaryTextColor)
                 Spacer()
-                Text(perspectives.generatedBy == "gemini" ? "Gemini IA" : "Comparador")
+                Text("Enfoques")
                     .font(.caption2.weight(.bold))
                     .foregroundStyle(EditorialTheme.crimson)
                     .padding(.horizontal, 8)

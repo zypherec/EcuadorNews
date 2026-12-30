@@ -42,7 +42,7 @@ struct SectionsView: View {
                                     .font(.system(size: 29, weight: .black))
                                     .foregroundStyle(EditorialTheme.crimson)
                             }
-                            Text("Espacios temáticos con subsecciones automáticas")
+                            Text("Explora por tema")
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(.secondary)
                         }
@@ -67,10 +67,10 @@ struct SectionsView: View {
                                     .background(EditorialTheme.crimson, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
 
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text("¿Más fútbol, tech o EVs?")
+                                    Text("Descubrir más medios")
                                         .font(.subheadline.weight(.bold))
                                         .foregroundStyle(.primary)
-                                    Text("Activa medios especializados en Fuentes → Descubrir sin saturar tu Portada.")
+                                    Text("Deportes, tecnología, motor, negocios y más.")
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                         .multilineTextAlignment(.leading)
@@ -214,30 +214,24 @@ struct SectionFeedView: View {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 14) {
                     // Section Hero Header
-                    VStack(alignment: .leading, spacing: 8) {
-                        HStack {
-                            Text("SECCIÓN DEDICADA")
-                                .font(.system(size: 10, weight: .heavy))
-                                .tracking(0.8)
+                    HStack(alignment: .center, spacing: 12) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(section.title)
+                                .font(.system(size: 24, weight: .black))
                                 .foregroundStyle(.white)
-                                .padding(.horizontal, 9)
-                                .padding(.vertical, 4)
-                                .background(Color.white.opacity(0.20), in: Capsule())
 
-                            Spacer()
-
-                            Image(systemName: section.sfSymbol)
-                                .font(.system(size: 18, weight: .bold))
-                                .foregroundStyle(.white.opacity(0.9))
+                            Text(section.subtitle)
+                                .font(.caption.weight(.medium))
+                                .foregroundStyle(.white.opacity(0.86))
                         }
 
-                        Text(section.title)
-                            .font(.system(size: 24, weight: .black))
-                            .foregroundStyle(.white)
+                        Spacer(minLength: 8)
 
-                        Text(section.subtitle)
-                            .font(.caption.weight(.medium))
-                            .foregroundStyle(.white.opacity(0.86))
+                        Image(systemName: section.sfSymbol)
+                            .font(.system(size: 24, weight: .bold))
+                            .foregroundStyle(.white.opacity(0.92))
+                            .frame(width: 44, height: 44)
+                            .background(Color.white.opacity(0.18), in: RoundedRectangle(cornerRadius: 13, style: .continuous))
                     }
                     .padding(16)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -277,14 +271,14 @@ struct SectionFeedView: View {
                             ContentUnavailableView(
                                 selectedSubsection == "Todo"
                                     ? "Sin noticias en \(section.title)"
-                                    : "Sin historias en \(selectedSubsection)",
+                                    : "Sin noticias en \(selectedSubsection)",
                                 systemImage: section.sfSymbol,
-                                description: Text("Activa medios especializados en Fuentes → Descubrir para nutrir esta sección automáticamente.")
+                                description: Text("Agrega más medios de \(section.title) en Descubrir.")
                             )
                             Button {
                                 onOpenDiscover(section.discoverTopic)
                             } label: {
-                                Label("Explorar fuentes en Descubrir", systemImage: "plus.circle.fill")
+                                Label("Descubrir fuentes", systemImage: "plus.circle.fill")
                                     .font(.subheadline.weight(.bold))
                                     .foregroundStyle(.white)
                                     .padding(.horizontal, 16)

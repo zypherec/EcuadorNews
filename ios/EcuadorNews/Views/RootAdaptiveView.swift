@@ -262,37 +262,37 @@ struct RootAdaptiveView: View {
             case .today:
                 return (
                     "newspaper",
-                    "PORTADA ECUADOR",
-                    "Ninguna noticia seleccionada",
-                    "Elige cualquier historia a la izquierda para leer el resumen con Gemini IA y comparar cómo la cubre cada medio."
+                    "PORTADA",
+                    "Selecciona una noticia",
+                    "Elige una historia para leer el resumen y la cobertura."
                 )
             case .sections:
                 return (
                     "square.grid.2x2",
-                    "SECCIONES TEMÁTICAS",
-                    "Explora por tema y subsección",
-                    "Abre Deportes, Tecnología & IA, Motor & EVs o cualquier sección a la izquierda y toca una historia para leerla aquí."
+                    "SECCIONES",
+                    "Explora por tema",
+                    "Elige una sección y selecciona una noticia para leerla."
                 )
             case .briefing:
                 return (
                     "sparkles",
-                    "BRIEFING DIARIO",
-                    "Explora el resumen del día",
-                    "Toca cualquiera de los puntos clave a la izquierda para abrir su análisis completo y la cobertura original."
+                    "BRIEFING",
+                    "Resumen del día",
+                    "Selecciona un tema para ver el detalle completo."
                 )
             case .quito:
                 return (
                     "location.fill",
-                    "QUITO EN VIVO",
-                    "Mapa y movilidad de Quito",
-                    "Explora el clima GPS, tu estado de Pico y Placa y el tráfico en tiempo real hacia tus lugares clave."
+                    "QUITO",
+                    "Quito en vivo",
+                    "Clima, Pico y Placa y tráfico en tiempo real."
                 )
             case .sources:
                 return (
                     "dot.radiowaves.left.and.right",
-                    "FUENTES EN LA NUBE",
+                    "FUENTES",
                     "Selecciona un medio",
-                    "Toca cualquier medio ecuatoriano a la izquierda para filtrar sus noticias recientes y abrirlas aquí."
+                    "Elige un medio para ver sus noticias recientes."
                 )
             }
         }()

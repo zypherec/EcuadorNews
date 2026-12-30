@@ -50,13 +50,13 @@ enum GitHubSyncError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .missingToken:
-            return "Configura primero tu token de GitHub para sincronizar fuentes con la nube."
+            return "Conecta tu token de sincronización en Ajustes para editar fuentes."
         case .invalidInput(let msg):
             return msg
         case .duplicateSource(let name):
-            return "Ya existe una fuente con el identificador '\(name)'."
-        case .apiError(let code, let detail):
-            return "GitHub respondió HTTP \(code): \(detail)"
+            return "\(name) ya está en tus fuentes."
+        case .apiError(let code, _):
+            return "No se pudo sincronizar (error \(code)). Intenta de nuevo."
         }
     }
 }

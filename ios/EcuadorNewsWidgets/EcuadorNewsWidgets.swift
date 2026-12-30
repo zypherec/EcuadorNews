@@ -316,7 +316,7 @@ private struct BriefingWidgetView: View {
                             Image(systemName: "sparkles")
                                 .font(.system(size: 8.5, weight: .bold))
                                 .foregroundStyle(widgetCrimson)
-                            Text("Resumen Gemini IA")
+                            Text("Resumen IA")
                                 .font(.system(size: 9, weight: .bold))
                                 .foregroundStyle(.secondary)
                         } else {

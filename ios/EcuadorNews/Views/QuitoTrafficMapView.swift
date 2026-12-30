@@ -106,7 +106,7 @@ struct QuitoTrafficMapView: View {
                                     .foregroundStyle(.primary)
                                     .lineLimit(1)
                             } else if mobility.savedPlaces.isEmpty {
-                                Text("Agrega Casa u Oficina para monitorear rutas")
+                                Text("Agrega tus lugares frecuentes")
                                     .font(.caption.weight(.semibold))
                                     .foregroundStyle(.primary)
                                     .lineLimit(1)
@@ -166,7 +166,7 @@ struct QuitoTrafficMapView: View {
                     HStack(spacing: 8) {
                         Image(systemName: "exclamationmark.triangle.fill")
                             .foregroundStyle(EditorialTheme.crimson)
-                        Text("\(alerts.count) alertas viales en Quito · Toca un pin rojo para ver detalle")
+                        Text("\(alerts.count) alertas viales en Quito")
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(.primary)
                         Spacer()
@@ -264,7 +264,7 @@ struct QuitoTrafficMapView: View {
                         .font(.caption.weight(.bold))
                         .foregroundStyle(.primary)
                         .lineLimit(1)
-                    Text(totalAlerts > 0 ? "\(totalAlerts) alertas viales en Quito" : "Tráfico en vivo de Apple Maps")
+                    Text(totalAlerts > 0 ? "\(totalAlerts) alertas viales en Quito" : "Tráfico en vivo")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }
