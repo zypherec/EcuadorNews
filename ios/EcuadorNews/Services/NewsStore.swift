@@ -183,18 +183,14 @@ final class NewsStore {
 
     // MARK: - Thematic Sections & Subsections (Strict Niche vs Ecuador Separation)
 
-    /// Specialized niche themes where the user has at least 1 active niche source or niche story.
+    /// Specialized niche themes where the user actively follows at least 1 specialized source.
     var activeNicheSections: [ThematicSection] {
         CuratedFeedCatalog.nicheSections.filter { sec in
-            let hasFollowedSource = sources.contains { src in
+            sources.contains { src in
                 src.enabled
                     && src.isNiche
                     && (src.defaultCategory ?? "").caseInsensitiveCompare(sec.category) == .orderedSame
             }
-            let hasNicheStory = stories.contains { st in
-                st.isNicheFeed && st.category.caseInsensitiveCompare(sec.category) == .orderedSame
-            }
-            return hasFollowedSource || hasNicheStory
         }
     }
 
@@ -206,10 +202,7 @@ final class NewsStore {
                     && ($0.defaultCategory ?? "").caseInsensitiveCompare(section.category) == .orderedSame
             }
             .map(\.name)
-        if !names.isEmpty {
-            return names.joined(separator: " · ")
-        }
-        return section.subtitle
+        return names.joined(separator: " · ")
     }
 
     func stories(

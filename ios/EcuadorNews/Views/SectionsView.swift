@@ -63,13 +63,13 @@ struct SectionsView: View {
                 }
                 .padding(.top, 8)
 
-                // BLOCK 1: TEMAS ESPECIALIZADOS (Exclusive Niche Editorial / Magazine Mode)
-                VStack(alignment: .leading, spacing: 10) {
+                // BLOCK 1: TEMAS ESPECIALIZADOS (Clean iOS Grouped Card — zero rainbow clutter)
+                VStack(alignment: .leading, spacing: 8) {
                     HStack {
                         Text("TEMAS ESPECIALIZADOS")
                             .font(.caption.weight(.heavy))
                             .tracking(0.8)
-                            .foregroundStyle(.green)
+                            .foregroundStyle(EditorialTheme.crimson)
                         Spacer()
                         Text("Lectura completa")
                             .font(.caption2.weight(.semibold))
@@ -83,9 +83,9 @@ struct SectionsView: View {
                             HStack(spacing: 12) {
                                 Image(systemName: "book.pages.fill")
                                     .font(.system(size: 16, weight: .bold))
-                                    .foregroundStyle(.white)
-                                    .frame(width: 40, height: 40)
-                                    .background(Color.green, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                    .foregroundStyle(EditorialTheme.crimson)
+                                    .frame(width: 38, height: 38)
+                                    .background(EditorialTheme.crimsonSoft, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
 
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text("Agrega medios especializados")
@@ -101,35 +101,44 @@ struct SectionsView: View {
 
                                 Image(systemName: "chevron.right")
                                     .font(.caption.weight(.bold))
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.tertiary)
                             }
                             .padding(14)
                             .background(EditorialTheme.cardSurface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                         }
                         .buttonStyle(.plain)
                     } else {
-                        VStack(spacing: 10) {
-                            ForEach(nicheList) { section in
-                                nicheChannelCard(section)
+                        VStack(spacing: 0) {
+                            ForEach(Array(nicheList.enumerated()), id: \.element.id) { idx, section in
+                                nicheChannelRow(section)
+                                if idx < nicheList.count - 1 {
+                                    Divider()
+                                        .padding(.leading, 62)
+                                }
                             }
                         }
+                        .background(EditorialTheme.cardSurface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                                .stroke(Color.primary.opacity(0.06), lineWidth: 1)
+                        )
                     }
                 }
 
-                // BLOCK 2: ACTUALIDAD ECUADOR (Exclusive General National Press)
-                VStack(alignment: .leading, spacing: 10) {
+                // BLOCK 2: ACTUALIDAD ECUADOR (Refined 2-Column Editorial Surface Grid)
+                VStack(alignment: .leading, spacing: 8) {
                     HStack {
                         Text("ACTUALIDAD ECUADOR")
                             .font(.caption.weight(.heavy))
                             .tracking(0.8)
-                            .foregroundStyle(EditorialTheme.crimson)
+                            .foregroundStyle(.secondary)
                         Spacer()
                         Text("Prensa nacional")
                             .font(.caption2.weight(.semibold))
                             .foregroundStyle(.tertiary)
                     }
 
-                    LazyVGrid(columns: gridColumns, spacing: 11) {
+                    LazyVGrid(columns: gridColumns, spacing: 10) {
                         ForEach(CuratedFeedCatalog.ecuadorSections) { section in
                             ecuadorChannelCard(section)
                         }
@@ -193,60 +202,50 @@ struct SectionsView: View {
         }
     }
 
-    private func nicheChannelCard(_ section: ThematicSection) -> some View {
+    private func nicheChannelRow(_ section: ThematicSection) -> some View {
         let count = store.storyCount(forSection: section, scope: .niche)
         let sourcesLabel = store.nicheSourceNames(forSection: section)
 
         return Button {
             navigate(to: SectionDestination(section: section, scope: .niche))
         } label: {
-            HStack(spacing: 13) {
+            HStack(spacing: 12) {
                 Image(systemName: section.sfSymbol)
-                    .font(.system(size: 20, weight: .bold))
+                    .font(.system(size: 16, weight: .bold))
                     .foregroundStyle(.white)
-                    .frame(width: 44, height: 44)
-                    .background(Color.white.opacity(0.20), in: RoundedRectangle(cornerRadius: 13, style: .continuous))
+                    .frame(width: 36, height: 36)
+                    .background(section.accentColor, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
 
-                VStack(alignment: .leading, spacing: 3) {
+                VStack(alignment: .leading, spacing: 2) {
                     Text(section.title)
-                        .font(.system(size: 16.5, weight: .heavy))
-                        .foregroundStyle(.white)
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(.primary)
                         .lineLimit(1)
 
-                    Text(sourcesLabel)
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(.white.opacity(0.90))
-                        .lineLimit(1)
-
-                    Text(section.subtitle)
-                        .font(.caption2.weight(.medium))
-                        .foregroundStyle(.white.opacity(0.72))
-                        .lineLimit(1)
+                    if !sourcesLabel.isEmpty {
+                        Text(sourcesLabel)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
                 }
 
                 Spacer(minLength: 6)
 
-                VStack(alignment: .trailing, spacing: 5) {
-                    Text("\(count)")
-                        .font(.caption2.weight(.heavy))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 3)
-                        .background(Color.white.opacity(0.22), in: Capsule())
+                Text("\(count)")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(Color.primary.opacity(0.06), in: Capsule())
 
-                    Image(systemName: "chevron.right")
-                        .font(.caption2.weight(.bold))
-                        .foregroundStyle(.white.opacity(0.82))
-                }
+                Image(systemName: "chevron.right")
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(.tertiary)
             }
-            .padding(14)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(section.gradient, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .stroke(Color.white.opacity(0.14), lineWidth: 1)
-            )
-            .shadow(color: section.accentColor.opacity(0.20), radius: 8, y: 4)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }
@@ -258,46 +257,42 @@ struct SectionsView: View {
             navigate(to: SectionDestination(section: section, scope: .ecuador))
         } label: {
             VStack(alignment: .leading, spacing: 10) {
-                HStack(alignment: .top) {
+                HStack(alignment: .center) {
                     Image(systemName: section.sfSymbol)
-                        .font(.system(size: 19, weight: .bold))
-                        .foregroundStyle(.white)
-                        .frame(width: 34, height: 34)
-                        .background(Color.white.opacity(0.18), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .font(.system(size: 15, weight: .bold))
+                        .foregroundStyle(section.accentColor)
+                        .frame(width: 32, height: 32)
+                        .background(section.accentColor.opacity(0.13), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
 
                     Spacer(minLength: 4)
 
                     Text("\(count)")
-                        .font(.caption2.weight(.heavy))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 3)
-                        .background(Color.white.opacity(0.22), in: Capsule())
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 2.5)
+                        .background(Color.primary.opacity(0.06), in: Capsule())
                 }
 
-                Spacer(minLength: 6)
-
-                VStack(alignment: .leading, spacing: 3) {
+                VStack(alignment: .leading, spacing: 2) {
                     Text(section.title)
-                        .font(.system(size: 15.5, weight: .heavy))
-                        .foregroundStyle(.white)
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(.primary)
                         .lineLimit(1)
 
                     Text(section.subtitle)
-                        .font(.system(size: 11, weight: .medium))
-                        .foregroundStyle(.white.opacity(0.84))
-                        .lineLimit(2)
-                        .multilineTextAlignment(.leading)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
                 }
             }
-            .padding(14)
-            .frame(maxWidth: .infinity, minHeight: 118, alignment: .topLeading)
-            .background(section.gradient, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .padding(13)
+            .frame(maxWidth: .infinity, alignment: .topLeading)
+            .background(EditorialTheme.cardSurface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .stroke(Color.white.opacity(0.14), lineWidth: 1)
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .stroke(Color.primary.opacity(0.06), lineWidth: 1)
             )
-            .shadow(color: section.accentColor.opacity(0.18), radius: 8, y: 4)
         }
         .buttonStyle(.plain)
     }
