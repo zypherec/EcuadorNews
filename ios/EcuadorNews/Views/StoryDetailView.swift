@@ -173,34 +173,37 @@ struct StoryDetailView: View {
                             .lineSpacing(3)
                     }
 
-                    HStack(spacing: 6) {
-                        PublisherMasthead(sourceName: story.leadSource, fontSize: 12)
-                        if let author = fullNicheArticle?.author, !author.isEmpty {
-                            Text("·")
-                                .foregroundStyle(theme.secondaryTextColor.opacity(0.6))
-                            Text(author)
-                                .font(.caption2.weight(.semibold))
-                                .foregroundStyle(theme.secondaryTextColor)
-                                .lineLimit(1)
+                    VStack(alignment: .leading, spacing: 3) {
+                        HStack(spacing: 6) {
+                            PublisherMasthead(sourceName: story.leadSource, fontSize: 12)
+                            if let author = fullNicheArticle?.author, !author.isEmpty {
+                                Text("·")
+                                    .foregroundStyle(theme.secondaryTextColor.opacity(0.6))
+                                Text(author)
+                                    .font(.caption2.weight(.semibold))
+                                    .foregroundStyle(theme.secondaryTextColor)
+                                    .lineLimit(1)
+                            }
                         }
-                        Text("·")
-                            .foregroundStyle(theme.secondaryTextColor.opacity(0.6))
-                        Text(story.relativeTimeText)
-                            .font(.caption2.weight(.medium))
-                            .foregroundStyle(theme.secondaryTextColor)
-                        if let mins = fullNicheArticle?.readingMinutes, mins > 0 {
-                            Text("·")
-                                .foregroundStyle(theme.secondaryTextColor.opacity(0.6))
-                            Text("\(mins) min de lectura")
-                                .font(.caption2.weight(.semibold))
+
+                        HStack(spacing: 6) {
+                            Text(story.relativeTimeText)
+                                .font(.caption2.weight(.medium))
                                 .foregroundStyle(theme.secondaryTextColor)
-                                .lineLimit(1)
-                        } else if !story.isNicheFeed {
-                            Text("·")
-                                .foregroundStyle(theme.secondaryTextColor.opacity(0.6))
-                            Text("Score \(Int(story.importanceScore))/100")
-                                .font(.caption2.weight(.semibold))
-                                .foregroundStyle(theme.secondaryTextColor)
+                            if let mins = fullNicheArticle?.readingMinutes, mins > 0 {
+                                Text("·")
+                                    .foregroundStyle(theme.secondaryTextColor.opacity(0.6))
+                                Text("\(mins) min de lectura")
+                                    .font(.caption2.weight(.semibold))
+                                    .foregroundStyle(theme.secondaryTextColor)
+                                    .lineLimit(1)
+                            } else if !story.isNicheFeed {
+                                Text("·")
+                                    .foregroundStyle(theme.secondaryTextColor.opacity(0.6))
+                                Text("Score \(Int(story.importanceScore))/100")
+                                    .font(.caption2.weight(.semibold))
+                                    .foregroundStyle(theme.secondaryTextColor)
+                            }
                         }
                     }
                     .padding(.top, 2)
@@ -376,31 +379,33 @@ struct StoryDetailView: View {
         case "image":
             if let imgURL = block.resolvedImageURL {
                 VStack(alignment: .leading, spacing: 6) {
-                    AsyncImage(url: imgURL) { phase in
-                        switch phase {
-                        case .success(let image):
-                            image
-                                .resizable()
-                                .scaledToFill()
-                                .frame(maxWidth: .infinity)
-                                .frame(minHeight: 160, maxHeight: 260)
-                                .clipped()
-                                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                        case .empty:
-                            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                .fill(theme.subtleSurfaceColor)
-                                .frame(height: 180)
-                                .overlay(ProgressView().tint(EditorialTheme.crimson))
-                        default:
-                            EmptyView()
+                    // Color.clear.overlay locks bounds so .scaledToFill() NEVER overflows the 7.6" half-pane width
+                    Color.clear
+                        .frame(height: isFocusReading ? 260 : 205)
+                        .overlay {
+                            AsyncImage(url: imgURL, transaction: Transaction(animation: .easeInOut(duration: 0.2))) { phase in
+                                switch phase {
+                                case .success(let image):
+                                    image
+                                        .resizable()
+                                        .scaledToFill()
+                                case .empty:
+                                    theme.subtleSurfaceColor
+                                        .overlay(ProgressView().tint(EditorialTheme.crimson))
+                                default:
+                                    Color.clear
+                                }
+                            }
                         }
-                    }
+                        .clipped()
+                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
 
                     if let caption = block.caption, !caption.isEmpty {
                         Text(caption)
                             .font(.caption)
                             .foregroundStyle(theme.secondaryTextColor)
                             .lineSpacing(2)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 .padding(.vertical, 4)

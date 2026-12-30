@@ -96,6 +96,7 @@ struct SourcesView: View {
         .refreshable {
             await store.refresh()
         }
+        .ignoresSafeArea(edges: isSplitMode ? .trailing : [])
         .background(EditorialTheme.pageBackground)
         .navigationTitle("Fuentes")
         .toolbar(.hidden, for: .navigationBar)

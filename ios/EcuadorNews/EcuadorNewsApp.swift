@@ -14,18 +14,18 @@ struct EcuadorNewsApp: App {
                 .environment(store)
                 .task {
                     QuitoLocationService.shared.startAndRequestIfNeeded()
-                    await store.refresh()
-                    await OpenMeteoService.shared.refreshIfNeeded(
-                        for: QuitoLocationService.shared.currentCoordinate
-                    )
-                    await QuitoMobilityManager.shared.refreshActiveRoutes(
-                        from: QuitoLocationService.shared.currentLocation,
-                        trafficAlerts: store.quitoFeed?.trafficAlerts ?? []
-                    )
+                    await refreshAllOnForeground(force: true)
                 }
                 .onChange(of: scenePhase) { _, phase in
-                    if phase == .background {
+                    switch phase {
+                    case .active:
+                        Task {
+                            await refreshAllOnForeground(force: false)
+                        }
+                    case .background:
                         Self.scheduleBackgroundQuitoRefresh()
+                    default:
+                        break
                     }
                 }
         }
@@ -46,6 +46,19 @@ struct EcuadorNewsApp: App {
                 )
             }
         }
+    }
+
+    @MainActor
+    private func refreshAllOnForeground(force: Bool) async {
+        await store.refreshIfNeeded(force: force)
+        await OpenMeteoService.shared.refreshIfNeeded(
+            for: QuitoLocationService.shared.currentCoordinate,
+            force: force
+        )
+        await QuitoMobilityManager.shared.refreshActiveRoutes(
+            from: QuitoLocationService.shared.currentLocation,
+            trafficAlerts: store.quitoFeed?.trafficAlerts ?? []
+        )
     }
 
     nonisolated private static func scheduleBackgroundQuitoRefresh() {

@@ -178,6 +178,7 @@ struct SectionsView: View {
         .refreshable {
             await store.refresh()
         }
+        .ignoresSafeArea(edges: isSplitMode ? .trailing : [])
         .background(EditorialTheme.pageBackground)
         .navigationTitle("Secciones")
         .toolbar(.hidden, for: .navigationBar)

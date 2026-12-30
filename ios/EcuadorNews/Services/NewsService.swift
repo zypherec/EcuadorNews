@@ -28,10 +28,11 @@ actor NewsService {
     private let cacheDirectory: URL
 
     init() {
-        let config = URLSessionConfiguration.default
+        let config = URLSessionConfiguration.ephemeral
         config.timeoutIntervalForRequest = 12
         config.timeoutIntervalForResource = 20
-        config.requestCachePolicy = .reloadIgnoringLocalCacheData
+        config.requestCachePolicy = .reloadIgnoringLocalAndRemoteCacheData
+        config.urlCache = nil
         self.session = URLSession(configuration: config)
 
         let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first!
@@ -45,23 +46,31 @@ actor NewsService {
     private var cachedQuitoURL: URL { cacheDirectory.appendingPathComponent("quito.json") }
     private var cachedNicheArticlesURL: URL { cacheDirectory.appendingPathComponent("niche_articles.json") }
 
+    private func freshRequest(for url: URL) -> URLRequest {
+        var req = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalAndRemoteCacheData, timeoutInterval: 15)
+        req.setValue("no-cache", forHTTPHeaderField: "Cache-Control")
+        req.setValue("no-cache", forHTTPHeaderField: "Pragma")
+        return req
+    }
+
     func fetchLive(baseURLString: String) async throws -> NewsFetchOutcome {
         let normalizedBase = baseURLString.trimmingCharacters(in: .whitespacesAndNewlines)
             .trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        let cacheBust = Int(Date().timeIntervalSince1970)
 
-        guard let storiesURL = URL(string: "\(normalizedBase)/stories.json"),
-              let briefingURL = URL(string: "\(normalizedBase)/briefing.json"),
-              let sourcesURL = URL(string: "\(normalizedBase)/sources.json"),
-              let quitoURL = URL(string: "\(normalizedBase)/quito.json"),
-              let nicheURL = URL(string: "\(normalizedBase)/niche_articles.json") else {
+        guard let storiesURL = URL(string: "\(normalizedBase)/stories.json?t=\(cacheBust)"),
+              let briefingURL = URL(string: "\(normalizedBase)/briefing.json?t=\(cacheBust)"),
+              let sourcesURL = URL(string: "\(normalizedBase)/sources.json?t=\(cacheBust)"),
+              let quitoURL = URL(string: "\(normalizedBase)/quito.json?t=\(cacheBust)"),
+              let nicheURL = URL(string: "\(normalizedBase)/niche_articles.json?t=\(cacheBust)") else {
             throw URLError(.badURL)
         }
 
-        async let storiesResult = session.data(from: storiesURL)
-        async let briefingResult = try? session.data(from: briefingURL)
-        async let sourcesResult = try? session.data(from: sourcesURL)
-        async let quitoResult = try? session.data(from: quitoURL)
-        async let nicheResult = try? session.data(from: nicheURL)
+        async let storiesResult = session.data(for: freshRequest(for: storiesURL))
+        async let briefingResult = try? session.data(for: freshRequest(for: briefingURL))
+        async let sourcesResult = try? session.data(for: freshRequest(for: sourcesURL))
+        async let quitoResult = try? session.data(for: freshRequest(for: quitoURL))
+        async let nicheResult = try? session.data(for: freshRequest(for: nicheURL))
 
         let (storiesData, storiesResp) = try await storiesResult
         if let http = storiesResp as? HTTPURLResponse, !(200...299).contains(http.statusCode) {

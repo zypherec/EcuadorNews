@@ -169,9 +169,8 @@ struct RootAdaptiveView: View {
     ) -> some View {
         if isUnfolded {
             if isFocusReading {
-                NavigationStack {
-                    detailPane
-                }
+                detailPane
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if #available(iOS 27.1, *) {
                 // Native iOS 27.1+ ArrangementView(.split) respects the iPhone Duo hinge crease automatically.
                 ArrangementView {

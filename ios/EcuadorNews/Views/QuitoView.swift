@@ -134,8 +134,10 @@ struct QuitoView: View {
         VStack(alignment: .leading, spacing: 12) {
             if let snap = weatherService.snapshot {
                 HStack(alignment: .center, spacing: 12) {
+                    let isMonochromeCloud = snap.symbolName == "cloud.fill" || snap.symbolName == "cloud.fog.fill" || snap.symbolName == "smoke.fill"
                     Image(systemName: snap.symbolName)
-                        .symbolRenderingMode(.multicolor)
+                        .symbolRenderingMode(isMonochromeCloud ? .hierarchical : .multicolor)
+                        .foregroundStyle(isMonochromeCloud ? Color.blue : Color.primary)
                         .font(.system(size: 34))
                         .frame(width: 44)
 

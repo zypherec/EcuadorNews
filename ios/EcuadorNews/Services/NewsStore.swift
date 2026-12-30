@@ -67,6 +67,7 @@ final class NewsStore {
 
     var isLoading: Bool = false
     var isSyncingSources: Bool = false
+    private var lastLiveRefreshAt: Date?
     var statusMessage: String?
     var sourcesSyncBanner: String?
     var sourcesSyncError: String?
@@ -353,6 +354,13 @@ final class NewsStore {
         }
     }
 
+    func refreshIfNeeded(force: Bool = false, minIntervalSeconds: TimeInterval = 8) async {
+        if !force, let last = lastLiveRefreshAt, Date().timeIntervalSince(last) < minIntervalSeconds {
+            return
+        }
+        await refresh()
+    }
+
     func refresh() async {
         guard !isLoading else { return }
         isLoading = true
@@ -361,6 +369,7 @@ final class NewsStore {
         do {
             let outcome = try await service.fetchLive(baseURLString: feedBaseURL)
             apply(outcome)
+            lastLiveRefreshAt = Date()
             WidgetCenter.shared.reloadAllTimelines()
         } catch {
             if stories.isEmpty, let fallback = await service.loadOfflineFallback() {
