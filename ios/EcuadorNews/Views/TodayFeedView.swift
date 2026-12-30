@@ -507,12 +507,7 @@ struct TodayFeedView: View {
             Button(action: onOpenQuito) {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 5) {
-                        let weatherSymbol = weather?.symbolName ?? "cloud.sun.fill"
-                        let isMonochromeCloud = weatherSymbol == "cloud.fill" || weatherSymbol == "cloud.fog.fill" || weatherSymbol == "smoke.fill"
-                        Image(systemName: weatherSymbol)
-                            .symbolRenderingMode(isMonochromeCloud ? .hierarchical : .multicolor)
-                            .foregroundStyle(isMonochromeCloud ? Color.blue : Color.primary)
-                            .font(.system(size: 16))
+                        WeatherSymbolIcon(symbolName: weather?.symbolName ?? "cloud.sun.fill", size: 16)
 
                         Text(weather.map { "\(Int(round($0.temperatureC)))°C" } ?? "Quito")
                             .font(.system(size: 15, weight: .black))

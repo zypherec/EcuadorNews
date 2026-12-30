@@ -134,11 +134,7 @@ struct QuitoView: View {
         VStack(alignment: .leading, spacing: 12) {
             if let snap = weatherService.snapshot {
                 HStack(alignment: .center, spacing: 12) {
-                    let isMonochromeCloud = snap.symbolName == "cloud.fill" || snap.symbolName == "cloud.fog.fill" || snap.symbolName == "smoke.fill"
-                    Image(systemName: snap.symbolName)
-                        .symbolRenderingMode(isMonochromeCloud ? .hierarchical : .multicolor)
-                        .foregroundStyle(isMonochromeCloud ? Color.blue : Color.primary)
-                        .font(.system(size: 34))
+                    WeatherSymbolIcon(symbolName: snap.symbolName, size: 34)
                         .frame(width: 44)
 
                     VStack(alignment: .leading, spacing: 2) {
@@ -225,10 +221,11 @@ struct QuitoView: View {
                                 Text(day.dayLabel)
                                     .font(.caption.weight(.bold))
                                     .frame(width: 40, alignment: .leading)
-                                Image(systemName: QuitoWeatherSnapshot.symbolForWMO(code: day.weatherCode, isDay: true))
-                                    .symbolRenderingMode(.multicolor)
-                                    .font(.subheadline)
-                                    .frame(width: 24)
+                                WeatherSymbolIcon(
+                                    symbolName: QuitoWeatherSnapshot.symbolForWMO(code: day.weatherCode, isDay: true),
+                                    size: 16
+                                )
+                                .frame(width: 24)
                                 Text("\(day.rainProbabilityMax)% lluvia")
                                     .font(.caption2.weight(.semibold))
                                     .foregroundStyle(.blue)
@@ -815,5 +812,48 @@ private struct AddKeyPlaceSheet: View {
                 }
             }
         }
+    }
+}
+
+/// High-contrast weather icon that never fades white clouds into white cards in Light Mode.
+struct WeatherSymbolIcon: View {
+    let symbolName: String
+    let size: CGFloat
+
+    private let cloudSlate = Color(red: 0.44, green: 0.52, blue: 0.62)
+
+    var body: some View {
+        Group {
+            if symbolName.contains("bolt") {
+                Image(systemName: symbolName)
+                    .symbolRenderingMode(.palette)
+                    .foregroundStyle(cloudSlate, Color.orange, Color.blue)
+            } else if symbolName.contains("rain") || symbolName.contains("drizzle") || symbolName.contains("snow") {
+                Image(systemName: symbolName)
+                    .symbolRenderingMode(.palette)
+                    .foregroundStyle(cloudSlate, Color.blue)
+            } else if symbolName.contains("cloud.sun") {
+                Image(systemName: symbolName)
+                    .symbolRenderingMode(.palette)
+                    .foregroundStyle(cloudSlate, Color.orange)
+            } else if symbolName.contains("cloud.moon") {
+                Image(systemName: symbolName)
+                    .symbolRenderingMode(.palette)
+                    .foregroundStyle(cloudSlate, Color.indigo)
+            } else if symbolName.contains("sun") {
+                Image(systemName: symbolName)
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(Color.orange)
+            } else if symbolName.contains("moon") {
+                Image(systemName: symbolName)
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(Color.indigo)
+            } else {
+                Image(systemName: symbolName)
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(cloudSlate)
+            }
+        }
+        .font(.system(size: size))
     }
 }
