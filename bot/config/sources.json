@@ -1,214 +1,225 @@
 {
   "sources" : [
     {
-      "enabled" : true,
-      "url" : "https://www.primicias.ec/rss/home.xml",
-      "region" : "Nacional",
       "type" : "rss",
+      "name" : "Primicias",
+      "region" : "Nacional",
+      "enabled" : true,
       "priority" : 10,
       "id" : "primicias",
-      "name" : "Primicias"
+      "url" : "https://www.primicias.ec/rss/home.xml"
     },
     {
-      "enabled" : true,
-      "url" : "https://www.eluniverso.com/arc/outboundfeeds/rss/?outputType=xml",
-      "region" : "Guayaquil / Nacional",
       "type" : "rss",
+      "name" : "El Universo",
+      "region" : "Guayaquil / Nacional",
+      "enabled" : true,
       "priority" : 10,
       "id" : "el_universo",
-      "name" : "El Universo"
+      "url" : "https://www.eluniverso.com/arc/outboundfeeds/rss/?outputType=xml"
     },
     {
-      "enabled" : true,
-      "url" : "https://www.elcomercio.com/feed/",
-      "region" : "Quito / Nacional",
       "type" : "rss",
+      "name" : "El Comercio",
+      "region" : "Quito / Nacional",
+      "enabled" : true,
       "priority" : 9,
       "id" : "el_comercio",
-      "name" : "El Comercio"
+      "url" : "https://www.elcomercio.com/feed/"
     },
     {
-      "enabled" : true,
-      "url" : "https://news.google.com/rss/search?q=site:ecuavisa.com+when:2d&hl=es-419&gl=EC&ceid=EC:es-419",
-      "region" : "Nacional",
       "type" : "google_news",
+      "name" : "Ecuavisa",
+      "region" : "Nacional",
+      "enabled" : true,
       "priority" : 9,
       "id" : "ecuavisa",
-      "name" : "Ecuavisa"
+      "url" : "https://news.google.com/rss/search?q=site:ecuavisa.com+when:2d&hl=es-419&gl=EC&ceid=EC:es-419"
     },
     {
-      "enabled" : true,
-      "url" : "https://news.google.com/rss/search?q=site:teleamazonas.com+when:2d&hl=es-419&gl=EC&ceid=EC:es-419",
-      "region" : "Nacional",
       "type" : "google_news",
+      "name" : "Teleamazonas",
+      "region" : "Nacional",
+      "enabled" : true,
       "priority" : 9,
       "id" : "teleamazonas",
-      "name" : "Teleamazonas"
+      "url" : "https://news.google.com/rss/search?q=site:teleamazonas.com+when:2d&hl=es-419&gl=EC&ceid=EC:es-419"
     },
     {
-      "enabled" : true,
-      "url" : "https://news.google.com/rss/search?q=site:expreso.ec&hl=es-419&gl=EC&ceid=EC:es-419",
-      "region" : "Guayaquil / Nacional",
       "type" : "google_news",
+      "name" : "Diario Expreso",
+      "region" : "Guayaquil / Nacional",
+      "enabled" : true,
       "priority" : 8,
       "id" : "expreso",
-      "name" : "Diario Expreso"
+      "url" : "https://news.google.com/rss/search?q=site:expreso.ec&hl=es-419&gl=EC&ceid=EC:es-419"
     },
     {
-      "enabled" : true,
-      "url" : "https://news.google.com/rss/search?q=site:lahora.com.ec+when:3d&hl=es-419&gl=EC&ceid=EC:es-419",
-      "region" : "Nacional / Regiones",
       "type" : "google_news",
+      "name" : "La Hora",
+      "region" : "Nacional / Regiones",
+      "enabled" : true,
       "priority" : 8,
       "id" : "la_hora",
-      "name" : "La Hora"
+      "url" : "https://news.google.com/rss/search?q=site:lahora.com.ec+when:3d&hl=es-419&gl=EC&ceid=EC:es-419"
     },
     {
-      "enabled" : true,
-      "url" : "https://gk.city/feed/",
-      "region" : "Nacional",
       "type" : "rss",
+      "name" : "GK",
+      "region" : "Nacional",
+      "enabled" : true,
       "priority" : 8,
       "id" : "gk",
-      "name" : "GK"
+      "url" : "https://gk.city/feed/"
     },
     {
-      "enabled" : true,
-      "url" : "https://www.planv.com.ec/feed/",
-      "region" : "Nacional",
       "type" : "rss",
+      "name" : "Plan V",
+      "region" : "Nacional",
+      "enabled" : true,
       "priority" : 7,
       "id" : "plan_v",
-      "name" : "Plan V"
+      "url" : "https://www.planv.com.ec/feed/"
     },
     {
-      "enabled" : true,
-      "url" : "https://elmercurio.com.ec/feed/",
-      "region" : "Cuenca / Azuay",
       "type" : "rss",
+      "name" : "El Mercurio",
+      "region" : "Cuenca / Azuay",
+      "enabled" : true,
       "priority" : 7,
       "id" : "el_mercurio",
-      "name" : "El Mercurio"
+      "url" : "https://elmercurio.com.ec/feed/"
     },
     {
-      "enabled" : true,
-      "url" : "https://www.metroecuador.com.ec/arc/outboundfeeds/rss/?outputType=xml",
-      "region" : "Nacional",
       "type" : "rss",
+      "name" : "Metro Ecuador",
+      "region" : "Nacional",
+      "enabled" : true,
       "priority" : 7,
       "id" : "metro_ecuador",
-      "name" : "Metro Ecuador"
+      "url" : "https://www.metroecuador.com.ec/arc/outboundfeeds/rss/?outputType=xml"
     },
     {
-      "enabled" : true,
-      "url" : "https://www.radiopichincha.com/feed/",
-      "region" : "Quito / Pichincha",
       "type" : "rss",
+      "name" : "Radio Pichincha",
+      "region" : "Quito / Pichincha",
+      "enabled" : true,
       "priority" : 7,
       "id" : "radio_pichincha",
-      "name" : "Radio Pichincha"
+      "url" : "https://www.radiopichincha.com/feed/"
     },
     {
-      "enabled" : true,
-      "url" : "https://www.tctelevision.com/feed/",
-      "region" : "Nacional",
       "type" : "rss",
+      "name" : "TC Televisión",
+      "region" : "Nacional",
+      "enabled" : true,
       "priority" : 7,
       "id" : "tc_television",
-      "name" : "TC Televisión"
+      "url" : "https://www.tctelevision.com/feed/"
     },
     {
-      "enabled" : true,
-      "url" : "https://news.google.com/rss/search?q=(IGEPN+OR+\"Instituto+Geofísico\"+OR+sismo)+Ecuador+when:3d&hl=es-419&gl=EC&ceid=EC:es-419",
-      "region" : "Nacional",
       "type" : "google_news",
+      "name" : "IGEPN Sismos",
+      "region" : "Nacional",
+      "enabled" : true,
       "priority" : 9,
       "id" : "igepn_alertas",
-      "name" : "IGEPN Sismos"
+      "url" : "https://news.google.com/rss/search?q=(IGEPN+OR+\"Instituto+Geofísico\"+OR+sismo)+Ecuador+when:3d&hl=es-419&gl=EC&ceid=EC:es-419"
     },
     {
-      "enabled" : true,
-      "url" : "https://news.google.com/rss/search?q=(INAMHI+OR+\"Gestión+de+Riesgos\"+OR+\"ECU+911\"+OR+\"vías+cerradas\")+Ecuador+when:2d&hl=es-419&gl=EC&ceid=EC:es-419",
-      "region" : "Nacional",
       "type" : "google_news",
+      "name" : "Alertas Ecuador",
+      "region" : "Nacional",
+      "enabled" : true,
       "priority" : 9,
       "id" : "alertas_ecuador",
-      "name" : "Alertas Ecuador"
+      "url" : "https://news.google.com/rss/search?q=(INAMHI+OR+\"Gestión+de+Riesgos\"+OR+\"ECU+911\"+OR+\"vías+cerradas\")+Ecuador+when:2d&hl=es-419&gl=EC&ceid=EC:es-419"
     },
     {
-      "enabled" : true,
-      "url" : "https://www.applesfera.com/feedburner.xml",
-      "region" : "Internacional",
       "type" : "rss",
-      "priority" : 8,
-      "default_category" : "Tecnología",
-      "id" : "applesfera",
       "name" : "Applesfera",
-      "feed_scope" : "niche"
+      "feed_scope" : "niche",
+      "region" : "Internacional",
+      "default_category" : "Tecnología",
+      "enabled" : true,
+      "priority" : 8,
+      "id" : "applesfera",
+      "url" : "https://www.applesfera.com/feedburner.xml"
     },
     {
-      "enabled" : true,
-      "url" : "https://www.ole.com.ar/rss/ecuador/",
-      "region" : "Nacional",
       "type" : "rss",
-      "priority" : 8,
-      "default_category" : "Deportes",
-      "id" : "ole_ecuador",
       "name" : "Olé Ecuador",
-      "feed_scope" : "niche"
-    },
-    {
-      "enabled" : true,
-      "url" : "https://hipertextual.com/feed",
-      "region" : "Internacional",
-      "type" : "rss",
-      "priority" : 8,
-      "default_category" : "Tecnología",
-      "id" : "hipertextual",
-      "name" : "Hipertextual",
-      "feed_scope" : "niche"
-    },
-    {
-      "enabled" : true,
-      "url" : "https://www.xataka.com/feedburner.xml",
-      "region" : "Internacional",
-      "type" : "rss",
-      "priority" : 8,
-      "default_category" : "Tecnología",
-      "id" : "xataka",
-      "name" : "Xataka",
-      "feed_scope" : "niche"
-    },
-    {
-      "enabled" : true,
-      "url" : "https://www.genbeta.com/feedburner.xml",
-      "region" : "Internacional",
-      "type" : "rss",
-      "priority" : 8,
-      "default_category" : "Tecnología",
-      "id" : "genbeta",
-      "name" : "Genbeta",
-      "feed_scope" : "niche"
-    },
-    {
-      "enabled" : true,
-      "url" : "https://electrek.co/feed/",
-      "region" : "Internacional",
-      "type" : "rss",
-      "priority" : 8,
-      "default_category" : "Motor & EVs",
-      "id" : "electrek",
-      "name" : "Electrek",
-      "feed_scope" : "niche"
-    },
-    {
-      "enabled" : true,
-      "url" : "https://news.google.com/rss?hl=es-419&gl=EC&ceid=EC:es-419",
+      "feed_scope" : "niche",
       "region" : "Nacional",
+      "default_category" : "Deportes",
+      "enabled" : true,
+      "priority" : 8,
+      "id" : "ole_ecuador",
+      "url" : "https://www.ole.com.ar/rss/ecuador/"
+    },
+    {
+      "type" : "rss",
+      "name" : "Hipertextual",
+      "feed_scope" : "niche",
+      "region" : "Internacional",
+      "default_category" : "Tecnología",
+      "enabled" : true,
+      "priority" : 8,
+      "id" : "hipertextual",
+      "url" : "https://hipertextual.com/feed"
+    },
+    {
+      "type" : "rss",
+      "name" : "Xataka",
+      "feed_scope" : "niche",
+      "region" : "Internacional",
+      "default_category" : "Tecnología",
+      "enabled" : true,
+      "priority" : 8,
+      "id" : "xataka",
+      "url" : "https://www.xataka.com/feedburner.xml"
+    },
+    {
+      "type" : "rss",
+      "name" : "Genbeta",
+      "feed_scope" : "niche",
+      "region" : "Internacional",
+      "default_category" : "Tecnología",
+      "enabled" : true,
+      "priority" : 8,
+      "id" : "genbeta",
+      "url" : "https://www.genbeta.com/feedburner.xml"
+    },
+    {
+      "type" : "rss",
+      "name" : "Electrek",
+      "feed_scope" : "niche",
+      "region" : "Internacional",
+      "default_category" : "Motor & EVs",
+      "enabled" : true,
+      "priority" : 8,
+      "id" : "electrek",
+      "url" : "https://electrek.co/feed/"
+    },
+    {
+      "type" : "rss",
+      "name" : "StudioFútbol",
+      "feed_scope" : "niche",
+      "region" : "Nacional",
+      "default_category" : "Deportes",
+      "enabled" : true,
+      "priority" : 8,
+      "id" : "studiofutbol",
+      "url" : "https://studiofutbol.com.ec/feed/"
+    },
+    {
       "type" : "google_news",
+      "name" : "Google News Ecuador",
+      "region" : "Nacional",
+      "enabled" : true,
       "priority" : 8,
       "id" : "google_news_ec",
-      "name" : "Google News Ecuador"
+      "url" : "https://news.google.com/rss?hl=es-419&gl=EC&ceid=EC:es-419"
     }
   ]
 }
