@@ -11,6 +11,7 @@
 		B00100020000000000000001 /* NewsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100020000000000000001 /* NewsModels.swift */; };
 		B00100260000000000000001 /* QuitoModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100260000000000000001 /* QuitoModels.swift */; };
 		B00100330000000000000001 /* CuratedFeedCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100330000000000000001 /* CuratedFeedCatalog.swift */; };
+		B00100350000000000000001 /* XPulseModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100350000000000000001 /* XPulseModels.swift */; };
 		B00100030000000000000001 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100030000000000000001 /* KeychainHelper.swift */; };
 		B00100040000000000000001 /* NewsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100040000000000000001 /* NewsService.swift */; };
 		B00100050000000000000001 /* NewsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100050000000000000001 /* NewsStore.swift */; };
@@ -36,6 +37,7 @@
 		B00100170000000000000001 /* RootAdaptiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100170000000000000001 /* RootAdaptiveView.swift */; };
 		B00100310000000000000001 /* QuitoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100310000000000000001 /* QuitoView.swift */; };
 		B00100340000000000000001 /* SectionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100340000000000000001 /* SectionsView.swift */; };
+		B00100360000000000000001 /* XPulseDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100360000000000000001 /* XPulseDetailView.swift */; };
 		B00100320000000000000001 /* QuitoTrafficMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00100320000000000000001 /* QuitoTrafficMapView.swift */; };
 		B00200010000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F00200010000000000000001 /* Assets.xcassets */; };
 		B00200020000000000000001 /* seed_stories.json in Resources */ = {isa = PBXBuildFile; fileRef = F00200020000000000000001 /* seed_stories.json */; };
@@ -77,6 +79,7 @@
 		F00100020000000000000001 /* NewsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsModels.swift; sourceTree = "<group>"; };
 		F00100260000000000000001 /* QuitoModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuitoModels.swift; sourceTree = "<group>"; };
 		F00100330000000000000001 /* CuratedFeedCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CuratedFeedCatalog.swift; sourceTree = "<group>"; };
+		F00100350000000000000001 /* XPulseModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XPulseModels.swift; sourceTree = "<group>"; };
 		F00100030000000000000001 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
 		F00100040000000000000001 /* NewsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsService.swift; sourceTree = "<group>"; };
 		F00100050000000000000001 /* NewsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsStore.swift; sourceTree = "<group>"; };
@@ -102,6 +105,7 @@
 		F00100170000000000000001 /* RootAdaptiveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootAdaptiveView.swift; sourceTree = "<group>"; };
 		F00100310000000000000001 /* QuitoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuitoView.swift; sourceTree = "<group>"; };
 		F00100340000000000000001 /* SectionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionsView.swift; sourceTree = "<group>"; };
+		F00100360000000000000001 /* XPulseDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XPulseDetailView.swift; sourceTree = "<group>"; };
 		F00100320000000000000001 /* QuitoTrafficMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuitoTrafficMapView.swift; sourceTree = "<group>"; };
 		F00200010000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F00200020000000000000001 /* seed_stories.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = seed_stories.json; sourceTree = "<group>"; };
@@ -180,6 +184,7 @@
 				F00100020000000000000001 /* NewsModels.swift */,
 				F00100260000000000000001 /* QuitoModels.swift */,
 				F00100330000000000000001 /* CuratedFeedCatalog.swift */,
+				F00100350000000000000001 /* XPulseModels.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -223,6 +228,7 @@
 				F00100150000000000000001 /* SourcesView.swift */,
 				F00100310000000000000001 /* QuitoView.swift */,
 				F00100340000000000000001 /* SectionsView.swift */,
+				F00100360000000000000001 /* XPulseDetailView.swift */,
 				F00100320000000000000001 /* QuitoTrafficMapView.swift */,
 				F00100160000000000000001 /* SettingsSheetView.swift */,
 			);
@@ -356,6 +362,7 @@
 				B00100020000000000000001 /* NewsModels.swift in Sources */,
 				B00100260000000000000001 /* QuitoModels.swift in Sources */,
 				B00100330000000000000001 /* CuratedFeedCatalog.swift in Sources */,
+				B00100350000000000000001 /* XPulseModels.swift in Sources */,
 				B00100030000000000000001 /* KeychainHelper.swift in Sources */,
 				B00100040000000000000001 /* NewsService.swift in Sources */,
 				B00100050000000000000001 /* NewsStore.swift in Sources */,
@@ -381,6 +388,7 @@
 				B00100170000000000000001 /* RootAdaptiveView.swift in Sources */,
 				B00100310000000000000001 /* QuitoView.swift in Sources */,
 				B00100340000000000000001 /* SectionsView.swift in Sources */,
+				B00100360000000000000001 /* XPulseDetailView.swift in Sources */,
 				B00100320000000000000001 /* QuitoTrafficMapView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

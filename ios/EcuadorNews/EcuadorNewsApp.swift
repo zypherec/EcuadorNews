@@ -57,7 +57,7 @@ struct EcuadorNewsApp: App {
         )
         await QuitoMobilityManager.shared.refreshActiveRoutes(
             from: QuitoLocationService.shared.currentLocation,
-            trafficAlerts: store.quitoFeed?.trafficAlerts ?? []
+            trafficAlerts: store.effectiveQuitoTrafficAlerts
         )
     }
 

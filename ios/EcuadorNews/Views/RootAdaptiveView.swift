@@ -26,6 +26,7 @@ struct RootAdaptiveView: View {
                     TodayFeedView(
                         isSplitMode: isUnfolded,
                         onSelectStory: { handleSelectStory($0, in: .today) },
+                        onSelectXPulseTopic: { handleSelectXPulseTopic($0) },
                         onOpenBriefing: { store.selectedTab = .briefing },
                         onOpenQuito: { store.selectedTab = .quito },
                         onOpenSettings: { showSettings = true }
@@ -96,6 +97,7 @@ struct RootAdaptiveView: View {
         // Reset right-pane selection cleanly whenever switching tabs in unfolded 7.6" mode
         .onChange(of: store.selectedTab) { _, _ in
             store.selectedStoryID = nil
+            store.selectedXPulseTopicID = nil
             isFocusReading = false
         }
         // Preserve exact reading position across iPhone Duo fold <-> unfold transitions
@@ -117,6 +119,7 @@ struct RootAdaptiveView: View {
     }
 
     private func handleSelectStory(_ story: Story, in tab: AppTab) {
+        store.selectedXPulseTopicID = nil
         store.selectedStoryID = story.storyId
         store.markAsRead(story.storyId)
         if !isUnfolded {
@@ -128,6 +131,14 @@ struct RootAdaptiveView: View {
             case .quito: break
             case .sources: sourcesPath.append(story)
             }
+        }
+    }
+
+    private func handleSelectXPulseTopic(_ topic: XPulseTopic) {
+        store.selectedStoryID = nil
+        store.selectedXPulseTopicID = topic.id
+        if !isUnfolded {
+            todayPath.append(topic)
         }
     }
 
@@ -218,6 +229,13 @@ struct RootAdaptiveView: View {
                         StoryDetailView(story: story)
                             .toolbar(.visible, for: .navigationBar)
                     }
+                    .navigationDestination(for: XPulseTopic.self) { topic in
+                        XPulseDetailView(
+                            topic: topic,
+                            isUnfoldedSplit: false,
+                            onOpenQuito: { store.selectedTab = .quito }
+                        )
+                    }
             }
         }
     }
@@ -226,6 +244,18 @@ struct RootAdaptiveView: View {
     private var detailPane: some View {
         if store.selectedTab == .quito {
             QuitoTrafficMapView(isEmbeddedInSplit: true)
+        } else if let topic = store.selectedXPulseTopic, store.selectedTab == .today {
+            XPulseDetailView(
+                topic: topic,
+                isUnfoldedSplit: isUnfolded,
+                onCloseInSplit: isUnfolded ? {
+                    withAnimation(.snappy(duration: 0.2)) {
+                        store.selectedXPulseTopicID = nil
+                    }
+                } : nil,
+                onOpenQuito: { store.selectedTab = .quito }
+            )
+            .id(topic.id)
         } else if let story = store.selectedStory {
             StoryDetailView(
                 story: story,

@@ -15,6 +15,7 @@ def publish_static_feed(
     sources_json_path: Path | None = None,
     quito_json_path: Path | None = None,
     niche_articles_json_path: Path | None = None,
+    x_feed_json_path: Path | None = None,
     meta_extra: dict[str, Any] | None = None,
 ) -> Path:
     """Build a self-contained static directory ready for GitHub Pages or local HTTP."""
@@ -30,6 +31,8 @@ def publish_static_feed(
         shutil.copy2(quito_json_path, publish_dir / "quito.json")
     if niche_articles_json_path and niche_articles_json_path.exists():
         shutil.copy2(niche_articles_json_path, publish_dir / "niche_articles.json")
+    if x_feed_json_path and x_feed_json_path.exists():
+        shutil.copy2(x_feed_json_path, publish_dir / "x_feed.json")
 
     stories_data = json.loads(dst_stories.read_text(encoding="utf-8"))
     briefing_data = json.loads(dst_briefing.read_text(encoding="utf-8"))
@@ -109,6 +112,7 @@ def publish_static_feed(
             "sources": "sources.json",
             "quito": "quito.json",
             "niche_articles": "niche_articles.json",
+            "x_feed": "x_feed.json",
             "meta": "meta.json",
         },
     }

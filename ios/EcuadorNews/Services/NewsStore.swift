@@ -29,6 +29,13 @@ enum SourcesDisplayMode: String, CaseIterable, Identifiable, Hashable {
     var id: String { rawValue }
 }
 
+enum PortadaDisplayMode: String, CaseIterable, Identifiable, Hashable {
+    case news = "Principales"
+    case xPulse = "Pulso 𝕏"
+
+    var id: String { rawValue }
+}
+
 @MainActor
 @Observable
 final class NewsStore {
@@ -43,6 +50,7 @@ final class NewsStore {
     var stories: [Story] = []
     var sectionsTree: [SectionTreeNode] = []
     var nicheArticles: [String: NicheArticleContent] = [:]
+    var xPulseFeed: XPulseFeedResponse?
     var briefing: DailyBriefing?
     var sources: [NewsSourceStatus] = []
     var quitoFeed: QuitoFeedResponse?
@@ -50,6 +58,7 @@ final class NewsStore {
     var hideReadStories: Bool = false
 
     var selectedTab: AppTab = .today
+    var portadaDisplayMode: PortadaDisplayMode = .news
     var selectedCategory: String = "Todas"
     var selectedRegion: String = "Todo Ecuador"
     var searchText: String = ""
@@ -64,6 +73,7 @@ final class NewsStore {
 
     /// Shared selected story ID across compact (5.4") and regular (7.6") postures for seamless fold continuity.
     var selectedStoryID: String?
+    var selectedXPulseTopicID: String?
 
     var isLoading: Bool = false
     var isSyncingSources: Bool = false
@@ -332,6 +342,74 @@ final class NewsStore {
         return stories.first(where: { $0.storyId == id })
     }
 
+    var selectedXPulseTopic: XPulseTopic? {
+        guard let id = selectedXPulseTopicID else { return nil }
+        return xPulseFeed?.resolvedTopics.first(where: { $0.id == id })
+    }
+
+    func xPosts(for topic: XPulseTopic) -> [XFeedPost] {
+        guard let feed = xPulseFeed else { return [] }
+        let byID = feed.postsByID
+        return topic.postIds.compactMap { byID[$0] }
+    }
+
+    func xHandles(for topic: XPulseTopic) -> [String] {
+        var seen: [String] = []
+        for post in xPosts(for: topic) {
+            let h = post.authorHandle.isEmpty ? post.authorName : post.authorHandle
+            if !seen.contains(h) { seen.append(h) }
+        }
+        return seen
+    }
+
+    /// Merges live Grok X Quito traffic alerts (@AMT_Quito, @ECU911Quito) immediately with quito.json alerts.
+    var effectiveQuitoTrafficAlerts: [QuitoTrafficAlert] {
+        var merged: [QuitoTrafficAlert] = []
+        var seenCorridors: Set<String> = []
+
+        if let xPosts = xPulseFeed?.posts {
+            for post in xPosts {
+                if let alert = XPulseQuitoGeocoder.convertTrafficPost(post) {
+                    let key = alert.corridor.lowercased()
+                    if !seenCorridors.contains(key) {
+                        seenCorridors.insert(key)
+                        merged.append(alert)
+                    }
+                }
+            }
+        }
+
+        for alert in quitoFeed?.trafficAlerts ?? [] {
+            let key = alert.corridor.lowercased()
+            if !seenCorridors.contains(key) {
+                seenCorridors.insert(key)
+                merged.append(alert)
+            }
+        }
+        return Array(merged.prefix(8))
+    }
+
+    /// Merges live Grok X Quito water/power notices with quito.json service notices.
+    var effectiveQuitoServiceNotices: [QuitoServiceNotice] {
+        var merged: [QuitoServiceNotice] = []
+        var seenIDs: Set<String> = []
+
+        if let xPosts = xPulseFeed?.posts {
+            for post in xPosts {
+                if let notice = XPulseQuitoGeocoder.convertServicePost(post), !seenIDs.contains(notice.id) {
+                    seenIDs.insert(notice.id)
+                    merged.append(notice)
+                }
+            }
+        }
+
+        for notice in quitoFeed?.serviceNotices ?? [] where !seenIDs.contains(notice.id) {
+            seenIDs.insert(notice.id)
+            merged.append(notice)
+        }
+        return Array(merged.prefix(8))
+    }
+
     func story(withID id: String) -> Story? {
         stories.first(where: { $0.storyId == id })
     }
@@ -360,7 +438,7 @@ final class NewsStore {
         statusMessage = nil
 
         do {
-            let outcome = try await service.fetchLive(baseURLString: feedBaseURL)
+            let outcome = try await service.fetchLive(baseURLString: feedBaseURL, githubRepo: githubRepo)
             apply(outcome)
             lastLiveRefreshAt = Date()
             WidgetCenter.shared.reloadAllTimelines()
@@ -385,6 +463,9 @@ final class NewsStore {
         }
         if let na = outcome.nicheArticles {
             self.nicheArticles = na.articles
+        }
+        if let xp = outcome.xPulse {
+            self.xPulseFeed = xp
         }
         if let s = outcome.sources {
             self.sources = s.sources

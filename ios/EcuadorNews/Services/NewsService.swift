@@ -20,6 +20,7 @@ struct NewsFetchOutcome: Sendable {
     let sources: SourcesFeedResponse?
     let quito: QuitoFeedResponse?
     let nicheArticles: NicheArticlesResponse?
+    let xPulse: XPulseFeedResponse?
     let originLabel: String
 }
 
@@ -45,6 +46,7 @@ actor NewsService {
     private var cachedSourcesURL: URL { cacheDirectory.appendingPathComponent("sources.json") }
     private var cachedQuitoURL: URL { cacheDirectory.appendingPathComponent("quito.json") }
     private var cachedNicheArticlesURL: URL { cacheDirectory.appendingPathComponent("niche_articles.json") }
+    private var cachedXPulseURL: URL { cacheDirectory.appendingPathComponent("x_feed.json") }
 
     private func freshRequest(for url: URL) -> URLRequest {
         var req = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalAndRemoteCacheData, timeoutInterval: 15)
@@ -53,16 +55,19 @@ actor NewsService {
         return req
     }
 
-    func fetchLive(baseURLString: String) async throws -> NewsFetchOutcome {
+    func fetchLive(baseURLString: String, githubRepo: String = GitHubSourcesSyncService.defaultRepo) async throws -> NewsFetchOutcome {
         let normalizedBase = baseURLString.trimmingCharacters(in: .whitespacesAndNewlines)
             .trimmingCharacters(in: CharacterSet(charactersIn: "/"))
         let cacheBust = Int(Date().timeIntervalSince1970)
+        let cleanRepo = githubRepo.trimmingCharacters(in: .whitespacesAndNewlines)
+        let rawXURLString = "https://raw.githubusercontent.com/\(cleanRepo.isEmpty ? GitHubSourcesSyncService.defaultRepo : cleanRepo)/main/feeds/x_feed.json?t=\(cacheBust)"
 
         guard let storiesURL = URL(string: "\(normalizedBase)/stories.json?t=\(cacheBust)"),
               let briefingURL = URL(string: "\(normalizedBase)/briefing.json?t=\(cacheBust)"),
               let sourcesURL = URL(string: "\(normalizedBase)/sources.json?t=\(cacheBust)"),
               let quitoURL = URL(string: "\(normalizedBase)/quito.json?t=\(cacheBust)"),
-              let nicheURL = URL(string: "\(normalizedBase)/niche_articles.json?t=\(cacheBust)") else {
+              let nicheURL = URL(string: "\(normalizedBase)/niche_articles.json?t=\(cacheBust)"),
+              let rawXURL = URL(string: rawXURLString) else {
             throw URLError(.badURL)
         }
 
@@ -71,6 +76,7 @@ actor NewsService {
         async let sourcesResult = try? session.data(for: freshRequest(for: sourcesURL))
         async let quitoResult = try? session.data(for: freshRequest(for: quitoURL))
         async let nicheResult = try? session.data(for: freshRequest(for: nicheURL))
+        async let xPulseResult = try? session.data(for: freshRequest(for: rawXURL))
 
         let (storiesData, storiesResp) = try await storiesResult
         if let http = storiesResp as? HTTPURLResponse, !(200...299).contains(http.statusCode) {
@@ -123,12 +129,32 @@ actor NewsService {
             nicheArticles = cachedDecoded
         }
 
+        var xPulse: XPulseFeedResponse?
+        if let (xData, xResp) = await xPulseResult,
+           let http = xResp as? HTTPURLResponse,
+           (200...299).contains(http.statusCode),
+           let decoded = try? decoder.decode(XPulseFeedResponse.self, from: xData) {
+            xPulse = decoded
+            try? xData.write(to: cachedXPulseURL, options: .atomic)
+        } else if let fallbackURL = URL(string: "\(normalizedBase)/x_feed.json?t=\(cacheBust)"),
+                  let (xData, xResp) = try? await session.data(for: freshRequest(for: fallbackURL)),
+                  let http = xResp as? HTTPURLResponse,
+                  (200...299).contains(http.statusCode),
+                  let decoded = try? decoder.decode(XPulseFeedResponse.self, from: xData) {
+            xPulse = decoded
+            try? xData.write(to: cachedXPulseURL, options: .atomic)
+        } else if let cachedData = try? Data(contentsOf: cachedXPulseURL),
+                  let cachedDecoded = try? decoder.decode(XPulseFeedResponse.self, from: cachedData) {
+            xPulse = cachedDecoded
+        }
+
         return NewsFetchOutcome(
             feed: feed,
             briefing: briefing,
             sources: sources,
             quito: quito,
             nicheArticles: nicheArticles,
+            xPulse: xPulse,
             originLabel: storiesURL.host ?? "Servidor"
         )
     }
@@ -148,12 +174,15 @@ actor NewsService {
                 .flatMap { try? decoder.decode(QuitoFeedResponse.self, from: $0) }
             let nicheArticles = (try? Data(contentsOf: cachedNicheArticlesURL))
                 .flatMap { try? decoder.decode(NicheArticlesResponse.self, from: $0) }
+            let xPulse = (try? Data(contentsOf: cachedXPulseURL))
+                .flatMap { try? decoder.decode(XPulseFeedResponse.self, from: $0) }
             return NewsFetchOutcome(
                 feed: feed,
                 briefing: briefing,
                 sources: sources,
                 quito: quito,
                 nicheArticles: nicheArticles,
+                xPulse: xPulse,
                 originLabel: "Caché offline"
             )
         }
@@ -172,6 +201,7 @@ actor NewsService {
                 sources: sources,
                 quito: nil,
                 nicheArticles: nil,
+                xPulse: nil,
                 originLabel: "Edición precargada"
             )
         }

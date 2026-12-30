@@ -36,6 +36,8 @@ QUITO_CORRIDORS: list[tuple[str, tuple[str, ...], float, float]] = [
     ("Av. Prensa", ("av. de la prensa", "avenida de la prensa", "la prensa"), -0.1450, -78.4945),
     ("Redondel del Ciclista", ("redondel del ciclista",), -0.1710, -78.4635),
     ("Av. Oswaldo Guayasamín", ("oswaldo guayasamin", "oswaldo guayasamín"), -0.2030, -78.4420),
+    ("Vía Calacalí–Los Bancos", ("calacali", "calacalí", "nanegalito", "los bancos"), 0.0020, -78.5130),
+    ("Vía Alóag–Santo Domingo", ("aloag", "alóag"), -0.4660, -78.5870),
 ]
 
 TRAFFIC_INCIDENT_KEYWORDS = (
@@ -184,9 +186,34 @@ def _fetch_epmaps_official_rss(timeout: float = 10.0) -> list[dict[str, Any]]:
     return notices
 
 
+def _clean_tco_links(text: str) -> str:
+    cleaned = re.sub(r"https?://t\.co/\S+", "", text or "")
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def _match_quito_corridor(corridor_hint: str | None, text: str) -> tuple[str, float, float] | None:
+    blob = _norm(f"{corridor_hint or ''} {text}")
+    for corridor_name, patterns, lat, lon in QUITO_CORRIDORS:
+        if any(pat in blob for pat in patterns):
+            return corridor_name, lat, lon
+    return None
+
+
+def _load_x_feed_posts(x_feed_path: Path | None) -> list[dict[str, Any]]:
+    if not x_feed_path or not x_feed_path.exists():
+        return []
+    try:
+        data = json.loads(x_feed_path.read_text(encoding="utf-8"))
+        posts = data.get("posts")
+        return posts if isinstance(posts, list) else []
+    except Exception:
+        return []
+
+
 def build_and_export_quito_feed(
     stories: list[StoryCluster],
     output_path: Path,
+    x_feed_path: Path | None = None,
 ) -> dict[str, Any]:
     """Extract Quito-specific Pico y Placa notices, road incidents, and water/power notices."""
     now = datetime.now(ECUADOR_TZ)
@@ -199,6 +226,71 @@ def build_and_export_quito_feed(
     service_notices: list[dict[str, Any]] = []
     seen_corridors: set[str] = set()
     seen_service_ids: set[str] = set()
+
+    # 0. Real-time Quito traffic & municipal service reports from Grok X feed (AMT / ECU 911 / EPMAPS / EEQ)
+    for post in _load_x_feed_posts(x_feed_path):
+        kind = str(post.get("kind") or "").lower()
+        pub_str = str(post.get("published_at") or "")
+        post_dt = _parse_iso(pub_str) or now
+        clean_text = _clean_tco_links(str(post.get("text") or ""))
+        if not clean_text:
+            continue
+        author = str(post.get("author_name") or post.get("author_handle") or "X").strip()
+        post_url = str(post.get("url") or "").strip()
+        post_id = str(post.get("id") or hashlib.sha1(clean_text.encode("utf-8")).hexdigest()[:10])
+
+        if kind == "quito_traffic" and post_dt >= cutoff_traffic:
+            matched = _match_quito_corridor(post.get("corridor"), clean_text)
+            lat = post.get("lat")
+            lon = post.get("lon")
+            corridor_name = str(post.get("corridor") or "").strip()
+            if matched:
+                if not corridor_name:
+                    corridor_name = matched[0]
+                if lat is None or lon is None:
+                    lat, lon = matched[1], matched[2]
+            if lat is not None and lon is not None:
+                corridor_key = (corridor_name or f"{lat:.3f},{lon:.3f}").lower()
+                if corridor_key not in seen_corridors:
+                    seen_corridors.add(corridor_key)
+                    imp = int(post.get("importance") or 3)
+                    low = _norm(clean_text)
+                    is_high = imp >= 4 or any(
+                        w in low for w in ("cierre", "siniestro", "accidente", "choque", "volcamiento", "derrumbe")
+                    )
+                    traffic_alerts.append(
+                        {
+                            "id": f"xtr_{post_id}",
+                            "title": clean_text[:180],
+                            "summary": clean_text,
+                            "corridor": corridor_name or "Quito",
+                            "latitude": float(lat),
+                            "longitude": float(lon),
+                            "severity": "high" if is_high else "medium",
+                            "source_name": f"{author} (X)",
+                            "published_at": pub_str or now_ecuador_iso(),
+                            "story_id": None,
+                            "url": post_url,
+                        }
+                    )
+        elif kind == "quito_service" and post_dt >= cutoff_services:
+            low = _norm(clean_text)
+            is_water = bool(WATER_QUITO_RE.search(low)) or "agua" in low
+            is_power = bool(POWER_QUITO_RE.search(low)) or "electric" in low or "luz" in low
+            if (is_water or is_power) and post_id not in seen_service_ids:
+                seen_service_ids.add(post_id)
+                service_notices.append(
+                    {
+                        "id": f"xsv_{post_id}",
+                        "service": "water" if is_water else "power",
+                        "provider": "EPMAPS" if is_water else "EEQ",
+                        "title": clean_text[:160],
+                        "summary": clean_text,
+                        "source_name": f"{author} (X)",
+                        "published_at": pub_str or now_ecuador_iso(),
+                        "url": post_url or ("https://www.aguaquito.gob.ec/" if is_water else "https://www.eeq.com.ec/"),
+                    }
+                )
 
     for story in stories:
         if not _is_quito_story(story):
@@ -223,10 +315,10 @@ def build_and_export_quito_feed(
         # 2. Quito road incidents / closures mapped to major corridors
         if story_dt >= cutoff_traffic and any(kw in blob for kw in TRAFFIC_INCIDENT_KEYWORDS):
             for corridor_name, patterns, lat, lon in QUITO_CORRIDORS:
-                if corridor_name in seen_corridors:
+                if corridor_name.lower() in seen_corridors or corridor_name in seen_corridors:
                     continue
                 if any(pat in blob for pat in patterns):
-                    seen_corridors.add(corridor_name)
+                    seen_corridors.add(corridor_name.lower())
                     severity = "high" if any(
                         w in blob for w in ("cierre", "cerrada", "accidente", "siniestro", "volcamiento", "derrumbe", "deslizamiento")
                     ) else "medium"

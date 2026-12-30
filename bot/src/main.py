@@ -23,6 +23,7 @@ DEFAULT_BRIEFING_EXPORT = BOT_DIR / "data" / "briefing.json"
 DEFAULT_SOURCES_EXPORT = BOT_DIR / "data" / "sources_status.json"
 DEFAULT_QUITO_EXPORT = BOT_DIR / "data" / "quito.json"
 DEFAULT_NICHE_ARTICLES_EXPORT = BOT_DIR / "data" / "niche_articles.json"
+DEFAULT_X_FEED = REPO_DIR / "feeds" / "x_feed.json"
 DEFAULT_PUBLISH_DIR = REPO_DIR / "public"
 DEFAULT_ENV = BOT_DIR / ".env"
 
@@ -230,10 +231,11 @@ def main() -> int:
     )
     print(f"[INFO] Artículos completos de lectura nicho exportados: {niche_count}")
 
-    # Quito local mobility, Pico y Placa suspensions & municipal services radar (0 extra API keys)
+    # Quito local mobility, Pico y Placa suspensions & municipal services radar (including live Grok X alerts)
     build_and_export_quito_feed(
         stories=stories,
         output_path=DEFAULT_QUITO_EXPORT,
+        x_feed_path=DEFAULT_X_FEED,
     )
 
     published_path = publish_static_feed(
@@ -243,6 +245,7 @@ def main() -> int:
         sources_json_path=DEFAULT_SOURCES_EXPORT,
         quito_json_path=DEFAULT_QUITO_EXPORT,
         niche_articles_json_path=DEFAULT_NICHE_ARTICLES_EXPORT,
+        x_feed_json_path=DEFAULT_X_FEED,
         meta_extra={
             "sources_ok": sources_ok,
             "sources_failed": sources_failed,

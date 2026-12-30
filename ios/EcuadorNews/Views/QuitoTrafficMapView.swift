@@ -22,7 +22,7 @@ struct QuitoTrafficMapView: View {
     private var mobility: QuitoMobilityManager { QuitoMobilityManager.shared }
 
     var body: some View {
-        let alerts = store.quitoFeed?.trafficAlerts ?? []
+        let alerts = store.effectiveQuitoTrafficAlerts
         let activeRoute = mobility.selectedRoute
 
         ZStack {

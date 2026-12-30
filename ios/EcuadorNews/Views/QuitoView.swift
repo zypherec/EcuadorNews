@@ -44,7 +44,7 @@ struct QuitoView: View {
             await weatherService.refreshIfNeeded(for: locationService.currentCoordinate)
             await mobility.refreshActiveRoutes(
                 from: locationService.currentLocation,
-                trafficAlerts: store.quitoFeed?.trafficAlerts ?? []
+                trafficAlerts: store.effectiveQuitoTrafficAlerts
             )
         }
         .onChange(of: locationService.currentCoordinate.latitude) { _, _ in
@@ -52,7 +52,7 @@ struct QuitoView: View {
                 await weatherService.refreshIfNeeded(for: locationService.currentCoordinate)
                 await mobility.refreshActiveRoutes(
                     from: locationService.currentLocation,
-                    trafficAlerts: store.quitoFeed?.trafficAlerts ?? []
+                    trafficAlerts: store.effectiveQuitoTrafficAlerts
                 )
             }
         }
@@ -62,7 +62,7 @@ struct QuitoView: View {
                 Task {
                     await mobility.refreshActiveRoutes(
                         from: locationService.currentLocation,
-                        trafficAlerts: store.quitoFeed?.trafficAlerts ?? []
+                        trafficAlerts: store.effectiveQuitoTrafficAlerts
                     )
                 }
             }
@@ -612,7 +612,7 @@ struct QuitoView: View {
     // MARK: - 4. Municipal Services Radar (Agua EPMAPS / Luz EEQ)
 
     private var municipalServicesCard: some View {
-        let notices = store.quitoFeed?.serviceNotices ?? []
+        let notices = store.effectiveQuitoServiceNotices
 
         return VStack(alignment: .leading, spacing: 11) {
             HStack {
@@ -708,7 +708,7 @@ struct QuitoView: View {
         await weatherService.refreshIfNeeded(for: locationService.currentCoordinate, force: true)
         await mobility.refreshActiveRoutes(
             from: locationService.currentLocation,
-            trafficAlerts: store.quitoFeed?.trafficAlerts ?? []
+            trafficAlerts: store.effectiveQuitoTrafficAlerts
         )
     }
 }
