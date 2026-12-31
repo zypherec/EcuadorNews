@@ -1,11 +1,11 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-31T15:13:00-05:00",
+  "generated_at": "2026-12-31T16:08:04-05:00",
   "source": "grok_x",
   "pulse": {
     "headline": "Emergencia por El Niño en Manabí e incendio en Guayaquil marcan el cierre de 2026",
     "summary": "Manabí fue declarada en emergencia provincial por El Niño y el Inamhi prevé lluvias fuertes en la Costa desde las 19:00, con evacuaciones preventivas en 12 provincias. En Guayaquil, los bomberos combaten un incendio de alarma tres en el sector Portete, mientras persiste la falta de gasolina Extra en Quito.",
-    "quito_traffic_summary": "La AMT mantiene cerrada la av. Amazonas entre la Patria y la Colón hasta las 18:00 por el Festival de Años Viejos y reporta un cierre de carril por atropello en Fabián Alarcón y Colonche (Chilibulo), además de calzada resbaladiza por lluvia en algunos sectores."
+    "quito_traffic_summary": "La AMT mantiene cerrada la av. Amazonas entre la Patria y la Colón hasta las 18:00 por el Festival de Años Viejos, habilitó el carril central del Túnel Guayasamín por congestión y advierte calzada resbaladiza por lluvia."
   },
   "topics": [
     {
@@ -16,7 +16,7 @@
       "urgency": "urgente",
       "category": "Sociedad",
       "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/Ha44S4KWwAAmVBc.jpg",
+      "image_url": "https://pbs.twimg.com/media/Ha5OClbWgAAxbMC.jpg",
       "post_ids": [
         "2138696957115691512",
         "2138697326101217748",
@@ -24,9 +24,10 @@
         "2138711906781110687",
         "2138702486428856513",
         "2138726887207666000",
-        "2138714565236195476"
+        "2138714565236195476",
+        "2138732717944832021"
       ],
-      "updated_at": "2026-12-31T15:00:00-05:00"
+      "updated_at": "2026-12-31T15:23:10-05:00"
     },
     {
       "id": "incendio_guayaquil_portete",
@@ -47,20 +48,20 @@
     {
       "id": "quito_movilidad_anio_viejo",
       "title": "Quito cierra la av. Amazonas por Años Viejos y refuerza controles de tránsito",
-      "summary": "La AMT cierra la av. Amazonas entre la Patria y la Colón de 12:00 a 18:00 por el Festival de Años Viejos y reporta un cierre por atropello en Chilibulo y un vehículo averiado en Guayanay Ñan. En los controles en terminales revisó 168 buses y suspendió 20, tras detener a 21 conductores ebrios la noche del 30 de diciembre.",
+      "summary": "La AMT cierra la av. Amazonas entre la Patria y la Colón de 12:00 a 18:00 por el Festival de Años Viejos, reportó un cierre por atropello en Chilibulo y habilitó el carril central del Túnel Guayasamín por la congestión. En los controles en terminales revisó 168 buses y suspendió 20, tras detener a 21 conductores ebrios la noche del 30 de diciembre.",
       "community_pulse": "La Hora destaca los monigotes más buscados en Quito para despedir el año, y medios recuerdan las restricciones para quemar años viejos en la ciudad.",
       "urgency": "alta",
       "category": "Movilidad",
       "city": "Quito",
-      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138713934962061312/img/Sr5o4hAi6iUtbtGN.jpg",
+      "image_url": "https://pbs.twimg.com/media/Ha5WWdxXYAA37OC.jpg",
       "post_ids": [
         "2138588221579952377",
-        "2138676853183320102",
         "2138681257613488619",
         "2138703092581322759",
-        "2138714090256453999"
+        "2138714090256453999",
+        "2138741828375679400"
       ],
-      "updated_at": "2026-12-31T14:09:09-05:00"
+      "updated_at": "2026-12-31T15:59:22-05:00"
     },
     {
       "id": "registro_civil_reanuda",
@@ -72,7 +73,6 @@
       "city": "Nacional",
       "image_url": "https://pbs.twimg.com/media/Ha4qAEjXMAA2SEM.jpg",
       "post_ids": [
-        "2138652987912306738",
         "2138689251612991699",
         "2138693061660004484"
       ],
@@ -98,21 +98,72 @@
     {
       "id": "futbol_ecuatoriano_mercado",
       "title": "Domínguez se despide de Liga sin oferta de renovación; Larriera llega a Barcelona",
-      "summary": "Alexander Domínguez publicó un comunicado sobre su salida de Liga de Quito y afirmó que nunca recibió una propuesta de renovación. Mauricio Larriera, nuevo DT de Barcelona SC, llegará a Guayaquil el 3 de enero, y Moisés Caicedo cerró el año como el cuarto ecuatoriano con doblete en la Premier League.",
+      "summary": "Alexander Domínguez publicó un comunicado sobre su salida de Liga de Quito y afirmó que nunca recibió una propuesta de renovación, mientras Liga presentó una oferta por Anderson Julio. Mauricio Larriera, nuevo DT de Barcelona SC, llegará a Guayaquil el 3 de enero.",
       "community_pulse": "Cuentas deportivas como @MrOFFSIDER difunden el comunicado de Domínguez y la reacción del presidente de LigaPro a las críticas sobre el arquero, además de los movimientos del mercado.",
       "urgency": "normal",
       "category": "Deportes",
       "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/Ha5FK_rWQAAZqQ9.png",
+      "image_url": "https://pbs.twimg.com/media/Ha5W9Z6WIAE5tpa.jpg",
       "post_ids": [
-        "2138676555966722360",
         "2138723013034160263",
-        "2138721854647136586"
+        "2138721854647136586",
+        "2138742515180441673"
       ],
-      "updated_at": "2026-12-31T14:44:36-05:00"
+      "updated_at": "2026-12-31T16:02:06-05:00"
     }
   ],
   "posts": [
+    {
+      "id": "2138742515180441673",
+      "kind": "sports",
+      "author_name": "StudioFutbolEC",
+      "author_handle": "@StudioFutbolEC",
+      "verified_official": true,
+      "text": "Liga de Quito presentó una propuesta por Anderson Julio y dos grandes del fútbol ecuatoriano también se interesan https://t.co/hRRhOzvxkb https://t.co/dlMYqKx8lL",
+      "category": "Deportes",
+      "city": "Quito",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/StudioFutbolEC/status/2138742515180441673",
+      "image_url": "https://pbs.twimg.com/media/Ha5W9Z6WIAE5tpa.jpg",
+      "published_at": "2026-12-31T16:02:06-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2138741828375679400",
+      "kind": "quito_traffic",
+      "author_name": "AMTQuito",
+      "author_handle": "@AMT_Quito",
+      "verified_official": true,
+      "text": "📢 #AMTInforma | ¡Pilas!\n\n🚘🛣️ A esta hora se habilita el carril central del Túnel Guayasamín para liberar la congestión vehicular. https://t.co/EIiOM0gxvk",
+      "category": "Movilidad",
+      "city": "Quito",
+      "corridor": "Túnel Guayasamín (carril central)",
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/AMT_Quito/status/2138741828375679400",
+      "image_url": "https://pbs.twimg.com/media/Ha5WWdxXYAA37OC.jpg",
+      "published_at": "2026-12-31T15:59:22-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2138732717944832021",
+      "kind": "breaking",
+      "author_name": "La Hora Ecuador",
+      "author_handle": "@lahoraecuador",
+      "verified_official": true,
+      "text": "🌧️🏠 La vicepresidenta María José Pinto visitó un albergue temporal en Esmeraldas para verificar las condiciones de las familias afectadas por El Niño y su acceso a servicios básicos. Detalles 👇 https://t.co/0FdYtvqy66 https://t.co/EK9ESU5icU",
+      "category": "Sociedad",
+      "city": "Esmeraldas",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/lahoraecuador/status/2138732717944832021",
+      "image_url": "https://pbs.twimg.com/media/Ha5OClbWgAAxbMC.jpg",
+      "published_at": "2026-12-31T15:23:10-05:00",
+      "importance": 3
+    },
     {
       "id": "2138726887207666000",
       "kind": "breaking",
@@ -420,40 +471,6 @@
       "importance": 3
     },
     {
-      "id": "2138676853183320102",
-      "kind": "quito_traffic",
-      "author_name": "AMTQuito",
-      "author_handle": "@AMT_Quito",
-      "verified_official": true,
-      "text": "🚨#CierreVialQuito | Por vehículo averiado.\n\n🛣️ Dirección: Intersección Guayanay Ñan y Rumichaca\n\n⚠️ Conduce con precaución https://t.co/6eVIpGAbc4",
-      "category": "Movilidad",
-      "city": "Quito",
-      "corridor": "Intersección Guayanay Ñan y Rumichaca",
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/AMT_Quito/status/2138676853183320102",
-      "image_url": "https://pbs.twimg.com/media/Ha4bQuNXcAAk-a2.jpg",
-      "published_at": "2026-12-31T11:41:11-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2138676555966722360",
-      "kind": "sports",
-      "author_name": "MROFF",
-      "author_handle": "@MrOFFSIDER",
-      "verified_official": true,
-      "text": "Moisés Caicedo se convirtió en el cuarto futbolista ecuatoriano en marcar un doblete en la Premier League, según ESPN [@ESPNEcuador]. El mediocampista de Chelsea, autor de dos goles ante Ipswich Town, se suma a Antonio Valencia, que lo logró con Wigan frente a Aston Villa en https://t.co/IEQs8mwgS5",
-      "category": "Deportes",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/MrOFFSIDER/status/2138676555966722360",
-      "image_url": "https://pbs.twimg.com/media/Ha1_g1hWkAAwY4W.png",
-      "published_at": "2026-12-31T11:40:00-05:00",
-      "importance": 3
-    },
-    {
       "id": "2138673883012030569",
       "kind": "breaking",
       "author_name": "La Hora Ecuador",
@@ -485,23 +502,6 @@
       "url": "https://x.com/lahoraecuador/status/2138655338983301335",
       "image_url": null,
       "published_at": "2026-12-31T10:15:41-05:00",
-      "importance": 4
-    },
-    {
-      "id": "2138652987912306738",
-      "kind": "breaking",
-      "author_name": "Diario Expreso",
-      "author_handle": "@Expresoec",
-      "verified_official": true,
-      "text": "El Registro Civil anunció este 31 de diciembre la reanudación de varios servicios en sus agencias a escala nacional, luego del ataque cibernético registrado el pasado 26 de diciembre. Sin embargo, la emisión de cédulas y pasaportes continúa suspendida, tanto en Ecuador como en https://t.co/UjI0W1Pg5N",
-      "category": "Servicios",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/Expresoec/status/2138652987912306738",
-      "image_url": null,
-      "published_at": "2026-12-31T10:06:21-05:00",
       "importance": 4
     },
     {
