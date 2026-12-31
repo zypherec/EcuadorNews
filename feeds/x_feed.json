@@ -1,13 +1,49 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-31T11:18:19-05:00",
+  "generated_at": "2026-12-31T12:09:37-05:00",
   "source": "grok_x",
   "pulse": {
     "headline": "Escasez de gasolina, lluvias fuertes y Año Viejo marcan el último día de 2026",
-    "summary": "La falta de gasolina Extra y diésel ya afecta a nueve provincias, con filas en Quito, mientras el Inamhi mantiene la alerta por lluvias fuertes en la Costa. La FAE investiga el accidente aéreo de Cuenca y el Registro Civil reanudó varios trámites tras el ciberataque.",
-    "quito_traffic_summary": "La AMT cierra la av. Amazonas entre la Patria y la Colón de 12:00 a 18:00 por el Festival de Años Viejos, mantiene un cierre de carril en la av. Pichincha (Playón de la Marín) y ordena el tránsito junto a gasolineras."
+    "summary": "La falta de gasolina Extra y diésel afecta a nueve provincias por los daños en la Refinería de Esmeraldas, mientras el Inamhi prevé lluvias fuertes en la Costa y el sur de Quito. La FAE investiga el accidente aéreo de Cuenca y el Registro Civil reanudó varios trámites.",
+    "quito_traffic_summary": "La AMT mantiene cerrada la av. Amazonas entre la Patria y la Colón hasta las 18:00 por el Festival de Años Viejos, un cierre de carril en la av. Pichincha (Playón de la Marín) y un cierre por vehículo averiado en Guayanay Ñan y Rumichaca."
   },
   "topics": [
+    {
+      "id": "lluvias_fin_de_anio",
+      "title": "Inamhi alerta lluvias fuertes en la Costa y la Sierra para fin de año",
+      "summary": "El Inamhi prevé lluvias fuertes este 31 de diciembre en la Costa y en la tarde en la Sierra, incluido el sur de Quito y varios cantones de Pichincha. En Los Ríos, el aumento del caudal del río Quevedo preocupa a las comunidades y las lluvias en La Maná afectan el agua potable en Quevedo.",
+      "community_pulse": "Municipios como Samborondón y cuentas regionales replican la alerta roja del Inamhi para Guayas y la Costa, y varias radios difunden imágenes de la inundación en Bucay.",
+      "urgency": "alta",
+      "category": "Sociedad",
+      "city": "Nacional",
+      "image_url": "https://pbs.twimg.com/media/Ha4f3GnX0AAh3nN.jpg",
+      "post_ids": [
+        "2138660128291209418",
+        "2138656478462435661",
+        "2138676357542330395",
+        "2138681914622099849",
+        "2138677814006026278"
+      ],
+      "updated_at": "2026-12-31T12:01:17-05:00"
+    },
+    {
+      "id": "quito_movilidad_anio_viejo",
+      "title": "Quito cierra la av. Amazonas por Años Viejos y refuerza controles de tránsito",
+      "summary": "La AMT cierra la av. Amazonas entre la Patria y la Colón de 12:00 a 18:00 por el Festival de Años Viejos y reporta cierres por trabajos y un vehículo averiado. Además informó que 21 conductores fueron detenidos por manejar en estado etílico la noche del 30 de diciembre y que los operativos seguirán en el feriado.",
+      "community_pulse": "La Hora destaca los monigotes más buscados en Quito para despedir el año, y medios recuerdan las restricciones para quemar años viejos en la ciudad.",
+      "urgency": "alta",
+      "category": "Movilidad",
+      "city": "Quito",
+      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138680967107690496/img/RUvizj6_P078ms_j.jpg",
+      "post_ids": [
+        "2138588221579952377",
+        "2138602903661117581",
+        "2138627551731859724",
+        "2138676853183320102",
+        "2138681257613488619"
+      ],
+      "updated_at": "2026-12-31T11:58:41-05:00"
+    },
     {
       "id": "escasez_combustible",
       "title": "Falta de gasolina Extra y diésel se extiende a nueve provincias",
@@ -16,30 +52,14 @@
       "urgency": "alta",
       "category": "Economía",
       "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/Ha3noTqWMAAaVv1.jpg",
+      "image_url": "https://pbs.twimg.com/media/Ha4YjfuXAAAlbrB.jpg",
       "post_ids": [
         "2138655338983301335",
         "2138661513262940383",
-        "2138620113305653618"
+        "2138620113305653618",
+        "2138673883012030569"
       ],
-      "updated_at": "2026-12-31T10:40:13-05:00"
-    },
-    {
-      "id": "lluvias_fin_de_anio",
-      "title": "Inamhi alerta lluvias fuertes en la Costa y la Sierra para fin de año",
-      "summary": "El Inamhi prevé lluvias en la Costa, la Amazonía y en la tarde en la Sierra este 31 de diciembre, con precipitaciones en Esmeraldas, Santo Domingo, Quevedo, norte de Guayas, Machala y occidente de Loja. Esmeraldas, Santo Domingo, Los Ríos, Guayas y El Oro seguirían con lluvias en los primeros días de enero.",
-      "community_pulse": "Municipios como Samborondón y cuentas regionales replican la alerta roja del Inamhi para Guayas y la Costa, y varias radios difunden imágenes de la inundación en Bucay.",
-      "urgency": "alta",
-      "category": "Sociedad",
-      "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138660062319058944/img/PmapAHJ7V3dxN23R.jpg",
-      "post_ids": [
-        "2138621621212446780",
-        "2138621625029263608",
-        "2138660128291209418",
-        "2138656478462435661"
-      ],
-      "updated_at": "2026-12-31T10:34:43-05:00"
+      "updated_at": "2026-12-31T11:29:23-05:00"
     },
     {
       "id": "registro_civil_reanuda",
@@ -74,41 +94,159 @@
       "updated_at": "2026-12-31T09:41:55-05:00"
     },
     {
-      "id": "quito_movilidad_anio_viejo",
-      "title": "Quito cierra la av. Amazonas por el Festival de Años Viejos",
-      "summary": "La AMT cerrará la av. Amazonas entre la av. Patria y la av. Cristóbal Colón de 12:00 a 18:00 por el Festival de Años Viejos y mantiene un cierre de carril en la av. Pichincha (Playón de la Marín) por trabajos. La vía en Guajaló ya fue habilitada y el Túnel Guayasamín volvió a circulación normal.",
-      "community_pulse": "La Hora destaca los monigotes más buscados en Quito para despedir el año, y medios recuerdan las restricciones para quemar años viejos en la ciudad.",
-      "urgency": "alta",
-      "category": "Movilidad",
-      "city": "Quito",
-      "image_url": "https://pbs.twimg.com/media/Ha3wovyXwAAiU0s.jpg",
-      "post_ids": [
-        "2138588221579952377",
-        "2138602903661117581",
-        "2138627551731859724",
-        "2138629507766509733",
-        "2138629988819562551"
-      ],
-      "updated_at": "2026-12-31T08:34:57-05:00"
-    },
-    {
       "id": "futbol_ecuatoriano_mercado",
-      "title": "Caicedo brilla en el Chelsea y Arboleda negocia su salida de São Paulo",
-      "summary": "Moisés Caicedo fue elegido MVP en la victoria 4-0 del Chelsea ante Ipswich Town, y Robert Arboleda negocia su salida de São Paulo con opciones como Grêmio, Santos y Peñarol. Eryc Castillo fue el ecuatoriano mejor calificado en Sofascore en 2026.",
-      "community_pulse": "Cuentas deportivas como @MrOFFSIDER destacan el elogio de Morgan Rogers a Caicedo y siguen de cerca los movimientos del mercado de fichajes.",
+      "title": "Caicedo, cuarto ecuatoriano con doblete en Premier; Arboleda negocia su salida",
+      "summary": "Moisés Caicedo se convirtió en el cuarto futbolista ecuatoriano en marcar un doblete en la Premier League, tras sus dos goles ante Ipswich Town con el Chelsea. Robert Arboleda avanza en las charlas para terminar su relación con São Paulo.",
+      "community_pulse": "Cuentas deportivas como @MrOFFSIDER destacan el doblete de Caicedo y el elogio de su compañero Morgan Rogers, y siguen de cerca los movimientos del mercado de fichajes.",
       "urgency": "normal",
       "category": "Deportes",
       "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/Ha1ztD_W0AAqcqu.png",
+      "image_url": "https://pbs.twimg.com/media/Ha1_g1hWkAAwY4W.png",
       "post_ids": [
         "2138621191061635090",
         "2138606116871217486",
-        "2138611125285528047"
+        "2138676555966722360"
       ],
-      "updated_at": "2026-12-31T08:00:00-05:00"
+      "updated_at": "2026-12-31T11:40:00-05:00"
     }
   ],
   "posts": [
+    {
+      "id": "2138681914622099849",
+      "kind": "breaking",
+      "author_name": "La Hora Ecuador",
+      "author_handle": "@lahoraecuador",
+      "verified_official": true,
+      "text": "💧 Las intensas lluvias en La Maná afectan el abastecimiento de agua potable en Quevedo. La empresa municipal desplegó tanqueros para atender a los sectores afectados. Más detalles  👉🏻 https://t.co/Zh1p1y5DSX https://t.co/Guu04X3Rqa",
+      "category": "Servicios",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/lahoraecuador/status/2138681914622099849",
+      "image_url": "https://pbs.twimg.com/media/Ha4f3GnX0AAh3nN.jpg",
+      "published_at": "2026-12-31T12:01:17-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2138681257613488619",
+      "kind": "trending",
+      "author_name": "AMTQuito",
+      "author_handle": "@AMT_Quito",
+      "verified_official": true,
+      "text": "🚨 #AMTInforma | \n🍺 La noche del 30 de diciembre, 21 personas fueron detenidas por conducir bajo los efectos del alcohol.\n\n👮🏻 En Fin de Año y durante el feriado, los operativos continuarán para proteger la vida en las vías.\n\n💙 Celebra con responsabilidad. Si bebes, no https://t.co/el7S1OKpSz",
+      "category": "Movilidad",
+      "city": "Quito",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/AMT_Quito/status/2138681257613488619",
+      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138680967107690496/img/RUvizj6_P078ms_j.jpg",
+      "published_at": "2026-12-31T11:58:41-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2138679127217435041",
+      "kind": "breaking",
+      "author_name": "Primicias",
+      "author_handle": "@Primicias",
+      "verified_official": true,
+      "text": "La Policía intervino cinco contenedores en la terminal portuaria de Posorja y halló 99 bultos con droga. El cargamento está valorado en USD 46,2 millones en Europa.\nhttps://t.co/HOsAYTutZM",
+      "category": "Seguridad",
+      "city": "Guayaquil",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Primicias/status/2138679127217435041",
+      "image_url": null,
+      "published_at": "2026-12-31T11:50:13-05:00",
+      "importance": 4
+    },
+    {
+      "id": "2138677814006026278",
+      "kind": "breaking",
+      "author_name": "La Hora Ecuador",
+      "author_handle": "@lahoraecuador",
+      "verified_official": true,
+      "text": "👉🏻 https://t.co/kx7C7mwFMU 🌧️ El incremento del caudal del río Quevedo genera preocupación entre los habitantes de las comunidades ubicadas aguas abajo ante el riesgo de nuevas inundaciones. https://t.co/Gt4L6XjV0m",
+      "category": "Sociedad",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/lahoraecuador/status/2138677814006026278",
+      "image_url": "https://pbs.twimg.com/media/Ha4W69LWEAESpxv.jpg",
+      "published_at": "2026-12-31T11:45:00-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2138676853183320102",
+      "kind": "quito_traffic",
+      "author_name": "AMTQuito",
+      "author_handle": "@AMT_Quito",
+      "verified_official": true,
+      "text": "🚨#CierreVialQuito | Por vehículo averiado.\n\n🛣️ Dirección: Intersección Guayanay Ñan y Rumichaca\n\n⚠️ Conduce con precaución https://t.co/6eVIpGAbc4",
+      "category": "Movilidad",
+      "city": "Quito",
+      "corridor": "Intersección Guayanay Ñan y Rumichaca",
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/AMT_Quito/status/2138676853183320102",
+      "image_url": "https://pbs.twimg.com/media/Ha4bQuNXcAAk-a2.jpg",
+      "published_at": "2026-12-31T11:41:11-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2138676555966722360",
+      "kind": "sports",
+      "author_name": "MROFF",
+      "author_handle": "@MrOFFSIDER",
+      "verified_official": true,
+      "text": "Moisés Caicedo se convirtió en el cuarto futbolista ecuatoriano en marcar un doblete en la Premier League, según ESPN [@ESPNEcuador]. El mediocampista de Chelsea, autor de dos goles ante Ipswich Town, se suma a Antonio Valencia, que lo logró con Wigan frente a Aston Villa en https://t.co/IEQs8mwgS5",
+      "category": "Deportes",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/MrOFFSIDER/status/2138676555966722360",
+      "image_url": "https://pbs.twimg.com/media/Ha1_g1hWkAAwY4W.png",
+      "published_at": "2026-12-31T11:40:00-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2138676357542330395",
+      "kind": "breaking",
+      "author_name": "El Universo",
+      "author_handle": "@eluniversocom",
+      "verified_official": true,
+      "text": "Lluvias fuertes en el sur de #Quito y varios cantones de Pichincha para este 31 de diciembre https://t.co/sV6lBuwMa4 https://t.co/9CgF06f2WG",
+      "category": "Sociedad",
+      "city": "Quito",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/eluniversocom/status/2138676357542330395",
+      "image_url": "https://pbs.twimg.com/ext_tw_video_thumb/2138676282065842176/pu/img/A7gmp4wLitENBQBU.jpg",
+      "published_at": "2026-12-31T11:39:12-05:00",
+      "importance": 4
+    },
+    {
+      "id": "2138673883012030569",
+      "kind": "breaking",
+      "author_name": "La Hora Ecuador",
+      "author_handle": "@lahoraecuador",
+      "verified_official": true,
+      "text": "⛽ Los daños en tuberías y las inundaciones en la Refinería de Esmeraldas afectan la distribución de gasolina Extra y diésel en nueve provincias. Conoce cuáles son 👉 https://t.co/sBG1oBcogI https://t.co/coJW3bQGA4",
+      "category": "Economía",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/lahoraecuador/status/2138673883012030569",
+      "image_url": "https://pbs.twimg.com/media/Ha4YjfuXAAAlbrB.jpg",
+      "published_at": "2026-12-31T11:29:23-05:00",
+      "importance": 4
+    },
     {
       "id": "2138661513262940383",
       "kind": "breaking",
@@ -297,40 +435,6 @@
       "importance": 4
     },
     {
-      "id": "2138629988819562551",
-      "kind": "quito_traffic",
-      "author_name": "AMTQuito",
-      "author_handle": "@AMT_Quito",
-      "verified_official": true,
-      "text": "📢 #Actualización | ¡Pilas!\n\n🚗🚙 Se retoma la circulación normal en el Túnel Guayasamín, el contraflujo culmina a esta hora ✅ https://t.co/Fw1SKT8KKW https://t.co/D2sLafTmvc",
-      "category": "Movilidad",
-      "city": "Quito",
-      "corridor": "Túnel Guayasamín",
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/AMT_Quito/status/2138629988819562551",
-      "image_url": "https://pbs.twimg.com/media/Ha3wovyXwAAiU0s.jpg",
-      "published_at": "2026-12-31T08:34:57-05:00",
-      "importance": 2
-    },
-    {
-      "id": "2138629507766509733",
-      "kind": "quito_traffic",
-      "author_name": "AMTQuito",
-      "author_handle": "@AMT_Quito",
-      "verified_official": true,
-      "text": "🚨 #Actualización | ¡Vía habilitada!\n\n📍 Sector: Guajaló\n🛣️ Lugar: av. Pérez Bustamante y Mantilla https://t.co/lsW8PSLxR8 https://t.co/xSxwmfRYxq",
-      "category": "Movilidad",
-      "city": "Quito",
-      "corridor": "Av. Pérez Bustamante y Mantilla (Guajaló)",
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/AMT_Quito/status/2138629507766509733",
-      "image_url": "https://pbs.twimg.com/media/Ha3wM39WwAAoDT7.jpg",
-      "published_at": "2026-12-31T08:33:03-05:00",
-      "importance": 2
-    },
-    {
       "id": "2138627551731859724",
       "kind": "quito_traffic",
       "author_name": "AMTQuito",
@@ -346,40 +450,6 @@
       "image_url": "https://pbs.twimg.com/media/Ha3uafwWoAArPkt.jpg",
       "published_at": "2026-12-31T08:25:16-05:00",
       "importance": 3
-    },
-    {
-      "id": "2138621625029263608",
-      "kind": "breaking",
-      "author_name": "Teleamazonas",
-      "author_handle": "@teleamazonasec",
-      "verified_official": true,
-      "text": "#Entrevistas I \"Nos mantenemos con lluvias en el perfil costero, en zonas de la región amazónica, en la región interandina vamos a presentar más frecuencia de lluvias en horas de la tarde\", aseguró Maylee Iza, analista del Inamhi. Asimismo, dijo que entrenado a enero de 2027, ya corresponde a un periodo lluvioso de El Niño, por lo que puede generar eventos de lluvias fuertes puntuales. Mire la entrevista completa aquí: https://t.co/zswA4aiIma",
-      "category": "Sociedad",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/teleamazonasec/status/2138621625029263608",
-      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138619065090326528/img/SZaVYOR93WQRdt8Q.jpg",
-      "published_at": "2026-12-31T08:01:43-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2138621621212446780",
-      "kind": "breaking",
-      "author_name": "Teleamazonas",
-      "author_handle": "@teleamazonasec",
-      "verified_official": true,
-      "text": "#Entrevistas I Maylee Iza, analista del Inamhi, señaló que la madrugada de este 31 de diciembre de 2026 se han registrado fuertes lluvias en la Costa, y en las horas de la tarde y la noche se prevé que se registren precipitaciones en Esmeraldas, Santo Domingo de los Tsáchilas, Quevedo, norte de Guayas, Machala y el occidente de Loja. \"Se espera más humedad en el ingreso de la Cuenca Amazónica\", agregó. Mire la entrevista completa aquí: https://t.co/zswA4aiIma",
-      "category": "Sociedad",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/teleamazonasec/status/2138621621212446780",
-      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138617421405536256/img/_EJZPnflYw9DEmRM.jpg",
-      "published_at": "2026-12-31T08:01:42-05:00",
-      "importance": 4
     },
     {
       "id": "2138621191061635090",
@@ -414,23 +484,6 @@
       "image_url": "https://pbs.twimg.com/media/Ha3noTqWMAAaVv1.jpg",
       "published_at": "2026-12-31T07:55:43-05:00",
       "importance": 3
-    },
-    {
-      "id": "2138611125285528047",
-      "kind": "sports",
-      "author_name": "MROFF",
-      "author_handle": "@MrOFFSIDER",
-      "verified_official": true,
-      "text": "Eryc Castillo fue el futbolista ecuatoriano con mejor calificación en Sofascore durante 2026, con un promedio de 7.29 en 37 partidos. El delantero de 31 años ganó la Liga 1 de Perú con Alianza Lima, fue su máximo goleador con 23 anotaciones y renovó contrato hasta 2029. En la https://t.co/UKQrQd43Eb",
-      "category": "Deportes",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/MrOFFSIDER/status/2138611125285528047",
-      "image_url": "https://pbs.twimg.com/media/Ha1x_3gWQAAiVe7.png",
-      "published_at": "2026-12-31T07:20:00-05:00",
-      "importance": 2
     },
     {
       "id": "2138606116871217486",
