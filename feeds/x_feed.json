@@ -1,30 +1,31 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-30T21:06:57-05:00",
+  "generated_at": "2026-12-30T22:14:19-05:00",
   "source": "grok_x",
   "pulse": {
-    "headline": "Cuenca reabre su aeropuerto tras el accidente de la FAE y siguen alertas por lluvias",
-    "summary": "El aeropuerto Mariscal La Mar de Cuenca reanudó sus operaciones tras el accidente de una aeronave de la Fuerza Aérea Ecuatoriana, que dejó heridos y víctimas fatales. Ante las lluvias asociadas a El Niño, el COE Nacional dispuso evacuaciones preventivas obligatorias, mientras continúan las filas por gasolina en Quito.",
-    "quito_traffic_summary": "El COE Quito informó que ya está habilitado el carril exclusivo de la avenida de la Prensa y Gualaquiza tras retirar un árbol caído; la AMT había anunciado el cierre de dos carriles en la avenida Mariscal Sucre y Cantón Cárdenas y la apertura del carril central del Túnel Guayasamín."
+    "headline": "Defensa identifica a los militares fallecidos en Cuenca y rige salario de USD 500",
+    "summary": "El Ministerio de Defensa identificó a los dos militares de la FAE fallecidos en el accidente aéreo de Cuenca, cuyo aeropuerto ya reanudó operaciones. El COE Nacional mantiene evacuaciones preventivas por lluvias y el salario básico de USD 500 quedó oficializado desde el 1 de enero.",
+    "quito_traffic_summary": "La AMT reporta el cierre de dos carriles de la avenida Interoceánica y 24 de Mayo, en Puembo, sentido Aeropuerto-Tumbaco, por un siniestro de tránsito."
   },
   "topics": [
     {
       "id": "cuenca_avioneta_fae",
-      "title": "Aeropuerto de Cuenca reabre tras accidente mortal de aeronave de la FAE",
-      "summary": "El aeropuerto Mariscal La Mar de Cuenca reanudó sus operaciones después del accidente de una aeronave de la Fuerza Aérea Ecuatoriana, y pidió a los pasajeros consultar a sus aerolíneas sobre la reprogramación de vuelos. Defensa y la FAE reportaron heridos y víctimas fatales por el siniestro.",
-      "community_pulse": "Medios y cuentas informativas en X siguen difundiendo videos y detalles del accidente en una zona comercial de Cuenca, y varios informan ya sobre la reapertura del aeropuerto.",
-      "urgency": "urgente",
+      "title": "Defensa identifica a los dos militares fallecidos en el accidente de la FAE en Cuenca",
+      "summary": "El Ministerio de Defensa confirmó las identidades de los dos integrantes de la FAE que murieron en el accidente de la aeronave Beechcraft FAE-1141 en Cuenca; otros tres sobrevivieron. El aeropuerto Mariscal La Mar ya reanudó sus operaciones.",
+      "community_pulse": "Medios locales y cuentas informativas en X siguen difundiendo los videos del momento en que la aeronave se sale de la pista, ahora junto a la identificación de las víctimas y la reapertura del aeropuerto.",
+      "urgency": "alta",
       "category": "Sociedad",
       "city": "Cuenca",
-      "image_url": "https://pbs.twimg.com/media/Ha1R4HaXEAEfPYo.png",
+      "image_url": "https://pbs.twimg.com/media/Ha1f9r3WQAAfY19.jpg",
       "post_ids": [
+        "2138470914635247795",
+        "2138468438674694152",
+        "2138464930026098959",
         "2138455461842317457",
         "2138451435574472814",
-        "2138451270163669186",
-        "2138421239811133762",
-        "2138417352752398459"
+        "2138451270163669186"
       ],
-      "updated_at": "2026-12-30T21:01:27-05:00"
+      "updated_at": "2026-12-30T22:02:51-05:00"
     },
     {
       "id": "el_nino_costa",
@@ -40,8 +41,7 @@
         "2138451561617519057",
         "2138448876474450360",
         "2138447631617769704",
-        "2138440004678345200",
-        "2138387169458929771"
+        "2138440004678345200"
       ],
       "updated_at": "2026-12-30T21:00:02-05:00"
     },
@@ -62,18 +62,36 @@
       "updated_at": "2026-12-30T18:32:18-05:00"
     },
     {
-      "id": "caicedo_doblete",
-      "title": "Moisés Caicedo, jugador del partido tras su doblete con el Chelsea",
-      "summary": "La Premier League eligió al volante ecuatoriano como jugador del partido tras su doblete en la goleada del Chelsea ante el Ipswich Town.",
-      "community_pulse": "Aficionados y cuentas deportivas en X celebran el doblete de Caicedo y su elección como jugador del partido, y elogian especialmente su segundo gol de volea.",
+      "id": "salario_basico_500",
+      "title": "El salario básico de USD 500 rige desde el 1 de enero de 2027",
+      "summary": "El Ministerio del Trabajo oficializó en el Registro Oficial el salario básico unificado de USD 500 para 2027. El ajuste también actualiza multas de tránsito, pensiones alimenticias y otros valores atados al salario.",
+      "community_pulse": "En X, medios y usuarios calculan cuánto queda líquido tras el aporte al IESS y advierten que con el alza también suben las multas de tránsito, mientras otros discuten el aumento en clave política.",
       "urgency": "normal",
-      "category": "Deportes",
+      "category": "Economía",
       "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/Ha0_rUiXAAA8kaD.jpg",
+      "image_url": null,
       "post_ids": [
-        "2138435422116347963"
+        "2138471276578484237"
       ],
-      "updated_at": "2026-12-30T19:41:49-05:00"
+      "updated_at": "2026-12-30T22:04:17-05:00"
+    },
+    {
+      "id": "quito_movilidad",
+      "title": "Cierre parcial en la Interoceánica en Puembo por un siniestro de tránsito",
+      "summary": "La AMT informó el cierre de dos carriles de la avenida Interoceánica y 24 de Mayo, en Puembo, sentido Aeropuerto-Tumbaco, por un siniestro de tránsito. Más temprano se atendieron un árbol caído en la avenida de la Prensa y un siniestro en la Mariscal Sucre.",
+      "community_pulse": "Varios usuarios escribieron a la AMT para quejarse por el cierre anticipado del sistema de pagos y por los cobros de vehículos retenidos, y otros reportaron obstrucciones en algunas vías.",
+      "urgency": "normal",
+      "category": "Movilidad",
+      "city": "Quito",
+      "image_url": "https://pbs.twimg.com/media/Ha1amRFXcAA6CQz.jpg",
+      "post_ids": [
+        "2138465015867003136",
+        "2138428909377016098",
+        "2138403092597211549",
+        "2138380019760259571",
+        "2138381418862346275"
+      ],
+      "updated_at": "2026-12-30T21:39:25-05:00"
     },
     {
       "id": "guayaquil_gasolineras_anio_nuevo",
@@ -88,26 +106,111 @@
         "2138434373179326567"
       ],
       "updated_at": "2026-12-30T19:37:39-05:00"
-    },
-    {
-      "id": "quito_movilidad",
-      "title": "Quito habilita el carril de la avenida de la Prensa tras retirar un árbol",
-      "summary": "El COE Quito informó que concluyó la atención por la caída de un árbol en la avenida de la Prensa y Gualaquiza y que el carril exclusivo está habilitado. Antes, la AMT informó el cierre de dos carriles de la avenida Mariscal Sucre por un siniestro y la apertura del carril central del Túnel Guayasamín.",
-      "community_pulse": "Varios usuarios escribieron a la AMT para quejarse por el cierre anticipado del sistema de pagos y por los cobros de vehículos retenidos, y otros reportaron obstrucciones en algunas vías.",
-      "urgency": "normal",
-      "category": "Movilidad",
-      "city": "Quito",
-      "image_url": "https://pbs.twimg.com/media/Ha05v9QXIAA3OG3.jpg",
-      "post_ids": [
-        "2138428909377016098",
-        "2138403092597211549",
-        "2138380019760259571",
-        "2138381418862346275"
-      ],
-      "updated_at": "2026-12-30T19:15:56-05:00"
     }
   ],
   "posts": [
+    {
+      "id": "2138471276578484237",
+      "kind": "trending",
+      "author_name": "Teleamazonas",
+      "author_handle": "@teleamazonasec",
+      "verified_official": true,
+      "text": "El Ministerio del Trabajo oficializó el salario básico de USD 500 desde el 1 de enero. Lee más: https://t.co/e4eLC8vv14 https://t.co/7pBJwuRp4u",
+      "category": "Economía",
+      "city": null,
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/teleamazonasec/status/2138471276578484237",
+      "image_url": null,
+      "published_at": "2026-12-30T22:04:17-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2138470914635247795",
+      "kind": "breaking",
+      "author_name": "Primicias",
+      "author_handle": "@Primicias",
+      "verified_official": true,
+      "text": "El Ministerio de Defensa confirmó las identidades de los dos militares que fallecieron en el accidente ocurrido en Cuenca. Otros tres sobrevivieron. https://t.co/rwpiBPISGr https://t.co/S6ad80Ozia",
+      "category": "Seguridad",
+      "city": "Cuenca",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Primicias/status/2138470914635247795",
+      "image_url": "https://pbs.twimg.com/media/Ha1f9r3WQAAfY19.jpg",
+      "published_at": "2026-12-30T22:02:51-05:00",
+      "importance": 4
+    },
+    {
+      "id": "2138468438674694152",
+      "kind": "breaking",
+      "author_name": "El Universo",
+      "author_handle": "@eluniversocom",
+      "verified_official": true,
+      "text": "Accidente aéreo en #Cuenca: Ministerio de Defensa identifica a los militares fallecidos y expresa sus condolencias https://t.co/9PrUN8CSfW https://t.co/YOldRMNa8K",
+      "category": "Seguridad",
+      "city": "Cuenca",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/eluniversocom/status/2138468438674694152",
+      "image_url": "https://pbs.twimg.com/media/Ha1dtjJXQAA9lTm.jpg",
+      "published_at": "2026-12-30T21:53:01-05:00",
+      "importance": 4
+    },
+    {
+      "id": "2138465015867003136",
+      "kind": "quito_traffic",
+      "author_name": "AMTQuito",
+      "author_handle": "@AMT_Quito",
+      "verified_official": true,
+      "text": "🚨 #CierreVialQuito | Por siniestro de tránsito.\n\n📍 Sector: Puembo           \n🛣️ Dirección: av. Interoceánica  y 24 de Mayo \n🚧 Cierre: dos carriles sobre la av. Interoceánica \n↔️ Sentido: Aeropuerto-Tumbaco\n\n⚠️ Conduce con precaución https://t.co/SpzB3wpnOQ",
+      "category": "Movilidad",
+      "city": "Quito",
+      "corridor": "Av. Interoceánica y 24 de Mayo (Puembo)",
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/AMT_Quito/status/2138465015867003136",
+      "image_url": "https://pbs.twimg.com/media/Ha1amRFXcAA6CQz.jpg",
+      "published_at": "2026-12-30T21:39:25-05:00",
+      "importance": 4
+    },
+    {
+      "id": "2138464930026098959",
+      "kind": "breaking",
+      "author_name": "Diario Expreso",
+      "author_handle": "@Expresoec",
+      "verified_official": true,
+      "text": "Dos integrantes de la Fuerza Aérea Ecuatoriana (FAE) fallecieron en el accidente de la aeronave Beechcraft FAE-1141, ocurrido en la tarde del miércoles 30 de diciembre, en Cuenca. Las víctimas fueron identificadas como Paul Morejón Hidalgo y Omar Cando, piloto y técnico de https://t.co/kwmCW2IqoD",
+      "category": "Seguridad",
+      "city": "Cuenca",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Expresoec/status/2138464930026098959",
+      "image_url": "https://pbs.twimg.com/media/Ha1agV0XMAEvsja.jpg",
+      "published_at": "2026-12-30T21:39:04-05:00",
+      "importance": 4
+    },
+    {
+      "id": "2138456681302356245",
+      "kind": "breaking",
+      "author_name": "Teleamazonas",
+      "author_handle": "@teleamazonasec",
+      "verified_official": true,
+      "text": "⚠️ Arcsa clausuró una planta de cereales en Cuenca tras hallar polvo, óxido y cartón reciclado. Lee más: https://t.co/b2ZIMIIp1g https://t.co/4VWW0XLKap",
+      "category": "Sociedad",
+      "city": "Cuenca",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/teleamazonasec/status/2138456681302356245",
+      "image_url": "https://pbs.twimg.com/media/Ha1TBJaX0AAqKTw.jpg",
+      "published_at": "2026-12-30T21:06:18-05:00",
+      "importance": 3
+    },
     {
       "id": "2138455461842317457",
       "kind": "breaking",
@@ -130,7 +233,7 @@
       "kind": "breaking",
       "author_name": "Ecuavisa Noticias",
       "author_handle": "@EcuavisaInforma",
-      "verified_official": true,
+      "verified_official": false,
       "text": "https://t.co/jaxnw2EDS3 | 🌧️ Un total de 157 172 personas deberán ser evacuadas de forma preventiva de zonas identificadas como de riesgo por las lluvias asociadas al fenómeno de El Niño en Ecuador. https://t.co/fKP23eW4ny",
       "category": "Sociedad",
       "city": "Nacional",
@@ -245,40 +348,6 @@
       "importance": 3
     },
     {
-      "id": "2138443030075977944",
-      "kind": "breaking",
-      "author_name": "El Universo",
-      "author_handle": "@eluniversocom",
-      "verified_official": true,
-      "text": "Incendios forestales en Pelileo y Píllaro consumen 20 hectáreas de vegetación https://t.co/zOBUy4pO7w https://t.co/K858shLbi4",
-      "category": "Sociedad",
-      "city": null,
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/eluniversocom/status/2138443030075977944",
-      "image_url": "https://pbs.twimg.com/media/Ha1GmlMWwAAN6v5.jpg",
-      "published_at": "2026-12-30T20:12:03-05:00",
-      "importance": 2
-    },
-    {
-      "id": "2138442424368148578",
-      "kind": "breaking",
-      "author_name": "El Universo",
-      "author_handle": "@eluniversocom",
-      "verified_official": true,
-      "text": "Dictan prisión preventiva a dos personas por presunto tráfico de 457,5 kilos de cocaína incautados en Posorja https://t.co/r3wCQwbQuo https://t.co/eulboIktKz",
-      "category": "Seguridad",
-      "city": "Guayaquil",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/eluniversocom/status/2138442424368148578",
-      "image_url": "https://pbs.twimg.com/media/Ha1GDWwWAAA2i1q.jpg",
-      "published_at": "2026-12-30T20:09:38-05:00",
-      "importance": 3
-    },
-    {
       "id": "2138440004678345200",
       "kind": "breaking",
       "author_name": "EcuadorTV",
@@ -311,23 +380,6 @@
       "image_url": "https://pbs.twimg.com/media/Ha0_rUiXAAA8kaD.jpg",
       "published_at": "2026-12-30T19:41:49-05:00",
       "importance": 3
-    },
-    {
-      "id": "2138434708107071924",
-      "kind": "breaking",
-      "author_name": "ECU 911",
-      "author_handle": "@ECU911_",
-      "verified_official": true,
-      "text": "La vía principal de acceso a Cumandá, en Chimborazo, permanece totalmente cerrada debido a un deslizamiento de tierra en el sector La Soberana.\n\nDesde el ECU 911 se coordinó la movilización de recursos para los trabajos de limpieza y control vehicular.\n\nSe recomienda tomar las rutas alternas Riobamba–Zhud–El Triunfo o Riobamba–Guaranda–Babahoyo.",
-      "category": "Movilidad",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/ECU911_/status/2138434708107071924",
-      "image_url": null,
-      "published_at": "2026-12-30T19:38:59-05:00",
-      "importance": 4
     },
     {
       "id": "2138434373179326567",
@@ -364,23 +416,6 @@
       "importance": 2
     },
     {
-      "id": "2138421239811133762",
-      "kind": "breaking",
-      "author_name": "El Universo",
-      "author_handle": "@eluniversocom",
-      "verified_official": true,
-      "text": "Aviación Civil señala que cinco personas estaban en avión de la FAE accidentado en #Cuenca https://t.co/Ct744DY4UF https://t.co/RsVqP2uhd2",
-      "category": "Sociedad",
-      "city": "Cuenca",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/eluniversocom/status/2138421239811133762",
-      "image_url": "https://pbs.twimg.com/media/Ha0yyO6WgAA2wd_.jpg",
-      "published_at": "2026-12-30T18:45:28-05:00",
-      "importance": 5
-    },
-    {
       "id": "2138417929079112008",
       "kind": "trending",
       "author_name": "Teleamazonas",
@@ -396,23 +431,6 @@
       "image_url": "https://pbs.twimg.com/media/Ha0vxXDWYAEiP8U.jpg",
       "published_at": "2026-12-30T18:32:18-05:00",
       "importance": 3
-    },
-    {
-      "id": "2138417352752398459",
-      "kind": "breaking",
-      "author_name": "Diario Expreso",
-      "author_handle": "@Expresoec",
-      "verified_official": true,
-      "text": "El Ministerio de Defensa informó, antes de las 18:00, que el accidente de una avioneta de la Fuerza Aérea Ecuatoriana (FAE) dejó personas heridas y víctimas fatales. Hasta el momento hay cuatro heridos trasladados a casas de salud y dos personas que aún no han sido rescatadas. Defensa no precisó el número de afectados y pidió a la ciudadanía mantenerse informada a través de los canales oficiales.\n\nPor su parte, el ministro de Infraestructura, Roberto Luque, señaló que los vuelos deberán ser reprogramados una vez que se reabra el aeropuerto Mariscal La Mar, en Cuenca, que permanece cerrado tras el accidente.",
-      "category": "Sociedad",
-      "city": "Cuenca",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/Expresoec/status/2138417352752398459",
-      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138417103958896640/img/ZXFSJy449myWngH4.jpg",
-      "published_at": "2026-12-30T18:30:01-05:00",
-      "importance": 5
     },
     {
       "id": "2138403092597211549",
@@ -447,23 +465,6 @@
       "image_url": "https://pbs.twimg.com/media/Ha0hvagWkAE0tXV.jpg",
       "published_at": "2026-12-30T17:31:00-05:00",
       "importance": 4
-    },
-    {
-      "id": "2138387169458929771",
-      "kind": "breaking",
-      "author_name": "La Hora Ecuador",
-      "author_handle": "@lahoraecuador",
-      "verified_official": true,
-      "text": "🌧️ Siete comunidades de Babahoyo permanecen incomunicadas por las inundaciones. Sus habitantes solicitan la intervención de las autoridades para recuperar las vías de acceso. Más detalles 👉🏻 https://t.co/QIWoUnFpy9 https://t.co/SRqg10UZg6",
-      "category": "Sociedad",
-      "city": null,
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/lahoraecuador/status/2138387169458929771",
-      "image_url": null,
-      "published_at": "2026-12-30T16:30:05-05:00",
-      "importance": 3
     },
     {
       "id": "2138381418862346275",
