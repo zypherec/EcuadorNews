@@ -1,30 +1,65 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-31T12:09:37-05:00",
+  "generated_at": "2026-12-31T13:14:39-05:00",
   "source": "grok_x",
   "pulse": {
-    "headline": "Escasez de gasolina, lluvias fuertes y Año Viejo marcan el último día de 2026",
-    "summary": "La falta de gasolina Extra y diésel afecta a nueve provincias por los daños en la Refinería de Esmeraldas, mientras el Inamhi prevé lluvias fuertes en la Costa y el sur de Quito. La FAE investiga el accidente aéreo de Cuenca y el Registro Civil reanudó varios trámites.",
+    "headline": "Emergencia en Manabí por El Niño y falta de gasolina marcan el cierre de 2026",
+    "summary": "Manabí fue declarada en emergencia provincial por las inundaciones de El Niño y hay evacuaciones preventivas en 65 sectores de 12 provincias. La falta de gasolina Extra persiste en Quito y otras ciudades, mientras el Registro Civil retoma gran parte de sus trámites tras el ciberataque.",
     "quito_traffic_summary": "La AMT mantiene cerrada la av. Amazonas entre la Patria y la Colón hasta las 18:00 por el Festival de Años Viejos, un cierre de carril en la av. Pichincha (Playón de la Marín) y un cierre por vehículo averiado en Guayanay Ñan y Rumichaca."
   },
   "topics": [
     {
-      "id": "lluvias_fin_de_anio",
-      "title": "Inamhi alerta lluvias fuertes en la Costa y la Sierra para fin de año",
-      "summary": "El Inamhi prevé lluvias fuertes este 31 de diciembre en la Costa y en la tarde en la Sierra, incluido el sur de Quito y varios cantones de Pichincha. En Los Ríos, el aumento del caudal del río Quevedo preocupa a las comunidades y las lluvias en La Maná afectan el agua potable en Quevedo.",
-      "community_pulse": "Municipios como Samborondón y cuentas regionales replican la alerta roja del Inamhi para Guayas y la Costa, y varias radios difunden imágenes de la inundación en Bucay.",
-      "urgency": "alta",
+      "id": "el_nino_emergencia",
+      "title": "Manabí declara emergencia provincial por El Niño; evacuaciones en 12 provincias",
+      "summary": "El COE Provincial declaró este 31 de diciembre la emergencia en toda Manabí por las lluvias, inundaciones y desbordamientos de El Niño, y el COE Nacional implementó nuevas medidas. Datos oficiales señalan 65 sectores críticos de 42 cantones en 12 provincias con evacuación preventiva obligatoria, mientras el Inamhi prevé lluvias fuertes en la Costa y la Sierra.",
+      "community_pulse": "Cuentas oficiales como @EcuadorMAE y @DefensaEc difunden la declaratoria y la entrega de ayuda humanitaria a familias afectadas en Manabí y Los Ríos, y medios locales replican el despliegue de maquinaria en frentes de riesgo.",
+      "urgency": "urgente",
       "category": "Sociedad",
       "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/Ha4f3GnX0AAh3nN.jpg",
+      "image_url": "https://pbs.twimg.com/media/Ha4t4VEX0AARBf4.jpg",
       "post_ids": [
+        "2138696957115691512",
+        "2138697326101217748",
+        "2138684162668183961",
         "2138660128291209418",
-        "2138656478462435661",
-        "2138676357542330395",
-        "2138681914622099849",
-        "2138677814006026278"
+        "2138676357542330395"
       ],
-      "updated_at": "2026-12-31T12:01:17-05:00"
+      "updated_at": "2026-12-31T13:02:32-05:00"
+    },
+    {
+      "id": "registro_civil_reanuda",
+      "title": "Registro Civil reanuda trámites; cédulas y pasaportes siguen suspendidos",
+      "summary": "El Registro Civil retomó este 31 de diciembre gran parte de sus trámites presenciales y virtuales tras el ataque cibernético del 26 de diciembre, aunque la emisión de cédulas y pasaportes sigue suspendida. La Superintendencia de Protección de Datos Personales se pronunció sobre el ataque digital.",
+      "community_pulse": "Medios y cuentas informativas difunden la lista de trámites que vuelven, como matrimonios e inscripciones, y algunos usuarios piden aclarar si hubo filtración de datos.",
+      "urgency": "alta",
+      "category": "Servicios",
+      "city": "Nacional",
+      "image_url": "https://pbs.twimg.com/media/Ha4qAEjXMAA2SEM.jpg",
+      "post_ids": [
+        "2138652987912306738",
+        "2138645957038207341",
+        "2138689251612991699",
+        "2138693061660004484"
+      ],
+      "updated_at": "2026-12-31T12:45:35-05:00"
+    },
+    {
+      "id": "escasez_combustible",
+      "title": "Falta de gasolina Extra y diésel se extiende a nueve provincias",
+      "summary": "La falta de gasolina Extra y diésel se registra en nueve provincias, con largas filas y cierres temporales de gasolineras, y persiste en Quito, donde la AMT gestiona el tránsito alrededor de estaciones de servicio. El gremio de distribuidores Camddepe afirma que el problema no comenzó en diciembre.",
+      "community_pulse": "Usuarios publican fotos y quejas por las largas filas en gasolineras, y cuentas informativas atribuyen la escasez a la paralización de la Refinería de Esmeraldas por las lluvias.",
+      "urgency": "alta",
+      "category": "Economía",
+      "city": "Nacional",
+      "image_url": "https://pbs.twimg.com/media/Ha4jLIzW8AADaHg.jpg",
+      "post_ids": [
+        "2138655338983301335",
+        "2138661513262940383",
+        "2138620113305653618",
+        "2138673883012030569",
+        "2138685552081645650"
+      ],
+      "updated_at": "2026-12-31T12:15:45-05:00"
     },
     {
       "id": "quito_movilidad_anio_viejo",
@@ -37,45 +72,11 @@
       "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138680967107690496/img/RUvizj6_P078ms_j.jpg",
       "post_ids": [
         "2138588221579952377",
-        "2138602903661117581",
         "2138627551731859724",
         "2138676853183320102",
         "2138681257613488619"
       ],
       "updated_at": "2026-12-31T11:58:41-05:00"
-    },
-    {
-      "id": "escasez_combustible",
-      "title": "Falta de gasolina Extra y diésel se extiende a nueve provincias",
-      "summary": "La falta de gasolina Extra y diésel se registra en nueve provincias, con largas filas y cierres temporales de gasolineras, y persiste en Quito, donde la AMT gestiona el tránsito alrededor de estaciones de servicio. El gremio de distribuidores Camddepe afirma que el problema no comenzó en diciembre.",
-      "community_pulse": "Usuarios publican fotos y quejas por las largas filas en gasolineras, y cuentas informativas atribuyen la escasez a la paralización de la Refinería de Esmeraldas por las lluvias.",
-      "urgency": "alta",
-      "category": "Economía",
-      "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/Ha4YjfuXAAAlbrB.jpg",
-      "post_ids": [
-        "2138655338983301335",
-        "2138661513262940383",
-        "2138620113305653618",
-        "2138673883012030569"
-      ],
-      "updated_at": "2026-12-31T11:29:23-05:00"
-    },
-    {
-      "id": "registro_civil_reanuda",
-      "title": "Registro Civil reanuda trámites; cédulas y pasaportes siguen suspendidos",
-      "summary": "El Registro Civil reanudó este 31 de diciembre varios servicios en sus agencias del país tras el ataque cibernético del 26 de diciembre. La emisión de cédulas y pasaportes sigue suspendida en Ecuador y en los consulados, bajo declaratoria de emergencia.",
-      "community_pulse": "Medios y cuentas informativas difunden la lista de trámites que vuelven, como matrimonios e inscripciones, y algunos usuarios piden aclarar si hubo filtración de datos.",
-      "urgency": "alta",
-      "category": "Servicios",
-      "city": "Nacional",
-      "image_url": null,
-      "post_ids": [
-        "2138652987912306738",
-        "2138650971781607559",
-        "2138645957038207341"
-      ],
-      "updated_at": "2026-12-31T10:06:21-05:00"
     },
     {
       "id": "cuenca_avioneta_fae",
@@ -88,7 +89,6 @@
       "image_url": "https://pbs.twimg.com/media/Ha3_8dxXgAEVA0T.jpg",
       "post_ids": [
         "2138632572808712691",
-        "2138635260799647875",
         "2138646841038168181"
       ],
       "updated_at": "2026-12-31T09:41:55-05:00"
@@ -112,21 +112,123 @@
   ],
   "posts": [
     {
-      "id": "2138681914622099849",
+      "id": "2138698286714544532",
       "kind": "breaking",
-      "author_name": "La Hora Ecuador",
-      "author_handle": "@lahoraecuador",
+      "author_name": "ECU 911",
+      "author_handle": "@ECU911_",
       "verified_official": true,
-      "text": "💧 Las intensas lluvias en La Maná afectan el abastecimiento de agua potable en Quevedo. La empresa municipal desplegó tanqueros para atender a los sectores afectados. Más detalles  👉🏻 https://t.co/Zh1p1y5DSX https://t.co/Guu04X3Rqa",
+      "text": "El ECU 911 coordina con el Cuerpo de Bomberos de Guayaquil la atención de un incendio estructural registrado en la calle 13 y Capitán Nájera. https://t.co/wqcxCaCheV",
+      "category": "Seguridad",
+      "city": "Guayaquil",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/ECU911_/status/2138698286714544532",
+      "image_url": null,
+      "published_at": "2026-12-31T13:06:21-05:00",
+      "importance": 4
+    },
+    {
+      "id": "2138697326101217748",
+      "kind": "breaking",
+      "author_name": "El Comercio",
+      "author_handle": "@elcomerciocom",
+      "verified_official": true,
+      "text": "🚨 ⟫ https://t.co/n494Y4LDTI | El COE Nacional implementó nuevas medidas en Manabí tras las afectaciones por El Niño https://t.co/VfeqoZhKKc",
+      "category": "Sociedad",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/elcomerciocom/status/2138697326101217748",
+      "image_url": "https://pbs.twimg.com/media/Ha4t4VEX0AARBf4.jpg",
+      "published_at": "2026-12-31T13:02:32-05:00",
+      "importance": 4
+    },
+    {
+      "id": "2138696957115691512",
+      "kind": "breaking",
+      "author_name": "Diario Expreso",
+      "author_handle": "@Expresoec",
+      "verified_official": true,
+      "text": "⛈️🛘 MANABÍ DECLARA LA EMERGENCIA PROVINCIAL POR LOS ESTRAGOS DE EL NIÑO\n\nLa magnitud de las afectaciones provocadas por las intensas lluvias, inundaciones y desbordamientos llevó al Comité de Operaciones de Emergencia (COE) Provincial a declarar hoy, 31 de diciembre, la https://t.co/PGA36s3qdi",
+      "category": "Sociedad",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Expresoec/status/2138696957115691512",
+      "image_url": null,
+      "published_at": "2026-12-31T13:01:04-05:00",
+      "importance": 5
+    },
+    {
+      "id": "2138693061660004484",
+      "kind": "breaking",
+      "author_name": "El Comercio",
+      "author_handle": "@elcomerciocom",
+      "verified_official": true,
+      "text": "👉 ⟫ https://t.co/w8Yuu3JxJf | La Superintendencia de Protección de Datos Personales se pronunció sobre el ataque digital al Registro Civil https://t.co/vZi8QgGmmj",
       "category": "Servicios",
       "city": "Nacional",
       "corridor": null,
       "lat": null,
       "lon": null,
-      "url": "https://x.com/lahoraecuador/status/2138681914622099849",
-      "image_url": "https://pbs.twimg.com/media/Ha4f3GnX0AAh3nN.jpg",
-      "published_at": "2026-12-31T12:01:17-05:00",
+      "url": "https://x.com/elcomerciocom/status/2138693061660004484",
+      "image_url": "https://pbs.twimg.com/media/Ha4qAEjXMAA2SEM.jpg",
+      "published_at": "2026-12-31T12:45:35-05:00",
       "importance": 3
+    },
+    {
+      "id": "2138689251612991699",
+      "kind": "breaking",
+      "author_name": "El Universo",
+      "author_handle": "@eluniversocom",
+      "verified_official": true,
+      "text": "#ATENCIÓN | Desde este jueves 31 de diciembre, las agencias del Registro Civil retoman gran parte de sus trámites presenciales y virtuales https://t.co/mwJCHE9JoS https://t.co/oyCZMqTE5Q",
+      "category": "Servicios",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/eluniversocom/status/2138689251612991699",
+      "image_url": "https://pbs.twimg.com/media/Ha4mikrWUAAiIKI.jpg",
+      "published_at": "2026-12-31T12:30:27-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2138685552081645650",
+      "kind": "breaking",
+      "author_name": "El Comercio",
+      "author_handle": "@elcomerciocom",
+      "verified_official": true,
+      "text": "⛽ ⟫ https://t.co/kkCjAsmrLK | Las dificultades para conseguir gasolina Extra persisten en algunas estaciones de servicio de Quito y otras ciudades https://t.co/aSv4crAuTP",
+      "category": "Economía",
+      "city": "Quito",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/elcomerciocom/status/2138685552081645650",
+      "image_url": "https://pbs.twimg.com/media/Ha4jLIzW8AADaHg.jpg",
+      "published_at": "2026-12-31T12:15:45-05:00",
+      "importance": 4
+    },
+    {
+      "id": "2138684162668183961",
+      "kind": "breaking",
+      "author_name": "Primicias",
+      "author_handle": "@Primicias",
+      "verified_official": true,
+      "text": "En 65 sectores críticos de 42 cantones y 12 provincias se debe realizar una evacuación preventiva y obligatoria. En el listado de zonas en riesgo a evacuar Guayaquil y Loja lideran con seis sectores expuestos por cantón, según base de datos oficial. https://t.co/U7Zbffji1t https://t.co/Krmq0bAzJU",
+      "category": "Seguridad",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Primicias/status/2138684162668183961",
+      "image_url": "https://pbs.twimg.com/media/Ha4h6ZSWIAE4QPj.jpg",
+      "published_at": "2026-12-31T12:10:13-05:00",
+      "importance": 4
     },
     {
       "id": "2138681257613488619",
@@ -134,7 +236,7 @@
       "author_name": "AMTQuito",
       "author_handle": "@AMT_Quito",
       "verified_official": true,
-      "text": "🚨 #AMTInforma | \n🍺 La noche del 30 de diciembre, 21 personas fueron detenidas por conducir bajo los efectos del alcohol.\n\n👮🏻 En Fin de Año y durante el feriado, los operativos continuarán para proteger la vida en las vías.\n\n💙 Celebra con responsabilidad. Si bebes, no https://t.co/el7S1OKpSz",
+      "text": "🚨 #AMTInforma | \n🍺 La noche del 30 de diciembre, 21 personas fueron detenidas por conducir bajo los efectos del alcohol.\n\n👮🏻 En Fin de Año y durante el feriado, los operativos continuarán para proteger la vida en las vías.\n\n💙 Celebra con responsabilidad. Si bebes, no conduzcas.",
       "category": "Movilidad",
       "city": "Quito",
       "corridor": null,
@@ -161,23 +263,6 @@
       "image_url": null,
       "published_at": "2026-12-31T11:50:13-05:00",
       "importance": 4
-    },
-    {
-      "id": "2138677814006026278",
-      "kind": "breaking",
-      "author_name": "La Hora Ecuador",
-      "author_handle": "@lahoraecuador",
-      "verified_official": true,
-      "text": "👉🏻 https://t.co/kx7C7mwFMU 🌧️ El incremento del caudal del río Quevedo genera preocupación entre los habitantes de las comunidades ubicadas aguas abajo ante el riesgo de nuevas inundaciones. https://t.co/Gt4L6XjV0m",
-      "category": "Sociedad",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/lahoraecuador/status/2138677814006026278",
-      "image_url": "https://pbs.twimg.com/media/Ha4W69LWEAESpxv.jpg",
-      "published_at": "2026-12-31T11:45:00-05:00",
-      "importance": 3
     },
     {
       "id": "2138676853183320102",
@@ -282,23 +367,6 @@
       "importance": 3
     },
     {
-      "id": "2138656478462435661",
-      "kind": "breaking",
-      "author_name": "Primicias",
-      "author_handle": "@Primicias",
-      "verified_official": true,
-      "text": "Esmeraldas, Santo Domingo, Los Ríos, Guayas y El Oro figuran entre las provincias donde se esperan lluvias durante los primeros días de enero de 2027. \nhttps://t.co/jIyrQQgbv7 https://t.co/x9zsx2ixUv",
-      "category": "Sociedad",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/Primicias/status/2138656478462435661",
-      "image_url": "https://pbs.twimg.com/media/Ha4Iu8jWEAEJ3S4.jpg",
-      "published_at": "2026-12-31T10:20:13-05:00",
-      "importance": 3
-    },
-    {
       "id": "2138655338983301335",
       "kind": "breaking",
       "author_name": "La Hora Ecuador",
@@ -333,23 +401,6 @@
       "importance": 4
     },
     {
-      "id": "2138650971781607559",
-      "kind": "breaking",
-      "author_name": "El Comercio",
-      "author_handle": "@elcomerciocom",
-      "verified_official": true,
-      "text": "⟫ https://t.co/cLGDigWAEU | El Registro Civil de Ecuador emitió un nuevo comunicado sobre el hackeo del 26 de diciembre https://t.co/FGOrdejQD9",
-      "category": "Servicios",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/elcomerciocom/status/2138650971781607559",
-      "image_url": null,
-      "published_at": "2026-12-31T09:58:20-05:00",
-      "importance": 3
-    },
-    {
       "id": "2138646841038168181",
       "kind": "breaking",
       "author_name": "La Hora Ecuador",
@@ -382,40 +433,6 @@
       "image_url": null,
       "published_at": "2026-12-31T09:38:24-05:00",
       "importance": 4
-    },
-    {
-      "id": "2138637575866769636",
-      "kind": "breaking",
-      "author_name": "El Universo",
-      "author_handle": "@eluniversocom",
-      "verified_official": true,
-      "text": "Ejército aprehende a presunto integrante de Los Lobos durante operativo contra el microtráfico en #Quito https://t.co/W1YWRicfX8 https://t.co/ilehli1bff",
-      "category": "Seguridad",
-      "city": "Quito",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/eluniversocom/status/2138637575866769636",
-      "image_url": "https://pbs.twimg.com/media/Ha33ioyXMAAjPnk.jpg",
-      "published_at": "2026-12-31T09:05:06-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2138635260799647875",
-      "kind": "breaking",
-      "author_name": "El Universo",
-      "author_handle": "@eluniversocom",
-      "verified_official": true,
-      "text": "Persisten los cierres viales en #Cuenca tras el accidente de un avión de la Fuerza Aérea Ecuatoriana https://t.co/2ulAybApxM https://t.co/8dzoMf3rfc",
-      "category": "Seguridad",
-      "city": "Cuenca",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/eluniversocom/status/2138635260799647875",
-      "image_url": "https://pbs.twimg.com/media/Ha31b9ZXAAAnReV.jpg",
-      "published_at": "2026-12-31T08:55:54-05:00",
-      "importance": 3
     },
     {
       "id": "2138632572808712691",
@@ -500,23 +517,6 @@
       "url": "https://x.com/MrOFFSIDER/status/2138606116871217486",
       "image_url": "https://pbs.twimg.com/media/Ha1xicqXgAAGEV6.png",
       "published_at": "2026-12-31T07:00:06-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2138602903661117581",
-      "kind": "quito_traffic",
-      "author_name": "Teleamazonas",
-      "author_handle": "@teleamazonasec",
-      "verified_official": true,
-      "text": "🚧 #Quito cierra la avenida Amazonas de 12:00 a 18:00 por #AñoViejo. Revisa el enlace: https://t.co/yWIrLCaBZd https://t.co/UJNar551s8",
-      "category": "Movilidad",
-      "city": "Quito",
-      "corridor": "Av. Amazonas",
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/teleamazonasec/status/2138602903661117581",
-      "image_url": null,
-      "published_at": "2026-12-31T06:47:20-05:00",
       "importance": 3
     },
     {
