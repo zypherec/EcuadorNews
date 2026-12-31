@@ -1,13 +1,33 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-30T22:14:19-05:00",
+  "generated_at": "2026-12-30T23:06:42-05:00",
   "source": "grok_x",
   "pulse": {
     "headline": "Defensa identifica a los militares fallecidos en Cuenca y rige salario de USD 500",
-    "summary": "El Ministerio de Defensa identificó a los dos militares de la FAE fallecidos en el accidente aéreo de Cuenca, cuyo aeropuerto ya reanudó operaciones. El COE Nacional mantiene evacuaciones preventivas por lluvias y el salario básico de USD 500 quedó oficializado desde el 1 de enero.",
+    "summary": "El Ministerio de Defensa identificó a los dos militares de la FAE fallecidos en el accidente aéreo de Cuenca, cuyo aeropuerto ya reanudó operaciones. Las lluvias provocan inundaciones en Bucay y alerta roja en la Costa y la Sierra, mientras el salario básico de USD 500 quedó oficializado desde el 1 de enero.",
     "quito_traffic_summary": "La AMT reporta el cierre de dos carriles de la avenida Interoceánica y 24 de Mayo, en Puembo, sentido Aeropuerto-Tumbaco, por un siniestro de tránsito."
   },
   "topics": [
+    {
+      "id": "el_nino_costa",
+      "title": "COE Nacional ordena evacuaciones preventivas por riesgo de lluvias",
+      "summary": "El COE Nacional dispuso evacuaciones preventivas obligatorias en zonas de riesgo por las lluvias, y el Inamhi mantiene alerta roja por lluvias fuertes en provincias de la Costa y la Sierra para el 31 de diciembre. En Bucay, Guayas, el ECU 911 coordinó la atención de inundaciones por el desbordamiento del río Chimbo, sin heridos reportados.",
+      "community_pulse": "Medios y cuentas informativas en X difunden los daños causados por las lluvias en Ecuador y las medidas de asistencia y evacuación, mientras una respuesta a Teleamazonas cuestiona la seguridad de las viviendas durante las evacuaciones.",
+      "urgency": "alta",
+      "category": "Sociedad",
+      "city": "Nacional",
+      "image_url": "https://pbs.twimg.com/media/Ha1OXLAWMAAA8tl.jpg",
+      "post_ids": [
+        "2138482635752251795",
+        "2138480302179688722",
+        "2138455107192910179",
+        "2138451561617519057",
+        "2138448876474450360",
+        "2138447631617769704",
+        "2138440004678345200"
+      ],
+      "updated_at": "2026-12-30T22:49:26-05:00"
+    },
     {
       "id": "cuenca_avioneta_fae",
       "title": "Defensa identifica a los dos militares fallecidos en el accidente de la FAE en Cuenca",
@@ -16,8 +36,9 @@
       "urgency": "alta",
       "category": "Sociedad",
       "city": "Cuenca",
-      "image_url": "https://pbs.twimg.com/media/Ha1f9r3WQAAfY19.jpg",
+      "image_url": "https://pbs.twimg.com/media/Ha1mklPWoAAPHm2.jpg",
       "post_ids": [
+        "2138478183104090590",
         "2138470914635247795",
         "2138468438674694152",
         "2138464930026098959",
@@ -25,25 +46,7 @@
         "2138451435574472814",
         "2138451270163669186"
       ],
-      "updated_at": "2026-12-30T22:02:51-05:00"
-    },
-    {
-      "id": "el_nino_costa",
-      "title": "COE Nacional ordena evacuaciones preventivas por riesgo de lluvias",
-      "summary": "El COE Nacional dispuso que los municipios evacúen de forma preventiva y temporal a la población expuesta a inundaciones y deslizamientos; Ecuavisa Noticias informa que 157.172 personas deberán ser evacuadas. El pronóstico prevé lluvias fuertes en sectores de doce provincias este jueves 31 de diciembre.",
-      "community_pulse": "Medios y cuentas informativas en X difunden los daños causados por las lluvias en Ecuador y las medidas de asistencia y evacuación, mientras una respuesta a Teleamazonas cuestiona la seguridad de las viviendas durante las evacuaciones.",
-      "urgency": "alta",
-      "category": "Sociedad",
-      "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/Ha1OXLAWMAAA8tl.jpg",
-      "post_ids": [
-        "2138455107192910179",
-        "2138451561617519057",
-        "2138448876474450360",
-        "2138447631617769704",
-        "2138440004678345200"
-      ],
-      "updated_at": "2026-12-30T21:00:02-05:00"
+      "updated_at": "2026-12-30T22:31:44-05:00"
     },
     {
       "id": "gasolina_quito",
@@ -56,8 +59,7 @@
       "image_url": "https://pbs.twimg.com/media/Ha0vxXDWYAEiP8U.jpg",
       "post_ids": [
         "2138417929079112008",
-        "2138402502856810825",
-        "2138380470526083173"
+        "2138402502856810825"
       ],
       "updated_at": "2026-12-30T18:32:18-05:00"
     },
@@ -69,7 +71,7 @@
       "urgency": "normal",
       "category": "Economía",
       "city": "Nacional",
-      "image_url": null,
+      "image_url": "https://pbs.twimg.com/media/Ha1gSoAXEAASkzR.jpg",
       "post_ids": [
         "2138471276578484237"
       ],
@@ -78,7 +80,7 @@
     {
       "id": "quito_movilidad",
       "title": "Cierre parcial en la Interoceánica en Puembo por un siniestro de tránsito",
-      "summary": "La AMT informó el cierre de dos carriles de la avenida Interoceánica y 24 de Mayo, en Puembo, sentido Aeropuerto-Tumbaco, por un siniestro de tránsito. Más temprano se atendieron un árbol caído en la avenida de la Prensa y un siniestro en la Mariscal Sucre.",
+      "summary": "La AMT informó el cierre de dos carriles de la avenida Interoceánica y 24 de Mayo, en Puembo, sentido Aeropuerto-Tumbaco, por un siniestro de tránsito. Más temprano se atendió un árbol caído en la avenida de la Prensa y Gualaquiza.",
       "community_pulse": "Varios usuarios escribieron a la AMT para quejarse por el cierre anticipado del sistema de pagos y por los cobros de vehículos retenidos, y otros reportaron obstrucciones en algunas vías.",
       "urgency": "normal",
       "category": "Movilidad",
@@ -87,9 +89,7 @@
       "post_ids": [
         "2138465015867003136",
         "2138428909377016098",
-        "2138403092597211549",
-        "2138380019760259571",
-        "2138381418862346275"
+        "2138403092597211549"
       ],
       "updated_at": "2026-12-30T21:39:25-05:00"
     },
@@ -110,6 +110,74 @@
   ],
   "posts": [
     {
+      "id": "2138482635752251795",
+      "kind": "breaking",
+      "author_name": "ECU 911",
+      "author_handle": "@ECU911_",
+      "verified_official": true,
+      "text": "En Bucay, Guayas, el ECU 911 coordinó la atención de las inundaciones provocadas por el desbordamiento del río Chimbo. Hasta el momento, no se reportan personas heridas ni fallecidas. https://t.co/deCo7MJTUa",
+      "category": "Seguridad",
+      "city": null,
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/ECU911_/status/2138482635752251795",
+      "image_url": null,
+      "published_at": "2026-12-30T22:49:26-05:00",
+      "importance": 4
+    },
+    {
+      "id": "2138480302179688722",
+      "kind": "trending",
+      "author_name": "Primicias",
+      "author_handle": "@Primicias",
+      "verified_official": true,
+      "text": "Provincias de la Costa y la Sierra se pintan de rojo con alerta de lluvias fuertes para este jueves 31 de diciembre; conozca la previsión del Inamhi para fin de año.\nhttps://t.co/pPlaNMlwib",
+      "category": "Sociedad",
+      "city": null,
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Primicias/status/2138480302179688722",
+      "image_url": null,
+      "published_at": "2026-12-30T22:40:09-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2138478183104090590",
+      "kind": "breaking",
+      "author_name": "Teleamazonas",
+      "author_handle": "@teleamazonasec",
+      "verified_official": true,
+      "text": "La FAE confirmó la muerte de dos militares tras el accidente aéreo en Cuenca. Lee los detalles aquí: https://t.co/Wp2cflXjYU https://t.co/mEPThT0Lqt",
+      "category": "Seguridad",
+      "city": "Cuenca",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/teleamazonasec/status/2138478183104090590",
+      "image_url": "https://pbs.twimg.com/media/Ha1mklPWoAAPHm2.jpg",
+      "published_at": "2026-12-30T22:31:44-05:00",
+      "importance": 4
+    },
+    {
+      "id": "2138475414678888579",
+      "kind": "breaking",
+      "author_name": "Primicias",
+      "author_handle": "@Primicias",
+      "verified_official": true,
+      "text": "Los robos relacionados con aplicaciones de citas generan alertas en Quito. Las autoridades investigan varios hechos registrados en la capital en diciembre de 2026. https://t.co/2KGrcm1Esu https://t.co/wRggOHMpFQ",
+      "category": "Seguridad",
+      "city": "Quito",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Primicias/status/2138475414678888579",
+      "image_url": "https://pbs.twimg.com/media/Ha1kDpSXcAABUyw.jpg",
+      "published_at": "2026-12-30T22:20:44-05:00",
+      "importance": 3
+    },
+    {
       "id": "2138471276578484237",
       "kind": "trending",
       "author_name": "Teleamazonas",
@@ -122,7 +190,7 @@
       "lat": null,
       "lon": null,
       "url": "https://x.com/teleamazonasec/status/2138471276578484237",
-      "image_url": null,
+      "image_url": "https://pbs.twimg.com/media/Ha1gSoAXEAASkzR.jpg",
       "published_at": "2026-12-30T22:04:17-05:00",
       "importance": 3
     },
@@ -464,57 +532,6 @@
       "url": "https://x.com/elcomerciocom/status/2138402502856810825",
       "image_url": "https://pbs.twimg.com/media/Ha0hvagWkAE0tXV.jpg",
       "published_at": "2026-12-30T17:31:00-05:00",
-      "importance": 4
-    },
-    {
-      "id": "2138381418862346275",
-      "kind": "quito_traffic",
-      "author_name": "AMTQuito",
-      "author_handle": "@AMT_Quito",
-      "verified_official": true,
-      "text": "📢 #AMTInforma | ¡Pilas!\n\n🚘🛣️ A esta hora se habilita el carril central del Túnel Guayasamín para liberar la congestión vehicular. https://t.co/Nje9n1XZpI",
-      "category": "Movilidad",
-      "city": "Quito",
-      "corridor": "Túnel Guayasamín",
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/AMT_Quito/status/2138381418862346275",
-      "image_url": "https://pbs.twimg.com/media/Ha0Oj_SW0AAKWDw.jpg",
-      "published_at": "2026-12-30T16:07:14-05:00",
-      "importance": 2
-    },
-    {
-      "id": "2138380470526083173",
-      "kind": "trending",
-      "author_name": "Primicias",
-      "author_handle": "@Primicias",
-      "verified_official": true,
-      "text": "Este 30 de diciembre de 2026 se registraron de nuevo largas filas de carros que buscan Extra en gasolineras de Quito. En Ibarra y Otavalo los conductores han tenido dificultades para cargar gasolina desde la semana pasada.\n https://t.co/SeM0JvS6uY https://t.co/Z6WIbS2a7H",
-      "category": "Economía",
-      "city": "Quito",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/Primicias/status/2138380470526083173",
-      "image_url": "https://pbs.twimg.com/media/Ha0NtIVX0AE_TbC.jpg",
-      "published_at": "2026-12-30T16:03:28-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2138380019760259571",
-      "kind": "quito_traffic",
-      "author_name": "AMTQuito",
-      "author_handle": "@AMT_Quito",
-      "verified_official": true,
-      "text": "🚨 #CierreVialQuito | ¡Por siniestro de tránsito!\n\n📍Sector: norte\n🛣️ Dirección: av. Mariscal Sucre y Cantón Cárdenas\n🚧 Cierre: carril derecho y central sobre la av. Mariscal Sucre\n🔀 Sentido: sur - norte\n\n⚠️ Reduce la velocidad y conduce con precaución. https://t.co/Okfyk0EQrn",
-      "category": "Movilidad",
-      "city": "Quito",
-      "corridor": "Av. Mariscal Sucre",
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/AMT_Quito/status/2138380019760259571",
-      "image_url": "https://pbs.twimg.com/media/Ha0NOsPWsAACTsD.jpg",
-      "published_at": "2026-12-30T16:01:40-05:00",
       "importance": 4
     }
   ]
