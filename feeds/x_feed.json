@@ -1,30 +1,65 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-31T13:14:39-05:00",
+  "generated_at": "2026-12-31T14:06:33-05:00",
   "source": "grok_x",
   "pulse": {
-    "headline": "Emergencia en Manabí por El Niño y falta de gasolina marcan el cierre de 2026",
-    "summary": "Manabí fue declarada en emergencia provincial por las inundaciones de El Niño y hay evacuaciones preventivas en 65 sectores de 12 provincias. La falta de gasolina Extra persiste en Quito y otras ciudades, mientras el Registro Civil retoma gran parte de sus trámites tras el ciberataque.",
-    "quito_traffic_summary": "La AMT mantiene cerrada la av. Amazonas entre la Patria y la Colón hasta las 18:00 por el Festival de Años Viejos, un cierre de carril en la av. Pichincha (Playón de la Marín) y un cierre por vehículo averiado en Guayanay Ñan y Rumichaca."
+    "headline": "Emergencia por El Niño en Manabí e incendio en Guayaquil marcan el cierre de 2026",
+    "summary": "Manabí fue declarada en emergencia provincial por El Niño y el Inamhi prevé lluvias fuertes en la Costa desde las 19:00, con evacuaciones preventivas en 12 provincias. En Guayaquil, los bomberos combaten un incendio de alarma tres en el sector Portete, mientras persiste la falta de gasolina Extra en Quito.",
+    "quito_traffic_summary": "La AMT mantiene cerrada la av. Amazonas entre la Patria y la Colón hasta las 18:00 por el Festival de Años Viejos y reporta un cierre de carril por atropello en Fabián Alarcón y Colonche (Chilibulo) y otro por trabajos en la av. Pichincha."
   },
   "topics": [
     {
       "id": "el_nino_emergencia",
       "title": "Manabí declara emergencia provincial por El Niño; evacuaciones en 12 provincias",
-      "summary": "El COE Provincial declaró este 31 de diciembre la emergencia en toda Manabí por las lluvias, inundaciones y desbordamientos de El Niño, y el COE Nacional implementó nuevas medidas. Datos oficiales señalan 65 sectores críticos de 42 cantones en 12 provincias con evacuación preventiva obligatoria, mientras el Inamhi prevé lluvias fuertes en la Costa y la Sierra.",
+      "summary": "El COE Provincial declaró este 31 de diciembre la emergencia en toda Manabí por las lluvias, inundaciones y desbordamientos de El Niño, y hay evacuación preventiva obligatoria en 65 sectores de 12 provincias. El Inamhi prevé lluvias fuertes en gran parte de la Costa desde las 19:00 y un aluvión en Ventanas obligó a evacuar a varias familias.",
       "community_pulse": "Cuentas oficiales como @EcuadorMAE y @DefensaEc difunden la declaratoria y la entrega de ayuda humanitaria a familias afectadas en Manabí y Los Ríos, y medios locales replican el despliegue de maquinaria en frentes de riesgo.",
       "urgency": "urgente",
       "category": "Sociedad",
       "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/Ha4t4VEX0AARBf4.jpg",
+      "image_url": "https://pbs.twimg.com/media/Ha47JO3XQAAKDmV.jpg",
       "post_ids": [
         "2138696957115691512",
         "2138697326101217748",
         "2138684162668183961",
-        "2138660128291209418",
-        "2138676357542330395"
+        "2138676357542330395",
+        "2138711906781110687",
+        "2138702486428856513"
       ],
-      "updated_at": "2026-12-31T13:02:32-05:00"
+      "updated_at": "2026-12-31T14:00:28-05:00"
+    },
+    {
+      "id": "incendio_guayaquil_portete",
+      "title": "Incendio de alarma tres en el sector Portete, en el suroeste de Guayaquil",
+      "summary": "Un incendio estructural se declaró en las calles 13 y Capitán Nájera, en el suroeste de Guayaquil; el ECU 911 recibió la alerta a las 12:26. El Cuerpo de Bomberos de Guayaquil elevó la emergencia a alarma tres y movilizó 13 unidades.",
+      "community_pulse": "Medios locales y vecinos comparten videos de la densa columna de humo y varias cuentas informativas describen el lugar como una bodega de llantas, sin reportes de heridos hasta el momento.",
+      "urgency": "urgente",
+      "category": "Seguridad",
+      "city": "Guayaquil",
+      "image_url": "https://pbs.twimg.com/media/Ha42gY6WUAANnbN.jpg",
+      "post_ids": [
+        "2138706805962276958",
+        "2138694904192663692",
+        "2138698286714544532"
+      ],
+      "updated_at": "2026-12-31T13:40:12-05:00"
+    },
+    {
+      "id": "quito_movilidad_anio_viejo",
+      "title": "Quito cierra la av. Amazonas por Años Viejos y refuerza controles de tránsito",
+      "summary": "La AMT cierra la av. Amazonas entre la Patria y la Colón de 12:00 a 18:00 por el Festival de Años Viejos y reporta cierres por trabajos, un vehículo averiado y un atropello en Chilibulo. Además informó que 21 conductores fueron detenidos por manejar en estado etílico la noche del 30 de diciembre.",
+      "community_pulse": "La Hora destaca los monigotes más buscados en Quito para despedir el año, y medios recuerdan las restricciones para quemar años viejos en la ciudad.",
+      "urgency": "alta",
+      "category": "Movilidad",
+      "city": "Quito",
+      "image_url": "https://pbs.twimg.com/media/Ha4zIALWAAAMv5q.jpg",
+      "post_ids": [
+        "2138588221579952377",
+        "2138627551731859724",
+        "2138676853183320102",
+        "2138681257613488619",
+        "2138703092581322759"
+      ],
+      "updated_at": "2026-12-31T13:25:27-05:00"
     },
     {
       "id": "registro_civil_reanuda",
@@ -62,38 +97,6 @@
       "updated_at": "2026-12-31T12:15:45-05:00"
     },
     {
-      "id": "quito_movilidad_anio_viejo",
-      "title": "Quito cierra la av. Amazonas por Años Viejos y refuerza controles de tránsito",
-      "summary": "La AMT cierra la av. Amazonas entre la Patria y la Colón de 12:00 a 18:00 por el Festival de Años Viejos y reporta cierres por trabajos y un vehículo averiado. Además informó que 21 conductores fueron detenidos por manejar en estado etílico la noche del 30 de diciembre y que los operativos seguirán en el feriado.",
-      "community_pulse": "La Hora destaca los monigotes más buscados en Quito para despedir el año, y medios recuerdan las restricciones para quemar años viejos en la ciudad.",
-      "urgency": "alta",
-      "category": "Movilidad",
-      "city": "Quito",
-      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138680967107690496/img/RUvizj6_P078ms_j.jpg",
-      "post_ids": [
-        "2138588221579952377",
-        "2138627551731859724",
-        "2138676853183320102",
-        "2138681257613488619"
-      ],
-      "updated_at": "2026-12-31T11:58:41-05:00"
-    },
-    {
-      "id": "cuenca_avioneta_fae",
-      "title": "FAE investiga el accidente aéreo de Cuenca que dejó dos militares fallecidos",
-      "summary": "La FAE confirmó la muerte del mayor Paúl Vicente Morejón Hidalgo y del cabo primero Omar Israel Cando Pillapa en el accidente aéreo del 30 de diciembre en Cuenca. Las vías aledañas al lugar permanecen cerradas mientras las autoridades continúan las diligencias.",
-      "community_pulse": "En X circulan videos del momento del accidente y varias cuentas informativas lo califican como tragedia aérea, mientras otras recuerdan el cierre temporal del aeropuerto Mariscal La Mar.",
-      "urgency": "alta",
-      "category": "Seguridad",
-      "city": "Cuenca",
-      "image_url": "https://pbs.twimg.com/media/Ha3_8dxXgAEVA0T.jpg",
-      "post_ids": [
-        "2138632572808712691",
-        "2138646841038168181"
-      ],
-      "updated_at": "2026-12-31T09:41:55-05:00"
-    },
-    {
       "id": "futbol_ecuatoriano_mercado",
       "title": "Caicedo, cuarto ecuatoriano con doblete en Premier; Arboleda negocia su salida",
       "summary": "Moisés Caicedo se convirtió en el cuarto futbolista ecuatoriano en marcar un doblete en la Premier League, tras sus dos goles ante Ipswich Town con el Chelsea. Robert Arboleda avanza en las charlas para terminar su relación con São Paulo.",
@@ -104,13 +107,80 @@
       "image_url": "https://pbs.twimg.com/media/Ha1_g1hWkAAwY4W.png",
       "post_ids": [
         "2138621191061635090",
-        "2138606116871217486",
         "2138676555966722360"
       ],
       "updated_at": "2026-12-31T11:40:00-05:00"
     }
   ],
   "posts": [
+    {
+      "id": "2138711906781110687",
+      "kind": "breaking",
+      "author_name": "Primicias",
+      "author_handle": "@Primicias",
+      "verified_official": true,
+      "text": "Las lluvias fuertes se concentrarán en gran parte de la Costa desde las 19:00 del 31 de diciembre y se extenderán en las primeras horas del 1 de enero, según el Inamhi. https://t.co/AdAz6Vb24K https://t.co/6FCuuFIwOL",
+      "category": "Sociedad",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Primicias/status/2138711906781110687",
+      "image_url": "https://pbs.twimg.com/media/Ha47JO3XQAAKDmV.jpg",
+      "published_at": "2026-12-31T14:00:28-05:00",
+      "importance": 4
+    },
+    {
+      "id": "2138706805962276958",
+      "kind": "breaking",
+      "author_name": "Primicias",
+      "author_handle": "@Primicias",
+      "verified_official": true,
+      "text": "El Cuerpo de Bomberos de Guayaquil elevó la emergencia a alarma tres y movilizó 13 unidades al sector de Portete, en donde se declaró un incendio estructural. https://t.co/uQcwj6vlME https://t.co/vfaYqm05wV",
+      "category": "Seguridad",
+      "city": "Guayaquil",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Primicias/status/2138706805962276958",
+      "image_url": "https://pbs.twimg.com/media/Ha42gY6WUAANnbN.jpg",
+      "published_at": "2026-12-31T13:40:12-05:00",
+      "importance": 5
+    },
+    {
+      "id": "2138703092581322759",
+      "kind": "quito_traffic",
+      "author_name": "AMTQuito",
+      "author_handle": "@AMT_Quito",
+      "verified_official": true,
+      "text": "🚨 #CierreVialQuito | Por atropello.\n\n📍 Sector: Chilibulo\n🛣️ Dirección: Fabián Alarcón y Colonche\n🚫 Cierre: carril derecho \n🔀 Sentido: occidente - oriente\n\n⚠️ Conduce con precaución. https://t.co/42G7Fu1Atu",
+      "category": "Movilidad",
+      "city": "Quito",
+      "corridor": "Fabián Alarcón y Colonche (Chilibulo)",
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/AMT_Quito/status/2138703092581322759",
+      "image_url": "https://pbs.twimg.com/media/Ha4zIALWAAAMv5q.jpg",
+      "published_at": "2026-12-31T13:25:27-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2138702486428856513",
+      "kind": "breaking",
+      "author_name": "La Hora Ecuador",
+      "author_handle": "@lahoraecuador",
+      "verified_official": true,
+      "text": "⚠️ Un aluvión en el recinto El Recuerdo, en Ventanas, obligó a evacuar a varias familias y provocó la pérdida de un tramo de la vía. Más detalles 👉🏻 https://t.co/RIAWKrcoX3 https://t.co/hueC93JQLb",
+      "category": "Sociedad",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/lahoraecuador/status/2138702486428856513",
+      "image_url": "https://pbs.twimg.com/media/Ha4yjJNXcAIuQaB.jpg",
+      "published_at": "2026-12-31T13:23:02-05:00",
+      "importance": 4
+    },
     {
       "id": "2138698286714544532",
       "kind": "breaking",
@@ -161,6 +231,23 @@
       "image_url": null,
       "published_at": "2026-12-31T13:01:04-05:00",
       "importance": 5
+    },
+    {
+      "id": "2138694904192663692",
+      "kind": "breaking",
+      "author_name": "Diario Expreso",
+      "author_handle": "@Expresoec",
+      "verified_official": true,
+      "text": "🚒🔥 Un incendio se registra la mañana de este jueves 31 de diciembre en una vivienda ubicada en las calles 13 y Capitán Nájera, en el suroeste de Guayaquil. \n\nEl sistema integrado de seguridad ECU911 recibió la alerta sobre el hecho a las 12:26. Enseguida, la entidad coordinó el despacho de recursos necesarios con el Cuerpo de Bomberos de Guayaquil para controlar la emergencia y salvaguardar la seguridad de los vecinos.\n\nPersonal bomberil mantenía sus labores para sofocar el fuego pasadas las 12:40. Hasta esa hora, no se contabilizaban víctimas mortales ni heridos por la emergencia.\n\nLas autoridades recomiendan a la ciudadanía brindar las facilidades de tránsito a los vehículos de socorro que se movilizan en la zona.",
+      "category": "Seguridad",
+      "city": "Guayaquil",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Expresoec/status/2138694904192663692",
+      "image_url": "https://pbs.twimg.com/media/Ha4rkOIWgAE1k6k.jpg",
+      "published_at": "2026-12-31T12:52:54-05:00",
+      "importance": 4
     },
     {
       "id": "2138693061660004484",
@@ -248,23 +335,6 @@
       "importance": 3
     },
     {
-      "id": "2138679127217435041",
-      "kind": "breaking",
-      "author_name": "Primicias",
-      "author_handle": "@Primicias",
-      "verified_official": true,
-      "text": "La Policía intervino cinco contenedores en la terminal portuaria de Posorja y halló 99 bultos con droga. El cargamento está valorado en USD 46,2 millones en Europa.\nhttps://t.co/HOsAYTutZM",
-      "category": "Seguridad",
-      "city": "Guayaquil",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/Primicias/status/2138679127217435041",
-      "image_url": null,
-      "published_at": "2026-12-31T11:50:13-05:00",
-      "importance": 4
-    },
-    {
       "id": "2138676853183320102",
       "kind": "quito_traffic",
       "author_name": "AMTQuito",
@@ -350,23 +420,6 @@
       "importance": 4
     },
     {
-      "id": "2138660128291209418",
-      "kind": "breaking",
-      "author_name": "La Hora Ecuador",
-      "author_handle": "@lahoraecuador",
-      "verified_official": true,
-      "text": "☔️ Guayaquil y Quevedo tendrán lluvias muy fuertes este 31 de diciembre, según Ambiand. Esmeraldas, Manta, Santa Elena y Machala registrarán precipitaciones intensas ⛈️. Te contamos 👉 https://t.co/1JFfpjKbkZ https://t.co/oRX6gqrk51",
-      "category": "Sociedad",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/lahoraecuador/status/2138660128291209418",
-      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138660062319058944/img/PmapAHJ7V3dxN23R.jpg",
-      "published_at": "2026-12-31T10:34:43-05:00",
-      "importance": 3
-    },
-    {
       "id": "2138655338983301335",
       "kind": "breaking",
       "author_name": "La Hora Ecuador",
@@ -401,23 +454,6 @@
       "importance": 4
     },
     {
-      "id": "2138646841038168181",
-      "kind": "breaking",
-      "author_name": "La Hora Ecuador",
-      "author_handle": "@lahoraecuador",
-      "verified_official": true,
-      "text": "📄 La FAE confirmó el fallecimiento del mayor Paúl Vicente Morejón Hidalgo y del cabo primero Omar Israel Cando Pillapa en el accidente aéreo ocurrido el 30 de diciembre de 2026, en Cuenca ✈️. Detalles 👉 https://t.co/mSeeFK0wpL https://t.co/wmEbdCJR5I",
-      "category": "Seguridad",
-      "city": "Cuenca",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/lahoraecuador/status/2138646841038168181",
-      "image_url": "https://pbs.twimg.com/media/Ha3_8dxXgAEVA0T.jpg",
-      "published_at": "2026-12-31T09:41:55-05:00",
-      "importance": 3
-    },
-    {
       "id": "2138645957038207341",
       "kind": "breaking",
       "author_name": "Teleamazonas",
@@ -432,23 +468,6 @@
       "url": "https://x.com/teleamazonasec/status/2138645957038207341",
       "image_url": null,
       "published_at": "2026-12-31T09:38:24-05:00",
-      "importance": 4
-    },
-    {
-      "id": "2138632572808712691",
-      "kind": "breaking",
-      "author_name": "Primicias",
-      "author_handle": "@Primicias",
-      "verified_official": true,
-      "text": "Las vías aledañas al lugar donde ocurrió el accidente aéreo en Cuenca permanecen cerradas este 31 de diciembre. Las autoridades continúan las diligencias en la zona. https://t.co/Rr2aZGdOtt https://t.co/9WHqx2AfCz",
-      "category": "Seguridad",
-      "city": "Cuenca",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/Primicias/status/2138632572808712691",
-      "image_url": "https://pbs.twimg.com/media/Ha3y_eDXQAAIoOL.jpg",
-      "published_at": "2026-12-31T08:45:13-05:00",
       "importance": 4
     },
     {
@@ -500,23 +519,6 @@
       "url": "https://x.com/AMT_Quito/status/2138620113305653618",
       "image_url": "https://pbs.twimg.com/media/Ha3noTqWMAAaVv1.jpg",
       "published_at": "2026-12-31T07:55:43-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2138606116871217486",
-      "kind": "sports",
-      "author_name": "MROFF",
-      "author_handle": "@MrOFFSIDER",
-      "verified_official": true,
-      "text": "Morgan Rogers, compañero de Moisés Caicedo en Chelsea, elogió al mediocampista ecuatoriano, elegido MVP del partido ante Ipswich Town: \"La calidad que tiene este hombre, no saben lo bueno que es\". El inglés asistió al volante en el segundo tanto de su primer doblete como https://t.co/MhhiCmgKC9",
-      "category": "Deportes",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/MrOFFSIDER/status/2138606116871217486",
-      "image_url": "https://pbs.twimg.com/media/Ha1xicqXgAAGEV6.png",
-      "published_at": "2026-12-31T07:00:06-05:00",
       "importance": 3
     },
     {
