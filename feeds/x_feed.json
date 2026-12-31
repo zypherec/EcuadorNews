@@ -1,13 +1,29 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-31T09:15:06-05:00",
+  "generated_at": "2026-12-31T10:18:12-05:00",
   "source": "grok_x",
   "pulse": {
-    "headline": "Lluvias fuertes, la tragedia aérea de Cuenca y cierres por Año Viejo marcan el 31",
-    "summary": "El Inamhi mantiene la alerta por lluvias fuertes en la Costa y parte de la Sierra para el último día de 2026, tras inundaciones en Bucay por el desbordamiento del río Chimbo. La FAE investiga el accidente aéreo de Cuenca que dejó dos militares fallecidos, mientras en Guayaquil un choque en la avenida Casuarina causó la muerte de un bebé.",
+    "headline": "Lluvias, Año Viejo y la reapertura del Registro Civil marcan el cierre de 2026",
+    "summary": "El Inamhi mantiene la alerta por lluvias fuertes en la Costa y parte de la Sierra, mientras la FAE investiga el accidente aéreo de Cuenca que dejó dos militares fallecidos. El Registro Civil reanudó varios trámites tras el ciberataque del 26 de diciembre, aunque cédulas y pasaportes siguen suspendidos.",
     "quito_traffic_summary": "La AMT anuncia el cierre de la av. Amazonas entre la Patria y la Colón de 12:00 a 18:00 por el Festival de Años Viejos y un cierre de carril en la av. Pichincha (Playón de la Marín); Guajaló y el Túnel Guayasamín ya circulan con normalidad."
   },
   "topics": [
+    {
+      "id": "registro_civil_reanuda",
+      "title": "Registro Civil reanuda trámites; cédulas y pasaportes siguen suspendidos",
+      "summary": "El Registro Civil reanudó este 31 de diciembre varios servicios en sus agencias del país tras el ataque cibernético del 26 de diciembre. La emisión de cédulas y pasaportes sigue suspendida en Ecuador y en los consulados, bajo declaratoria de emergencia.",
+      "community_pulse": "Medios y cuentas informativas difunden la lista de trámites que vuelven, como matrimonios e inscripciones, y algunos usuarios piden aclarar si hubo filtración de datos.",
+      "urgency": "alta",
+      "category": "Servicios",
+      "city": "Nacional",
+      "image_url": null,
+      "post_ids": [
+        "2138652987912306738",
+        "2138650971781607559",
+        "2138645957038207341"
+      ],
+      "updated_at": "2026-12-31T10:06:21-05:00"
+    },
     {
       "id": "cuenca_avioneta_fae",
       "title": "FAE investiga el accidente aéreo de Cuenca que dejó dos militares fallecidos",
@@ -16,14 +32,14 @@
       "urgency": "alta",
       "category": "Seguridad",
       "city": "Cuenca",
-      "image_url": "https://pbs.twimg.com/media/Ha31b9ZXAAAnReV.jpg",
+      "image_url": "https://pbs.twimg.com/media/Ha3_8dxXgAEVA0T.jpg",
       "post_ids": [
         "2138489853469769759",
-        "2138470914635247795",
         "2138632572808712691",
-        "2138635260799647875"
+        "2138635260799647875",
+        "2138646841038168181"
       ],
-      "updated_at": "2026-12-31T08:55:54-05:00"
+      "updated_at": "2026-12-31T09:41:55-05:00"
     },
     {
       "id": "quito_movilidad_anio_viejo",
@@ -81,7 +97,7 @@
     {
       "id": "futbol_ecuatoriano_mercado",
       "title": "Caicedo brilla en el Chelsea y Arboleda negocia su salida de São Paulo",
-      "summary": "Moisés Caicedo fue elegido MVP en la victoria 4-0 del Chelsea ante Ipswich Town, y Robert Arboleda negocia su salida de São Paulo con opciones como Grêmio, Santos y Peñarol. Liga de Quito abrió conversaciones por el defensor Nazareno Colombo.",
+      "summary": "Moisés Caicedo fue elegido MVP en la victoria 4-0 del Chelsea ante Ipswich Town, y Robert Arboleda negocia su salida de São Paulo con opciones como Grêmio, Santos y Peñarol. Eryc Castillo fue el ecuatoriano mejor calificado en Sofascore en 2026.",
       "community_pulse": "Cuentas deportivas como @MrOFFSIDER destacan el elogio de Morgan Rogers a Caicedo y siguen de cerca los movimientos del mercado de fichajes.",
       "urgency": "normal",
       "category": "Deportes",
@@ -90,28 +106,80 @@
       "post_ids": [
         "2138621191061635090",
         "2138606116871217486",
-        "2138465694048002302",
         "2138611125285528047"
       ],
       "updated_at": "2026-12-31T08:00:00-05:00"
-    },
-    {
-      "id": "salario_basico_500",
-      "title": "Salario básico de USD 500 rige desde el 1 de enero",
-      "summary": "El Ministerio del Trabajo oficializó el salario básico de USD 500 desde el 1 de enero de 2027. Medios explican cómo acumular o mensualizar los décimos y los descuentos del IESS.",
-      "community_pulse": "Cuentas informativas difunden el nuevo valor y recuerdan que las pensiones alimenticias también se ajustarán con el salario básico.",
-      "urgency": "normal",
-      "category": "Economía",
-      "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/Ha3lQOgWQAAdhPe.jpg",
-      "post_ids": [
-        "2138471276578484237",
-        "2138617467299643519"
-      ],
-      "updated_at": "2026-12-31T07:45:12-05:00"
     }
   ],
   "posts": [
+    {
+      "id": "2138652987912306738",
+      "kind": "breaking",
+      "author_name": "Diario Expreso",
+      "author_handle": "@Expresoec",
+      "verified_official": true,
+      "text": "El Registro Civil anunció este 31 de diciembre la reanudación de varios servicios en sus agencias a escala nacional, luego del ataque cibernético registrado el pasado 26 de diciembre. Sin embargo, la emisión de cédulas y pasaportes continúa suspendida, tanto en Ecuador como en https://t.co/UjI0W1Pg5N",
+      "category": "Servicios",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Expresoec/status/2138652987912306738",
+      "image_url": null,
+      "published_at": "2026-12-31T10:06:21-05:00",
+      "importance": 4
+    },
+    {
+      "id": "2138650971781607559",
+      "kind": "breaking",
+      "author_name": "El Comercio",
+      "author_handle": "@elcomerciocom",
+      "verified_official": true,
+      "text": "⟫ https://t.co/cLGDigWAEU | El Registro Civil de Ecuador emitió un nuevo comunicado sobre el hackeo del 26 de diciembre https://t.co/FGOrdejQD9",
+      "category": "Servicios",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/elcomerciocom/status/2138650971781607559",
+      "image_url": null,
+      "published_at": "2026-12-31T09:58:20-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2138646841038168181",
+      "kind": "breaking",
+      "author_name": "La Hora Ecuador",
+      "author_handle": "@lahoraecuador",
+      "verified_official": true,
+      "text": "📄 La FAE confirmó el fallecimiento del mayor Paúl Vicente Morejón Hidalgo y del cabo primero Omar Israel Cando Pillapa en el accidente aéreo ocurrido el 30 de diciembre de 2026, en Cuenca ✈️. Detalles 👉 https://t.co/mSeeFK0wpL https://t.co/wmEbdCJR5I",
+      "category": "Seguridad",
+      "city": "Cuenca",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/lahoraecuador/status/2138646841038168181",
+      "image_url": "https://pbs.twimg.com/media/Ha3_8dxXgAEVA0T.jpg",
+      "published_at": "2026-12-31T09:41:55-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2138645957038207341",
+      "kind": "breaking",
+      "author_name": "Teleamazonas",
+      "author_handle": "@teleamazonasec",
+      "verified_official": true,
+      "text": "#RegistroCivil retoma trámites en #Ecuador; cédulas y pasaportes siguen suspendidos. Lee aquí: https://t.co/i7gzFKaXMr https://t.co/zjynp4oPhV",
+      "category": "Servicios",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/teleamazonasec/status/2138645957038207341",
+      "image_url": null,
+      "published_at": "2026-12-31T09:38:24-05:00",
+      "importance": 4
+    },
     {
       "id": "2138637575866769636",
       "kind": "breaking",
@@ -281,23 +349,6 @@
       "image_url": "https://pbs.twimg.com/media/Ha3noTqWMAAaVv1.jpg",
       "published_at": "2026-12-31T07:55:43-05:00",
       "importance": 3
-    },
-    {
-      "id": "2138617467299643519",
-      "kind": "trending",
-      "author_name": "Primicias",
-      "author_handle": "@Primicias",
-      "verified_official": true,
-      "text": "Conozca cómo acumular o mensualizar los décimos en 2027, cuánto descontará el IESS y hasta cuándo puede solicitar el cambio. https://t.co/h0IPpJool1 https://t.co/OJauoqMvI4",
-      "category": "Economía",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/Primicias/status/2138617467299643519",
-      "image_url": "https://pbs.twimg.com/media/Ha3lQOgWQAAdhPe.jpg",
-      "published_at": "2026-12-31T07:45:12-05:00",
-      "importance": 2
     },
     {
       "id": "2138615481799999816",
@@ -485,57 +536,6 @@
       "image_url": null,
       "published_at": "2026-12-30T22:40:09-05:00",
       "importance": 4
-    },
-    {
-      "id": "2138471276578484237",
-      "kind": "trending",
-      "author_name": "Teleamazonas",
-      "author_handle": "@teleamazonasec",
-      "verified_official": true,
-      "text": "El Ministerio del Trabajo oficializó el salario básico de USD 500 desde el 1 de enero. Lee más: https://t.co/e4eLC8vv14 https://t.co/7pBJwuRp4u",
-      "category": "Economía",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/teleamazonasec/status/2138471276578484237",
-      "image_url": "https://pbs.twimg.com/media/Ha1gSoAXEAASkzR.jpg",
-      "published_at": "2026-12-30T22:04:17-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2138470914635247795",
-      "kind": "breaking",
-      "author_name": "Primicias",
-      "author_handle": "@Primicias",
-      "verified_official": true,
-      "text": "El Ministerio de Defensa confirmó las identidades de los dos militares que fallecieron en el accidente ocurrido en Cuenca. Otros tres sobrevivieron. https://t.co/rwpiBPISGr https://t.co/S6ad80Ozia",
-      "category": "Seguridad",
-      "city": "Cuenca",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/Primicias/status/2138470914635247795",
-      "image_url": "https://pbs.twimg.com/media/Ha1f9r3WQAAfY19.jpg",
-      "published_at": "2026-12-30T22:02:51-05:00",
-      "importance": 4
-    },
-    {
-      "id": "2138465694048002302",
-      "kind": "sports",
-      "author_name": "MROFF",
-      "author_handle": "@MrOFFSIDER",
-      "verified_official": true,
-      "text": "Liga Deportiva Universitaria abrió conversaciones por Nazareno Colombo, defensor central de Racing, según Juan Pablo De Luca [@juampideluca_]. El argentino de 27 años, campeón de la Copa Sudamericana 2024, también es pretendido por Universidad de Chile, mientras que Argentinos Juniors corre desde atrás. La Academia acepta una venta o un préstamo con opción de compra, aunque para la segunda alternativa debería renovar antes su contrato, vigente hasta diciembre de 2027. El zaguero disputó 18 partidos y marcó un gol en 2026.",
-      "category": "Deportes",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/MrOFFSIDER/status/2138465694048002302",
-      "image_url": "https://pbs.twimg.com/media/Ha1bLlGWkAEemlO.png",
-      "published_at": "2026-12-30T21:42:06-05:00",
-      "importance": 2
     }
   ]
 }
