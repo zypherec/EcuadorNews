@@ -1,29 +1,46 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2027-01-01T12:07:41-05:00",
+  "generated_at": "2027-01-01T13:10:49-05:00",
   "source": "grok_x",
   "pulse": {
-    "headline": "Pasaje de USD 0,40 en Quito y salario de USD 500 marcan el inicio de 2027",
-    "summary": "Desde este 1 de enero el pasaje en Quito cuesta USD 0,40 y el salario básico sube a USD 500, lo que reajusta aportes al IESS, décimos y multas de tránsito. Concluyó la búsqueda de desaparecidos en la vía Atacames-Súa, mientras expertos piden prepararse para El Niño en 2027.",
-    "quito_traffic_summary": "La AMT reporta cierres de carril por siniestros en la Río Amazonas, la Lizardo García y la av. Oswaldo Guayasamín (Cumbayá) y ya habilitó la av. Simón Bolívar en Calderón, mientras el ECU 911 mantiene cerrada la vía Rumisitana – Las Antenas en Nanegalito."
+    "headline": "Noboa decreta toque de queda del 4 al 10 de enero; el pasaje en Quito sube a USD 0,40",
+    "summary": "El presidente Daniel Noboa emitió el decreto que dispone un toque de queda del 4 al 10 de enero. Desde este 1 de enero el pasaje en Quito cuesta USD 0,40 y el salario básico sube a USD 500, mientras concluyó la búsqueda de desaparecidos en la vía Atacames-Súa.",
+    "quito_traffic_summary": "La AMT reporta cierres de carril por siniestros en la Río Amazonas, la Lizardo García y la av. Oswaldo Guayasamín (Cumbayá), y ya habilitó la av. Simón Bolívar y la av. Antonio José de Sucre, mientras el ECU 911 mantiene cerrada la vía Rumisitana – Las Antenas en Nanegalito."
   },
   "topics": [
     {
-      "id": "pasaje_quito_040",
-      "title": "El pasaje en Quito sube a USD 0,40 desde este 1 de enero",
-      "summary": "Desde el 1 de enero de 2027 el pasaje urbano en Quito cuesta USD 0,40 y en parroquias rurales llega hasta USD 2,45. El Municipio informa que desde hoy supervisa con herramientas tecnológicas a los 2.896 buses de la flota, mientras Expreso recoge cuestionamientos por la falta de controles.",
-      "community_pulse": "Teleamazonas, Primicias, El Universo y Expreso difunden la nueva tarifa; Expreso recoge las quejas de pasajeros por infracciones y buses contaminantes, y el Municipio responde con su plan de supervisión.",
+      "id": "toque_de_queda",
+      "title": "Noboa decreta toque de queda del 4 al 10 de enero",
+      "summary": "El presidente Daniel Noboa emitió el decreto que dispone un toque de queda del 4 al 10 de enero, informó El Universo.",
+      "community_pulse": "Cuentas informativas no verificadas difunden horarios y provincias del toque de queda, detalles que aún no aparecen en cuentas oficiales ni en medios verificados en X.",
       "urgency": "alta",
-      "category": "Economía",
-      "city": "Quito",
-      "image_url": "https://pbs.twimg.com/media/Ha9lV9SWUAA384j.jpg",
+      "category": "Seguridad",
+      "city": "Nacional",
+      "image_url": "https://pbs.twimg.com/media/Ha90ttiWkAARhG5.jpg",
       "post_ids": [
-        "2139039780889395560",
-        "2139025121859834269",
-        "2138995768564318678",
-        "2138976095466664402"
+        "2139056679425610112"
       ],
-      "updated_at": "2027-01-01T11:43:19-05:00"
+      "updated_at": "2027-01-01T12:50:28-05:00"
+    },
+    {
+      "id": "quito_siniestros_feriado",
+      "title": "Siniestros cierran carriles en Los Chillos y Cumbayá; AMT habilita otras vías",
+      "summary": "La AMT reporta cierres de carril por siniestros en la Río Amazonas y Río Santiago, la Lizardo García y General Veintimilla y la av. Oswaldo Guayasamín, y ya habilitó la av. Simón Bolívar en Calderón y la av. Antonio José de Sucre y La Prensa. El ECU 911 informa que la vía Rumisitana – Las Antenas, en Nanegalito, está cerrada por deslizamiento de tierra.",
+      "community_pulse": "La AMT publica cada cierre y su habilitación pidiendo conducir con precaución; no se leyeron reacciones en sus respuestas.",
+      "urgency": "alta",
+      "category": "Movilidad",
+      "city": "Quito",
+      "image_url": "https://pbs.twimg.com/media/Ha9vVoTXAAAh-Qw.jpg",
+      "post_ids": [
+        "2139050769919660531",
+        "2139030892576166205",
+        "2139008946480324929",
+        "2138996343683035498",
+        "2138984130721300757",
+        "2138974734234603884",
+        "2138971292258726195"
+      ],
+      "updated_at": "2027-01-01T12:26:59-05:00"
     },
     {
       "id": "el_nino_emergencia",
@@ -42,24 +59,20 @@
       "updated_at": "2027-01-01T11:19:40-05:00"
     },
     {
-      "id": "quito_siniestros_feriado",
-      "title": "Siniestros cierran carriles en Los Chillos, Cumbayá y Calderón",
-      "summary": "La AMT reporta cierres de carril por siniestros en la Río Amazonas y Río Santiago, la Lizardo García y General Veintimilla, la av. Oswaldo Guayasamín y la av. Antonio José de Sucre; la av. Simón Bolívar, en Calderón, ya fue habilitada. El ECU 911 informa que la vía Rumisitana – Las Antenas, en Nanegalito, está cerrada por deslizamiento de tierra.",
-      "community_pulse": "La AMT publica cada cierre y su habilitación pidiendo conducir con precaución; no se leyeron reacciones en sus respuestas.",
+      "id": "pasaje_quito_040",
+      "title": "El pasaje en Quito sube a USD 0,40 desde este 1 de enero",
+      "summary": "Desde el 1 de enero de 2027 el pasaje urbano en Quito cuesta USD 0,40 y en parroquias rurales llega hasta USD 2,45. El Municipio informa que desde hoy supervisa con herramientas tecnológicas a los 2.896 buses de la flota, mientras Expreso recoge cuestionamientos por la falta de controles.",
+      "community_pulse": "Primicias, El Universo, Teleamazonas y Expreso difunden la nueva tarifa; Expreso recoge las quejas de pasajeros por infracciones y buses contaminantes, y el Municipio responde con su plan de supervisión.",
       "urgency": "alta",
-      "category": "Movilidad",
+      "category": "Economía",
       "city": "Quito",
-      "image_url": "https://pbs.twimg.com/media/Ha9dQemWcAAfKxC.jpg",
+      "image_url": "https://pbs.twimg.com/media/Ha9YApxWsAAsXGV.jpg",
       "post_ids": [
-        "2139030892576166205",
-        "2139008946480324929",
-        "2138996343683035498",
-        "2138984130721300757",
-        "2138980406892335436",
-        "2138974734234603884",
-        "2138971292258726195"
+        "2139025121859834269",
+        "2138995768564318678",
+        "2138976095466664402"
       ],
-      "updated_at": "2027-01-01T11:08:00-05:00"
+      "updated_at": "2027-01-01T10:45:04-05:00"
     },
     {
       "id": "futbol_repaso_2026",
@@ -73,8 +86,7 @@
       "post_ids": [
         "2139038943878275107",
         "2139028883060003057",
-        "2139018811236130883",
-        "2138998694347149350"
+        "2139018811236130883"
       ],
       "updated_at": "2027-01-01T11:40:00-05:00"
     },
@@ -92,23 +104,94 @@
         "2138976840127488262"
       ],
       "updated_at": "2027-01-01T08:49:39-05:00"
-    },
-    {
-      "id": "ecuador_consejo_ddhh_onu",
-      "title": "Ecuador preside el Consejo de Derechos Humanos de la ONU desde el 1 de enero",
-      "summary": "Ecuador asumió la presidencia del Consejo de Derechos Humanos de la ONU desde este 1 de enero, informó El Universo.",
-      "community_pulse": "El Universo difundió la noticia en X; no se leyeron reacciones en sus respuestas.",
-      "urgency": "normal",
-      "category": "Política",
-      "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/Ha88jUfXsAE3YQ_.jpg",
-      "post_ids": [
-        "2138994929225409018"
-      ],
-      "updated_at": "2027-01-01T08:45:06-05:00"
     }
   ],
   "posts": [
+    {
+      "id": "2139059230682325243",
+      "kind": "trending",
+      "author_name": "Primicias",
+      "author_handle": "@Primicias",
+      "verified_official": true,
+      "text": "La llamada liquidación de la Tasa de Nomenclatura y Numeración se cancelaba en la planilla de agua hasta 2025, pero ahora se pagará junto a los impuestos prediales, aclaró el Municipio de Quito.  https://t.co/lXjSioL8hW",
+      "category": "Economía",
+      "city": "Quito",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Primicias/status/2139059230682325243",
+      "image_url": null,
+      "published_at": "2027-01-01T13:00:37-05:00",
+      "importance": 2
+    },
+    {
+      "id": "2139056679425610112",
+      "kind": "breaking",
+      "author_name": "El Universo",
+      "author_handle": "@eluniversocom",
+      "verified_official": true,
+      "text": "Presidente #DanielNoboa emite el decreto que dispone el toque de queda del 4 al 10 de enero https://t.co/62hKZzLad3 https://t.co/de5edkjXmP",
+      "category": "Seguridad",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/eluniversocom/status/2139056679425610112",
+      "image_url": "https://pbs.twimg.com/media/Ha90ttiWkAARhG5.jpg",
+      "published_at": "2027-01-01T12:50:28-05:00",
+      "importance": 5
+    },
+    {
+      "id": "2139053884895084931",
+      "kind": "sports",
+      "author_name": "StudioFutbolEC",
+      "author_handle": "@StudioFutbolEC",
+      "verified_official": true,
+      "text": "🟡⚫ ¡CON LA MIRA EN LO MÁS ALTO!\n\nMauricio Larriera asumió el reto de dirigir a Barcelona SC y dejó un mensaje claro en el canal oficial del club:\n\n\"Volver a ser campeón. Es una obligación. Ojalá que dentro de un año estemos todos abrazados celebrando un campeonato y que el https://t.co/g4banOi88V",
+      "category": "Deportes",
+      "city": "Guayaquil",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/StudioFutbolEC/status/2139053884895084931",
+      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2139053784131043328/img/RazgmzR-Zslx7U5K.jpg",
+      "published_at": "2027-01-01T12:39:22-05:00",
+      "importance": 2
+    },
+    {
+      "id": "2139050769919660531",
+      "kind": "quito_traffic",
+      "author_name": "AMTQuito",
+      "author_handle": "@AMT_Quito",
+      "verified_official": true,
+      "text": "🚨 #Actualización | ¡Vía habilitada!\n\n📍 Sector: San José del Condado \n🛣️ Lugar: av. Antonio José de Sucre y La Prensa https://t.co/ZRIt31Jh4O https://t.co/9JXllvm0qu",
+      "category": "Movilidad",
+      "city": "Quito",
+      "corridor": "av. Antonio José de Sucre y La Prensa",
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/AMT_Quito/status/2139050769919660531",
+      "image_url": "https://pbs.twimg.com/media/Ha9vVoTXAAAh-Qw.jpg",
+      "published_at": "2027-01-01T12:26:59-05:00",
+      "importance": 2
+    },
+    {
+      "id": "2139049039345992136",
+      "kind": "breaking",
+      "author_name": "Fuerzas Armadas del Ecuador",
+      "author_handle": "@FFAAECUADOR",
+      "verified_official": false,
+      "text": "#Quito | Operaciones militares en el Centro Histórico permitieron la aprehensión de un ciudadano presuntamente vinculado al GAO “Los Lobos” y el hallazgo de sustancias sujetas a fiscalización.\n\n#FFAAContigo https://t.co/VIP0qAhWvt",
+      "category": "Seguridad",
+      "city": "Quito",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/FFAAECUADOR/status/2139049039345992136",
+      "image_url": "https://pbs.twimg.com/media/Ha9tu5KX0AALtfq.jpg",
+      "published_at": "2027-01-01T12:20:07-05:00",
+      "importance": 3
+    },
     {
       "id": "2139041494841315744",
       "kind": "trending",
@@ -124,23 +207,6 @@
       "url": "https://x.com/Expresoec/status/2139041494841315744",
       "image_url": "https://pbs.twimg.com/media/Ha9mabmXwAAVfOw.jpg",
       "published_at": "2027-01-01T11:50:08-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2139039780889395560",
-      "kind": "trending",
-      "author_name": "Teleamazonas",
-      "author_handle": "@teleamazonasec",
-      "verified_official": true,
-      "text": "Desde este 1 de enero #Quito tiene una nueva tarifa de pasaje de USD 0,40. El Municipio anunció que 2 896 buses están conectados al monitoreo. Lee aquí: https://t.co/BaCWAdeRtz https://t.co/Tk3ERRmb1C",
-      "category": "Movilidad",
-      "city": "Quito",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/teleamazonasec/status/2139039780889395560",
-      "image_url": "https://pbs.twimg.com/media/Ha9lV9SWUAA384j.jpg",
-      "published_at": "2027-01-01T11:43:19-05:00",
       "importance": 3
     },
     {
@@ -246,23 +312,6 @@
       "importance": 3
     },
     {
-      "id": "2139021445254590791",
-      "kind": "trending",
-      "author_name": "Primicias",
-      "author_handle": "@Primicias",
-      "verified_official": true,
-      "text": "La Refinería Esmeraldas, la más grande de Ecuador, estaba fuera de operación desde el 27 de diciembre, tras las fuertes lluvias del 24 y el 25 de diciembre en Esmeraldas. https://t.co/yyoMF3XYpg https://t.co/PQzUVsIOhX",
-      "category": "Economía",
-      "city": "Esmeraldas",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/Primicias/status/2139021445254590791",
-      "image_url": "https://pbs.twimg.com/media/Ha9R9c8WkAA60u6.jpg",
-      "published_at": "2027-01-01T10:30:28-05:00",
-      "importance": 3
-    },
-    {
       "id": "2139018811236130883",
       "kind": "sports",
       "author_name": "MROFF",
@@ -348,23 +397,6 @@
       "importance": 4
     },
     {
-      "id": "2138998694347149350",
-      "kind": "sports",
-      "author_name": "MROFF",
-      "author_handle": "@MrOFFSIDER",
-      "verified_official": true,
-      "text": "Bienvenidos al repaso de lo más destacado del fútbol ecuatoriano en 2026, mes a mes.\n\nEnero estuvo marcado por el mercado de pases y los cambios de entrenador. Barcelona SC despidió a Ismael Rescalvo, contrató al venezolano César Farías y renovó su plantel con 14 refuerzos, https://t.co/SVsSb8krOp",
-      "category": "Deportes",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/MrOFFSIDER/status/2138998694347149350",
-      "image_url": "https://pbs.twimg.com/media/Ha5OKK8WoAAS1Tt.jpg",
-      "published_at": "2027-01-01T09:00:04-05:00",
-      "importance": 2
-    },
-    {
       "id": "2138996343683035498",
       "kind": "quito_traffic",
       "author_name": "AMTQuito",
@@ -416,23 +448,6 @@
       "importance": 3
     },
     {
-      "id": "2138994929225409018",
-      "kind": "trending",
-      "author_name": "El Universo",
-      "author_handle": "@eluniversocom",
-      "verified_official": true,
-      "text": "#Ecuador preside el Consejo de Derechos Humanos de la ONU desde este 1 de enero https://t.co/uUNeXXfYOf https://t.co/A0HhTMXfx9",
-      "category": "Política",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/eluniversocom/status/2138994929225409018",
-      "image_url": "https://pbs.twimg.com/media/Ha88jUfXsAE3YQ_.jpg",
-      "published_at": "2027-01-01T08:45:06-05:00",
-      "importance": 3
-    },
-    {
       "id": "2138984130721300757",
       "kind": "quito_traffic",
       "author_name": "AMTQuito",
@@ -447,23 +462,6 @@
       "url": "https://x.com/AMT_Quito/status/2138984130721300757",
       "image_url": "https://pbs.twimg.com/media/Ha8yue3WwAA8rGX.jpg",
       "published_at": "2027-01-01T08:02:11-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2138980406892335436",
-      "kind": "quito_traffic",
-      "author_name": "AMTQuito",
-      "author_handle": "@AMT_Quito",
-      "verified_official": true,
-      "text": "🚨 #CierreVialQuito | Por siniestro de tránsito.\n\n📍 Sector: San José del Condado \n🛣️ Dirección: av. Antonio José de Sucre y La Prensa \n🚫 Cierre: carril derecho (dentro del paso deprimido)\n🔀 Sentido: occidente - oriente \n\n⚠️ Conduce con precaución. https://t.co/GdSuMtgMVz",
-      "category": "Movilidad",
-      "city": "Quito",
-      "corridor": "Av. Antonio José de Sucre y La Prensa, San José del Condado (paso deprimido)",
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/AMT_Quito/status/2138980406892335436",
-      "image_url": "https://pbs.twimg.com/media/Ha8vV0fWoAAQnrf.jpg",
-      "published_at": "2027-01-01T07:47:23-05:00",
       "importance": 3
     },
     {
