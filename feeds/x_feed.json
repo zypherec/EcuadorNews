@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2027-01-01T15:13:21-05:00",
+  "generated_at": "2027-01-01T16:06:19-05:00",
   "source": "grok_x",
   "pulse": {
     "headline": "Toque de queda del 4 al 10 de enero y Corte IDH frena traslado de Jorge Glas",
@@ -9,19 +9,38 @@
   },
   "topics": [
     {
+      "id": "el_nino_emergencia",
+      "title": "Inundación en Balzar y fin de la búsqueda en Atacames-Súa ante la amenaza de El Niño",
+      "summary": "Teleamazonas reporta agua hasta la cintura en la vía Los Palitos, en Balzar, y El Universo informó que concluyó la búsqueda de desaparecidos en la vía Atacames-Súa. Primicias advierte que las inundaciones de 2026 anticipan los desafíos de 2027, con 460 centros de salud en zonas de riesgo.",
+      "community_pulse": "Teleamazonas, El Universo y Primicias difunden imágenes de la inundación en Balzar, el cierre de la búsqueda y el llamado de expertos a preparar contingencias.",
+      "urgency": "alta",
+      "category": "Sociedad",
+      "city": "Nacional",
+      "image_url": "https://pbs.twimg.com/media/Ha-aamAWEAARKoz.jpg",
+      "post_ids": [
+        "2139076069424594970",
+        "2139098132105367922",
+        "2139033829050356174",
+        "2139010424917856591",
+        "2138998972618309749"
+      ],
+      "updated_at": "2027-01-01T15:35:11-05:00"
+    },
+    {
       "id": "toque_de_queda",
       "title": "Noboa decreta toque de queda del 4 al 10 de enero",
-      "summary": "El presidente Daniel Noboa emitió el decreto que dispone un toque de queda del 4 al 10 de enero, informó El Universo, que también publicó los horarios de las terminales terrestres de Guayaquil durante la medida.",
+      "summary": "El presidente Daniel Noboa emitió el decreto que dispone un toque de queda del 4 al 10 de enero, informó El Universo. Teleamazonas y El Universo reportan que las terminales terrestres de Guayaquil ajustan sus horarios durante la medida.",
       "community_pulse": "Medios verificados y cuentas informativas difunden horarios del toque de queda; los detalles de provincias difundidos por cuentas no verificadas aún no aparecen en cuentas oficiales.",
       "urgency": "alta",
       "category": "Seguridad",
       "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/Ha-O-i8XcAAX0c0.jpg",
+      "image_url": "https://pbs.twimg.com/media/Ha-VRlvWIAAUgGp.jpg",
       "post_ids": [
+        "2139092482075791799",
         "2139085555283395003",
         "2139056679425610112"
       ],
-      "updated_at": "2027-01-01T14:45:13-05:00"
+      "updated_at": "2027-01-01T15:12:44-05:00"
     },
     {
       "id": "quito_siniestros_feriado",
@@ -42,23 +61,6 @@
         "2138974734234603884"
       ],
       "updated_at": "2027-01-01T14:22:51-05:00"
-    },
-    {
-      "id": "el_nino_emergencia",
-      "title": "Inundación en Balzar y fin de la búsqueda en Atacames-Súa ante la amenaza de El Niño",
-      "summary": "Teleamazonas reporta agua hasta la cintura en la vía Los Palitos, en Balzar, y El Universo informó que concluyó la búsqueda de desaparecidos en la vía Atacames-Súa. Primicias advierte que las inundaciones de 2026 anticipan los desafíos de 2027, con 460 centros de salud en zonas de riesgo.",
-      "community_pulse": "Teleamazonas, El Universo y Primicias difunden imágenes de la inundación en Balzar, el cierre de la búsqueda y el llamado de expertos a preparar contingencias.",
-      "urgency": "alta",
-      "category": "Sociedad",
-      "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/ext_tw_video_thumb/2139076019332022274/pu/img/2-RB4DH34Jor60-O.jpg",
-      "post_ids": [
-        "2139076069424594970",
-        "2139033829050356174",
-        "2139010424917856591",
-        "2138998972618309749"
-      ],
-      "updated_at": "2027-01-01T14:07:31-05:00"
     },
     {
       "id": "glas_corte_idh",
@@ -111,6 +113,40 @@
     }
   ],
   "posts": [
+    {
+      "id": "2139098132105367922",
+      "kind": "trending",
+      "author_name": "Primicias",
+      "author_handle": "@Primicias",
+      "verified_official": true,
+      "text": "🌧️ El 2027 pone a Ecuador frente a la amenaza de El Niño. ¿Qué tan fuerte puede ser y qué está en riesgo? Infórmate antes de que arrecie.\n🔗 https://t.co/n9k7nv98hi https://t.co/WpA611lo08",
+      "category": "Sociedad",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Primicias/status/2139098132105367922",
+      "image_url": "https://pbs.twimg.com/media/Ha-aamAWEAARKoz.jpg",
+      "published_at": "2027-01-01T15:35:11-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2139092482075791799",
+      "kind": "breaking",
+      "author_name": "Teleamazonas",
+      "author_handle": "@teleamazonasec",
+      "verified_official": true,
+      "text": "Terminales de Guayaquil ajustan horarios del 4 al 10 de enero por toque de queda. Lee aquí: https://t.co/0zJlkdkt1n https://t.co/FJHX5oo91j",
+      "category": "Seguridad",
+      "city": "Guayaquil",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/teleamazonasec/status/2139092482075791799",
+      "image_url": "https://pbs.twimg.com/media/Ha-VRlvWIAAUgGp.jpg",
+      "published_at": "2027-01-01T15:12:44-05:00",
+      "importance": 3
+    },
     {
       "id": "2139085555283395003",
       "kind": "breaking",
@@ -248,23 +284,6 @@
       "importance": 5
     },
     {
-      "id": "2139053884895084931",
-      "kind": "sports",
-      "author_name": "StudioFutbolEC",
-      "author_handle": "@StudioFutbolEC",
-      "verified_official": true,
-      "text": "🟡⚫ ¡CON LA MIRA EN LO MÁS ALTO!\n\nMauricio Larriera asumió el reto de dirigir a Barcelona SC y dejó un mensaje claro en el canal oficial del club:\n\n\"Volver a ser campeón. Es una obligación. Ojalá que dentro de un año estemos todos abrazados celebrando un campeonato y que el https://t.co/g4banOi88V",
-      "category": "Deportes",
-      "city": "Guayaquil",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/StudioFutbolEC/status/2139053884895084931",
-      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2139053784131043328/img/RazgmzR-Zslx7U5K.jpg",
-      "published_at": "2027-01-01T12:39:22-05:00",
-      "importance": 2
-    },
-    {
       "id": "2139050769919660531",
       "kind": "quito_traffic",
       "author_name": "AMTQuito",
@@ -331,23 +350,6 @@
       "image_url": "https://pbs.twimg.com/media/Ha9dQemWcAAfKxC.jpg",
       "published_at": "2027-01-01T11:08:00-05:00",
       "importance": 2
-    },
-    {
-      "id": "2139030639198314817",
-      "kind": "breaking",
-      "author_name": "Teleamazonas",
-      "author_handle": "@teleamazonasec",
-      "verified_official": true,
-      "text": "Cerrada la vía Pallatanga–Cumandá por deslizamientos y avalanchas; usa rutas alternas. Lee aquí: https://t.co/MqH9kAEcRv https://t.co/7kjgS6pW9t",
-      "category": "Movilidad",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/teleamazonasec/status/2139030639198314817",
-      "image_url": "https://pbs.twimg.com/media/Ha9dBxNXYAArfLS.jpg",
-      "published_at": "2027-01-01T11:07:00-05:00",
-      "importance": 4
     },
     {
       "id": "2139028883060003057",
