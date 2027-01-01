@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2027-01-01T06:05:58-05:00",
+  "generated_at": "2027-01-01T07:10:40-05:00",
   "source": "grok_x",
   "pulse": {
     "headline": "El Niño suma 112 fallecidos y Ecuador inicia 2027 con ISD diferenciado",
@@ -11,7 +11,7 @@
     {
       "id": "el_nino_emergencia",
       "title": "El Niño deja 112 fallecidos y más de 395.000 afectados al cierre de 2026",
-      "summary": "Según la Secretaría de Riesgos citada por Primicias y El Comercio, al 31 de diciembre las lluvias dejan 112 fallecidos y 395.728 personas afectadas. En Guayaquil, fuertes lluvias golpearon el oeste de la ciudad y el río Aneta se desbordó a la altura del km 22 de la vía a la Costa.",
+      "summary": "Según la Secretaría de Riesgos citada por Primicias y El Comercio, al 31 de diciembre las lluvias dejan 112 fallecidos y 395.728 personas afectadas. En Guayaquil, el río Aneta se desbordó a la altura del km 22 de la vía a la Costa.",
       "community_pulse": "Expreso alertó a los conductores de la vía a la Costa por el desbordamiento, y la Secretaría de Comunicación difundió la atención a familias afectadas.",
       "urgency": "urgente",
       "category": "Sociedad",
@@ -21,8 +21,7 @@
         "2138828954068791324",
         "2138814934708314565",
         "2138807173849202915",
-        "2138806433697194155",
-        "2138773947839820042"
+        "2138806433697194155"
       ],
       "updated_at": "2026-12-31T21:45:34-05:00"
     },
@@ -45,7 +44,7 @@
       "id": "muere_pato_borja",
       "title": "Fallece Patricio 'Pato' Borja, emblemática voz de la radio ecuatoriana",
       "summary": "El locutor y productor radial quiteño Patricio 'Pato' Borja falleció el 31 de diciembre en Quito. Su hijo Stefano Borja recordó su legado en una carta.",
-      "community_pulse": "Medios como Teleamazonas, Primicias y clubes como Independiente del Valle publicaron mensajes de pesar y recopilaron reacciones de familiares, amigos y figuras públicas.",
+      "community_pulse": "Primicias recopiló reacciones de familiares, amigos y figuras públicas, e Independiente del Valle publicó su nota de pesar.",
       "urgency": "alta",
       "category": "Sociedad",
       "city": "Quito",
@@ -53,9 +52,7 @@
       "post_ids": [
         "2138805192925540824",
         "2138802741527068987",
-        "2138794899260490206",
-        "2138786117704905157",
-        "2138781375750648131"
+        "2138794899260490206"
       ],
       "updated_at": "2026-12-31T20:11:09-05:00"
     },
@@ -111,6 +108,23 @@
     }
   ],
   "posts": [
+    {
+      "id": "2138957475474968920",
+      "kind": "trending",
+      "author_name": "ATM TRÁNSITO",
+      "author_handle": "@ATM_Transito",
+      "verified_official": true,
+      "text": "🚨 Se registra un #Siniestro de tránsito en la Vía a Daule, cerca del hotel Las Palmas, en sentido hacia el centro.\n\nPersonal de la #ATM coordina la atención y control del tránsito en el sitio.\n\n#CiudadDeTodos https://t.co/AXWABsEqpm",
+      "category": "Movilidad",
+      "city": "Guayaquil",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/ATM_Transito/status/2138957475474968920",
+      "image_url": "https://pbs.twimg.com/media/Ha8ae4-W8AATrJb.jpg",
+      "published_at": "2027-01-01T06:16:16-05:00",
+      "importance": 2
+    },
     {
       "id": "2138948614600655160",
       "kind": "trending",
@@ -449,74 +463,6 @@
       "url": "https://x.com/FFAAECUADOR/status/2138791541263200339",
       "image_url": "https://pbs.twimg.com/media/Ha6DdhiXYAEYdKK.jpg",
       "published_at": "2026-12-31T19:16:54-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2138786117704905157",
-      "kind": "trending",
-      "author_name": "Teleamazonas",
-      "author_handle": "@teleamazonasec",
-      "verified_official": true,
-      "text": "Falleció en #Quito el locutor Patricio «Pato» Borja este 31 de diciembre. Amplía aquí: https://t.co/4jjdm5nixq https://t.co/BwKoOQkMCh",
-      "category": "Sociedad",
-      "city": "Quito",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/teleamazonasec/status/2138786117704905157",
-      "image_url": "https://pbs.twimg.com/media/Ha5-o0-XYAAWTCo.jpg",
-      "published_at": "2026-12-31T18:55:21-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2138786106049237456",
-      "kind": "breaking",
-      "author_name": "Diario Expreso",
-      "author_handle": "@Expresoec",
-      "verified_official": true,
-      "text": "El tránsito de hoy:\n\n📍En Guayaquil, las gasolineras tienen largas filas de vehículos que buscan abastecerse para la jornada de mañana 1 de enero. Esto debido a que se suministrar combustible hasta las 22:00 de hoy, 31 de diciembre dispuesta por el Benemérito Cuerpo de Bomberos https://t.co/IztALtecQX",
-      "category": "Economía",
-      "city": "Guayaquil",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/Expresoec/status/2138786106049237456",
-      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138786059966185472/img/9Lkpxt2ex5QWZ-Bk.jpg",
-      "published_at": "2026-12-31T18:55:19-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2138781375750648131",
-      "kind": "trending",
-      "author_name": "Primicias",
-      "author_handle": "@Primicias",
-      "verified_official": true,
-      "text": "El reconocido radiodifusor ‘Pato’ Borja falleció este 31 de diciembre de 2026 en Quito. Su pasión por el Deportivo Quito estuvo presente en su largo paso por los medios de comunicación. https://t.co/a0bEQjbFJr https://t.co/1us3YFOgYs",
-      "category": "Sociedad",
-      "city": "Quito",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/Primicias/status/2138781375750648131",
-      "image_url": "https://pbs.twimg.com/media/Ha56U7xWsAAx6m9.jpg",
-      "published_at": "2026-12-31T18:36:31-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2138773947839820042",
-      "kind": "breaking",
-      "author_name": "Diario Expreso",
-      "author_handle": "@Expresoec",
-      "verified_official": true,
-      "text": "Pasadas las 16:00 de este jueves se registraron fuertes lluvias en varios sectores del oeste de Guayaquil, incluyendo la vía a la costa, Los Ceibos, Prosperina y la vía Perimetral, lo que provocó anegaciones en arterias principales como las avenidas del Bombero y Leopoldo Carrera. \n\nDebido a la acumulación de agua y el desbordamiento de un canal, el paso para vehículos livianos permanece restringido de manera temporal en el kilómetro 96 de la vía a la costa, en el sentido que conecta el peaje de Chongón con Cerecita.\n\nAnte este panorama, el gerente de Segura EP, Álex Anchundia, pidió a la ciudadanía tomar las precauciones del caso, ya que se prevé que las precipitaciones continúen de forma variada en distintos puntos de la ciudad. \n\nAsimismo, las autoridades recomendaron mantenerse atentos en las zonas bajas debido a la pleamar pronosticada para la 01:00 de este viernes 1 de enero.",
-      "category": "Sociedad",
-      "city": "Guayaquil",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/Expresoec/status/2138773947839820042",
-      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138770827587784704/img/AdB6wTAd8shl4HJD.jpg",
-      "published_at": "2026-12-31T18:07:00-05:00",
       "importance": 3
     }
   ]
