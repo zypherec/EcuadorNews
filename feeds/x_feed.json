@@ -1,48 +1,48 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2027-01-01T09:18:45-05:00",
+  "generated_at": "2027-01-01T10:19:56-05:00",
   "source": "grok_x",
   "pulse": {
-    "headline": "Pasaje de USD 0,40 en Quito y balance de El Niño marcan el inicio de 2027",
-    "summary": "Desde este 1 de enero el pasaje en Quito cuesta USD 0,40 y en parroquias rurales llega hasta USD 2,45, en medio de críticas por la falta de control al transporte. Las lluvias de El Niño dejan 112 fallecidos y 395.728 afectados, y expertos piden prepararse para 2027.",
-    "quito_traffic_summary": "La AMT reporta cierres de carril por siniestros en la Río Amazonas (Los Chillos), la av. Oswaldo Guayasamín (Cumbayá), la av. Antonio José de Sucre y la av. Simón Bolívar, y el ECU 911 mantiene cerrada la vía Rumisitana – Las Antenas en Nanegalito."
+    "headline": "Pasaje de USD 0,40 en Quito y salario de USD 500 marcan el inicio de 2027",
+    "summary": "Desde este 1 de enero el pasaje en Quito cuesta USD 0,40 y el salario básico sube a USD 500, lo que reajusta aportes al IESS, décimos y multas de tránsito. Expertos piden prepararse para El Niño en 2027, mientras el Inamhi prevé lluvias en Quito y Pichincha.",
+    "quito_traffic_summary": "La AMT reporta cierres de carril por siniestros en la Río Amazonas y la Lizardo García, la av. Oswaldo Guayasamín (Cumbayá) y la av. Simón Bolívar (Calderón), y el ECU 911 mantiene cerrada la vía Rumisitana – Las Antenas en Nanegalito."
   },
   "topics": [
     {
       "id": "el_nino_emergencia",
-      "title": "El Niño deja 112 fallecidos y expertos piden prepararse para 2027",
-      "summary": "Al 31 de diciembre las lluvias dejan 112 fallecidos y 395.728 personas afectadas, según la Secretaría de Riesgos citada por El Comercio. Primicias advierte que 460 centros de salud están en zonas de riesgo y que expertos piden contingencias antes del primer trimestre.",
-      "community_pulse": "Medios como Primicias y Teleamazonas comparten el balance y el pronóstico del Inamhi, que prevé lluvias moderadas este 1 de enero.",
+      "title": "Expertos piden prepararse para El Niño en 2027 mientras siguen las lluvias",
+      "summary": "Primicias advierte que las inundaciones de 2026 anticipan los desafíos de 2027, con 460 centros de salud en zonas de riesgo y cultivos expuestos. El Inamhi prevé lluvias moderadas y chubascos en Quito y Pichincha este 1 de enero.",
+      "community_pulse": "Primicias, Teleamazonas y El Universo comparten el pronóstico de lluvias y el llamado de expertos y empresarios a preparar contingencias.",
       "urgency": "alta",
       "category": "Sociedad",
       "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/Ha9AOsWWEAAMQkR.jpg",
+      "image_url": "https://pbs.twimg.com/ext_tw_video_thumb/2139010345469423616/pu/img/_ZOAA9gK6jK6qNhX.jpg",
       "post_ids": [
+        "2139010424917856591",
         "2138998972618309749",
-        "2138996741319835726",
-        "2138828954068791324"
+        "2138996741319835726"
       ],
-      "updated_at": "2027-01-01T09:01:10-05:00"
+      "updated_at": "2027-01-01T09:46:40-05:00"
     },
     {
       "id": "quito_siniestros_feriado",
       "title": "Siniestros cierran carriles en Los Chillos, Cumbayá y Calderón",
-      "summary": "La AMT reporta cierres de carril por siniestros en la Río Amazonas y Río Santiago (Los Chillos), la av. Oswaldo Guayasamín, la av. Antonio José de Sucre y La Prensa y la av. Simón Bolívar. El ECU 911 informa que la vía Rumisitana – Las Antenas, en Nanegalito, está cerrada por deslizamiento de tierra.",
+      "summary": "La AMT reporta cierres de carril por siniestros en la Río Amazonas y Río Santiago, la Lizardo García y General Veintimilla, la av. Oswaldo Guayasamín, la av. Antonio José de Sucre y la av. Simón Bolívar. El ECU 911 informa que la vía Rumisitana – Las Antenas, en Nanegalito, está cerrada por deslizamiento de tierra.",
       "community_pulse": "La AMT recuerda que en el feriado hay libre circulación vehicular y pide conducir con precaución en cada cierre que publica.",
       "urgency": "alta",
       "category": "Movilidad",
       "city": "Quito",
-      "image_url": "https://pbs.twimg.com/media/Ha891PzXcAAGETv.jpg",
+      "image_url": "https://pbs.twimg.com/media/Ha9JS-WXoAAzooe.jpg",
       "post_ids": [
+        "2139008946480324929",
         "2138996343683035498",
         "2138984130721300757",
         "2138980406892335436",
         "2138974734234603884",
         "2138971292258726195",
-        "2138948614600655160",
-        "2138827852216774835"
+        "2138948614600655160"
       ],
-      "updated_at": "2027-01-01T08:50:43-05:00"
+      "updated_at": "2027-01-01T09:40:48-05:00"
     },
     {
       "id": "pasaje_quito_040",
@@ -62,18 +62,16 @@
     },
     {
       "id": "futbol_ecuatoriano_mercado",
-      "title": "Mercado de pases: Liga, Aucas y Deportivo Cuenca arman plantel para 2027",
-      "summary": "Anderson Julio recibió una propuesta de Liga de Quito, Aucas mantendrá a cuatro jugadores y Joaquín Enrico tiene todo acordado con Deportivo Cuenca, según MrOFFSIDER.",
-      "community_pulse": "MrOFFSIDER concentra los reportes de fichajes, atribuidos a periodistas deportivos, y publicó un repaso del fútbol ecuatoriano en 2026.",
+      "title": "Anderson Julio analiza una propuesta de Liga de Quito para 2027",
+      "summary": "Anderson Julio recibió una propuesta económica de Liga Deportiva Universitaria, según MrOFFSIDER, que además publica un repaso mes a mes del fútbol ecuatoriano en 2026.",
+      "community_pulse": "MrOFFSIDER concentra los reportes de fichajes, atribuidos a periodistas deportivos, y su repaso del año futbolístico.",
       "urgency": "normal",
       "category": "Deportes",
       "city": "Nacional",
       "image_url": "https://pbs.twimg.com/media/Ha5OKK8WoAAS1Tt.jpg",
       "post_ids": [
         "2138998694347149350",
-        "2138852716919013864",
-        "2138837617177432372",
-        "2138832607785722223"
+        "2138852716919013864"
       ],
       "updated_at": "2027-01-01T09:00:04-05:00"
     },
@@ -108,6 +106,91 @@
     }
   ],
   "posts": [
+    {
+      "id": "2139014470429008340",
+      "kind": "trending",
+      "author_name": "El Universo",
+      "author_handle": "@eluniversocom",
+      "verified_official": true,
+      "text": "Con buses de otras rutas, la Troncal 3 de la Metrovía empezó a operar este 1 de enero https://t.co/oTu4GpIKNQ https://t.co/lx76LST5GK",
+      "category": "Movilidad",
+      "city": "Guayaquil",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/eluniversocom/status/2139014470429008340",
+      "image_url": "https://pbs.twimg.com/media/Ha9OUybWAAATdJ0.jpg",
+      "published_at": "2027-01-01T10:02:45-05:00",
+      "importance": 2
+    },
+    {
+      "id": "2139010424917856591",
+      "kind": "trending",
+      "author_name": "El Universo",
+      "author_handle": "@eluniversocom",
+      "verified_official": true,
+      "text": "Lluvias y chubascos se esperan en Quito y Pichincha para el primer día del año 2027 https://t.co/f8pCXfNf1Y https://t.co/KR96z2bauZ",
+      "category": "Sociedad",
+      "city": "Quito",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/eluniversocom/status/2139010424917856591",
+      "image_url": "https://pbs.twimg.com/ext_tw_video_thumb/2139010345469423616/pu/img/_ZOAA9gK6jK6qNhX.jpg",
+      "published_at": "2027-01-01T09:46:40-05:00",
+      "importance": 2
+    },
+    {
+      "id": "2139010060881719741",
+      "kind": "trending",
+      "author_name": "Primicias",
+      "author_handle": "@Primicias",
+      "verified_official": true,
+      "text": "La ampliación de la avenida Amazonas, norte de Quito, tiene un avance del 43%; mientras ciudadanos cuestionan el impacto ambiental de la obra.  https://t.co/w5vYWzgrFt https://t.co/JlU5ds5RsU",
+      "category": "Movilidad",
+      "city": "Quito",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Primicias/status/2139010060881719741",
+      "image_url": "https://pbs.twimg.com/media/Ha9KUK1XkAAZIYn.jpg",
+      "published_at": "2027-01-01T09:45:14-05:00",
+      "importance": 2
+    },
+    {
+      "id": "2139008946480324929",
+      "kind": "quito_traffic",
+      "author_name": "AMTQuito",
+      "author_handle": "@AMT_Quito",
+      "verified_official": true,
+      "text": "🚨 #CierreVialQuito | Por siniestro de tránsito.\n\n📍 Sector: Los Chillos\n🛣️ Dirección: Lizardo García y General Veintimilla\n🚫 Cierre: un carril sobre Lizardo García \n\n⚠️ Conduce con precaución. https://t.co/stODlgYgDQ",
+      "category": "Movilidad",
+      "city": "Quito",
+      "corridor": "Lizardo García y General Veintimilla",
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/AMT_Quito/status/2139008946480324929",
+      "image_url": "https://pbs.twimg.com/media/Ha9JS-WXoAAzooe.jpg",
+      "published_at": "2027-01-01T09:40:48-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2139006293520113842",
+      "kind": "trending",
+      "author_name": "Primicias",
+      "author_handle": "@Primicias",
+      "verified_official": true,
+      "text": "El aumento del salario básico a USD 500 en Ecuador para 2027 reajusta los aportes al IESS, los décimos, las pensiones alimenticias, las multas de tránsito y los techos de vivienda. Conoce las claves y los nuevos montos que regirán desde enero. https://t.co/7cDSTzR3Jn https://t.co/qH8fyJw2f3",
+      "category": "Economía",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Primicias/status/2139006293520113842",
+      "image_url": "https://pbs.twimg.com/media/Ha9G426XIAAaenZ.jpg",
+      "published_at": "2027-01-01T09:30:15-05:00",
+      "importance": 3
+    },
     {
       "id": "2138998979316646039",
       "kind": "trending",
@@ -415,23 +498,6 @@
       "importance": 3
     },
     {
-      "id": "2138957475474968920",
-      "kind": "trending",
-      "author_name": "ATM TRÁNSITO",
-      "author_handle": "@ATM_Transito",
-      "verified_official": true,
-      "text": "🚨 Se registra un #Siniestro de tránsito en la Vía a Daule, cerca del hotel Las Palmas, en sentido hacia el centro.\n\nPersonal de la #ATM coordina la atención y control del tránsito en el sitio.\n\n#CiudadDeTodos https://t.co/AXWABsEqpm",
-      "category": "Movilidad",
-      "city": "Guayaquil",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/ATM_Transito/status/2138957475474968920",
-      "image_url": "https://pbs.twimg.com/media/Ha8ae4-W8AATrJb.jpg",
-      "published_at": "2027-01-01T06:16:16-05:00",
-      "importance": 2
-    },
-    {
       "id": "2138948614600655160",
       "kind": "trending",
       "author_name": "AMTQuito",
@@ -464,74 +530,6 @@
       "image_url": "https://pbs.twimg.com/media/Ha5cGFLWUAEHA_Z.png",
       "published_at": "2026-12-31T23:20:00-05:00",
       "importance": 2
-    },
-    {
-      "id": "2138837617177432372",
-      "kind": "sports",
-      "author_name": "MROFF",
-      "author_handle": "@MrOFFSIDER",
-      "verified_official": true,
-      "text": "Joaquín Enrico tiene todo acordado para jugar en Deportivo Cuenca durante la temporada 2027, según Martín Álvarez Serrano [@MartinAlvarezs0]. El arquero argentino de 25 años llegará a préstamo por un año desde San Telmo, club de la Primera Nacional, segunda categoría de su país. En 2026 disputó 36 partidos y mantuvo su arco en cero en 14, el 39 % de sus presentaciones. El Expreso Austral ya incorporó a Guillermo Rodríguez, Braian Ramírez, Gonzalo Mottes y Jean Bone para el plantel que dirige Andrés Yllana.",
-      "category": "Deportes",
-      "city": "Cuenca",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/MrOFFSIDER/status/2138837617177432372",
-      "image_url": "https://pbs.twimg.com/media/Ha40L3BW4AIWgda.png",
-      "published_at": "2026-12-31T22:20:00-05:00",
-      "importance": 2
-    },
-    {
-      "id": "2138832607785722223",
-      "kind": "sports",
-      "author_name": "MROFF",
-      "author_handle": "@MrOFFSIDER",
-      "verified_official": true,
-      "text": "Aucas mantendrá a Mateo Burdisso, Michael Carcelén, Agostino Spina y Luis Gustavino para la temporada 2027. Spina, mediocampista argentino de 25 años, fue titular en los 35 partidos que disputó durante la LigaEcuabet 2026 y acumuló 3.119 minutos. El conjunto oriental llega a nueve futbolistas confirmados este 31 de diciembre, tras anunciar también la continuidad de Álex Zova, Maverik Vera, Christopher Zambrano, Robinho Quiñónez y Braian Oyola. El equipo de Norberto Araujo iniciará su participación en la Copa Libertadores el 18 de febrero, cuando reciba a Montevideo City Torque por la fase 2.",
-      "category": "Deportes",
-      "city": "Quito",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/MrOFFSIDER/status/2138832607785722223",
-      "image_url": "https://pbs.twimg.com/media/Ha4zjCgWUAAX7zp.png",
-      "published_at": "2026-12-31T22:00:05-05:00",
-      "importance": 2
-    },
-    {
-      "id": "2138828954068791324",
-      "kind": "breaking",
-      "author_name": "El Comercio",
-      "author_handle": "@elcomerciocom",
-      "verified_official": true,
-      "text": "🌧️⟫https://t.co/g7M4ITPBni este 31 de diciembre se registran 112 personas fallecidas, mientras que 395 728 tiene algún tipo de afectación en las 24 provincias del país🚨 https://t.co/SDg5sIFo8z",
-      "category": "Sociedad",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/elcomerciocom/status/2138828954068791324",
-      "image_url": "https://pbs.twimg.com/media/Ha6lmHoWwAAFbbo.jpg",
-      "published_at": "2026-12-31T21:45:34-05:00",
-      "importance": 4
-    },
-    {
-      "id": "2138827852216774835",
-      "kind": "quito_traffic",
-      "author_name": "AMTQuito",
-      "author_handle": "@AMT_Quito",
-      "verified_official": true,
-      "text": "🚨 #CierreVialQuito | Por siniestro de tránsito.\n\n📍 Sector: UIDE             \n🛣️ Dirección: av. Simón Bolívar  \n⚠️ Cierre: carril izquierdo \n↔️ Sentido: sur-norte\n\n⚠️ Conduce con precaución https://t.co/gBCVUKzuBu",
-      "category": "Movilidad",
-      "city": "Quito",
-      "corridor": "Av. Simón Bolívar, sector UIDE (sur-norte)",
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/AMT_Quito/status/2138827852216774835",
-      "image_url": "https://pbs.twimg.com/media/Ha6kmLdXUAAhJNX.jpg",
-      "published_at": "2026-12-31T21:41:12-05:00",
-      "importance": 3
     }
   ]
 }
