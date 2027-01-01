@@ -1,13 +1,51 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2027-01-01T10:19:56-05:00",
+  "generated_at": "2027-01-01T11:18:24-05:00",
   "source": "grok_x",
   "pulse": {
     "headline": "Pasaje de USD 0,40 en Quito y salario de USD 500 marcan el inicio de 2027",
     "summary": "Desde este 1 de enero el pasaje en Quito cuesta USD 0,40 y el salario básico sube a USD 500, lo que reajusta aportes al IESS, décimos y multas de tránsito. Expertos piden prepararse para El Niño en 2027, mientras el Inamhi prevé lluvias en Quito y Pichincha.",
-    "quito_traffic_summary": "La AMT reporta cierres de carril por siniestros en la Río Amazonas y la Lizardo García, la av. Oswaldo Guayasamín (Cumbayá) y la av. Simón Bolívar (Calderón), y el ECU 911 mantiene cerrada la vía Rumisitana – Las Antenas en Nanegalito."
+    "quito_traffic_summary": "La AMT reporta cierres de carril por siniestros en la Río Amazonas, la Lizardo García y la av. Oswaldo Guayasamín (Cumbayá) y ya habilitó la av. Simón Bolívar en Calderón, mientras el ECU 911 mantiene cerrada la vía Rumisitana – Las Antenas en Nanegalito."
   },
   "topics": [
+    {
+      "id": "quito_siniestros_feriado",
+      "title": "Siniestros cierran carriles en Los Chillos, Cumbayá y Calderón",
+      "summary": "La AMT reporta cierres de carril por siniestros en la Río Amazonas y Río Santiago, la Lizardo García y General Veintimilla, la av. Oswaldo Guayasamín y la av. Antonio José de Sucre; la av. Simón Bolívar, en Calderón, ya fue habilitada. El ECU 911 informa que la vía Rumisitana – Las Antenas, en Nanegalito, está cerrada por deslizamiento de tierra.",
+      "community_pulse": "La AMT recuerda que en el feriado hay libre circulación vehicular y pide conducir con precaución en cada cierre que publica.",
+      "urgency": "alta",
+      "category": "Movilidad",
+      "city": "Quito",
+      "image_url": "https://pbs.twimg.com/media/Ha9dQemWcAAfKxC.jpg",
+      "post_ids": [
+        "2139030892576166205",
+        "2139008946480324929",
+        "2138996343683035498",
+        "2138984130721300757",
+        "2138980406892335436",
+        "2138974734234603884",
+        "2138971292258726195",
+        "2138948614600655160"
+      ],
+      "updated_at": "2027-01-01T11:08:00-05:00"
+    },
+    {
+      "id": "pasaje_quito_040",
+      "title": "El pasaje en Quito sube a USD 0,40 desde este 1 de enero",
+      "summary": "Desde el 1 de enero de 2027 el pasaje urbano en Quito cuesta USD 0,40 y en parroquias rurales llega hasta USD 2,45. El Municipio informa que desde hoy supervisa con herramientas tecnológicas a los 2.896 buses de la flota, mientras Expreso recoge cuestionamientos por la falta de controles.",
+      "community_pulse": "Primicias, El Universo y Expreso difunden la nueva tarifa; Expreso recoge las quejas de pasajeros por infracciones y buses contaminantes, y el Municipio responde con su plan de supervisión.",
+      "urgency": "alta",
+      "category": "Economía",
+      "city": "Quito",
+      "image_url": "https://pbs.twimg.com/media/Ha9YApxWsAAsXGV.jpg",
+      "post_ids": [
+        "2139025121859834269",
+        "2138995768564318678",
+        "2138977779777445925",
+        "2138976095466664402"
+      ],
+      "updated_at": "2027-01-01T10:45:04-05:00"
+    },
     {
       "id": "el_nino_emergencia",
       "title": "Expertos piden prepararse para El Niño en 2027 mientras siguen las lluvias",
@@ -25,55 +63,20 @@
       "updated_at": "2027-01-01T09:46:40-05:00"
     },
     {
-      "id": "quito_siniestros_feriado",
-      "title": "Siniestros cierran carriles en Los Chillos, Cumbayá y Calderón",
-      "summary": "La AMT reporta cierres de carril por siniestros en la Río Amazonas y Río Santiago, la Lizardo García y General Veintimilla, la av. Oswaldo Guayasamín, la av. Antonio José de Sucre y la av. Simón Bolívar. El ECU 911 informa que la vía Rumisitana – Las Antenas, en Nanegalito, está cerrada por deslizamiento de tierra.",
-      "community_pulse": "La AMT recuerda que en el feriado hay libre circulación vehicular y pide conducir con precaución en cada cierre que publica.",
-      "urgency": "alta",
-      "category": "Movilidad",
-      "city": "Quito",
-      "image_url": "https://pbs.twimg.com/media/Ha9JS-WXoAAzooe.jpg",
-      "post_ids": [
-        "2139008946480324929",
-        "2138996343683035498",
-        "2138984130721300757",
-        "2138980406892335436",
-        "2138974734234603884",
-        "2138971292258726195",
-        "2138948614600655160"
-      ],
-      "updated_at": "2027-01-01T09:40:48-05:00"
-    },
-    {
-      "id": "pasaje_quito_040",
-      "title": "El pasaje en Quito sube a USD 0,40 desde este 1 de enero",
-      "summary": "Desde el 1 de enero de 2027 el pasaje urbano en Quito cuesta USD 0,40 y en parroquias rurales llega hasta USD 2,45. Expreso señala que el alza llega con cuestionamientos por la falta de controles a conductores y buses en mal estado.",
-      "community_pulse": "Primicias, El Universo y Expreso difunden la nueva tarifa; Expreso recoge las quejas de pasajeros por infracciones y buses contaminantes.",
-      "urgency": "alta",
-      "category": "Economía",
-      "city": "Quito",
-      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138994926801002496/img/GQOms9KV8gwd59j9.jpg",
-      "post_ids": [
-        "2138995768564318678",
-        "2138977779777445925",
-        "2138976095466664402"
-      ],
-      "updated_at": "2027-01-01T08:48:26-05:00"
-    },
-    {
-      "id": "futbol_ecuatoriano_mercado",
-      "title": "Anderson Julio analiza una propuesta de Liga de Quito para 2027",
-      "summary": "Anderson Julio recibió una propuesta económica de Liga Deportiva Universitaria, según MrOFFSIDER, que además publica un repaso mes a mes del fútbol ecuatoriano en 2026.",
-      "community_pulse": "MrOFFSIDER concentra los reportes de fichajes, atribuidos a periodistas deportivos, y su repaso del año futbolístico.",
+      "id": "futbol_repaso_2026",
+      "title": "MrOFFSIDER repasa el 2026 del fútbol ecuatoriano, del Mundial a la Supercopa",
+      "summary": "MrOFFSIDER publica un repaso mes a mes del fútbol ecuatoriano en 2026, con la Supercopa de Independiente del Valle en mayo y el fin del ciclo de Sebastián Beccacece en la Selección tras el Mundial.",
+      "community_pulse": "MrOFFSIDER publica el repaso en un hilo mes a mes; no se leyeron reacciones en sus respuestas.",
       "urgency": "normal",
       "category": "Deportes",
       "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/Ha5OKK8WoAAS1Tt.jpg",
+      "image_url": "https://pbs.twimg.com/media/Ha5VUuYXIAAYMQw.jpg",
       "post_ids": [
-        "2138998694347149350",
-        "2138852716919013864"
+        "2139028883060003057",
+        "2139018811236130883",
+        "2138998694347149350"
       ],
-      "updated_at": "2027-01-01T09:00:04-05:00"
+      "updated_at": "2027-01-01T11:00:01-05:00"
     },
     {
       "id": "policia_extorsion_los_rios",
@@ -107,20 +110,105 @@
   ],
   "posts": [
     {
-      "id": "2139014470429008340",
-      "kind": "trending",
-      "author_name": "El Universo",
-      "author_handle": "@eluniversocom",
+      "id": "2139030892576166205",
+      "kind": "quito_traffic",
+      "author_name": "AMTQuito",
+      "author_handle": "@AMT_Quito",
       "verified_official": true,
-      "text": "Con buses de otras rutas, la Troncal 3 de la Metrovía empezó a operar este 1 de enero https://t.co/oTu4GpIKNQ https://t.co/lx76LST5GK",
+      "text": "🚨 #Actualización | ¡Vía habilitada!\n\n📍 Sector: Calderón \n🛣️ Lugar: av. Simón Bolívar ( Portal Shopping) https://t.co/oqGzVVOU4S https://t.co/7vdQnmZ8rY",
       "category": "Movilidad",
-      "city": "Guayaquil",
+      "city": "Quito",
+      "corridor": "av. Simón Bolívar (Portal Shopping)",
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/AMT_Quito/status/2139030892576166205",
+      "image_url": "https://pbs.twimg.com/media/Ha9dQemWcAAfKxC.jpg",
+      "published_at": "2027-01-01T11:08:00-05:00",
+      "importance": 2
+    },
+    {
+      "id": "2139030639198314817",
+      "kind": "breaking",
+      "author_name": "Teleamazonas",
+      "author_handle": "@teleamazonasec",
+      "verified_official": true,
+      "text": "Cerrada la vía Pallatanga–Cumandá por deslizamientos y avalanchas; usa rutas alternas. Lee aquí: https://t.co/MqH9kAEcRv https://t.co/7kjgS6pW9t",
+      "category": "Movilidad",
+      "city": "Nacional",
       "corridor": null,
       "lat": null,
       "lon": null,
-      "url": "https://x.com/eluniversocom/status/2139014470429008340",
-      "image_url": "https://pbs.twimg.com/media/Ha9OUybWAAATdJ0.jpg",
-      "published_at": "2027-01-01T10:02:45-05:00",
+      "url": "https://x.com/teleamazonasec/status/2139030639198314817",
+      "image_url": "https://pbs.twimg.com/media/Ha9dBxNXYAArfLS.jpg",
+      "published_at": "2027-01-01T11:07:00-05:00",
+      "importance": 4
+    },
+    {
+      "id": "2139028883060003057",
+      "kind": "sports",
+      "author_name": "MROFF",
+      "author_handle": "@MrOFFSIDER",
+      "verified_official": true,
+      "text": "Julio comenzó con el fin del ciclo de Sebastián Beccacece en la Selección Nacional: \"No vamos a continuar\", confirmó el entrenador argentino en Ciudad de México tras la eliminación en el Mundial. Con el regreso de la LigaEcuabet, Emelec y Barcelona SC empataron 0-0 el 12 en el https://t.co/YXR4acOwpA",
+      "category": "Deportes",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/MrOFFSIDER/status/2139028883060003057",
+      "image_url": "https://pbs.twimg.com/media/Ha5VUuYXIAAYMQw.jpg",
+      "published_at": "2027-01-01T11:00:01-05:00",
+      "importance": 2
+    },
+    {
+      "id": "2139025121859834269",
+      "kind": "trending",
+      "author_name": "Municipio de Quito",
+      "author_handle": "@MunicipioQuito",
+      "verified_official": true,
+      "text": "🚌 #QuitoInforma | La modernización del transporte en la capital es obligatoria. Quito cuenta desde hoy con nuevas herramientas tecnológicas para supervisar la operación del transporte público convencional. Un total de 2.896 buses, que representan la totalidad de la flota, se https://t.co/2R0gMcUQNc",
+      "category": "Movilidad",
+      "city": "Quito",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/MunicipioQuito/status/2139025121859834269",
+      "image_url": "https://pbs.twimg.com/media/Ha9YApxWsAAsXGV.jpg",
+      "published_at": "2027-01-01T10:45:04-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2139021445254590791",
+      "kind": "trending",
+      "author_name": "Primicias",
+      "author_handle": "@Primicias",
+      "verified_official": true,
+      "text": "La Refinería Esmeraldas, la más grande de Ecuador, estaba fuera de operación desde el 27 de diciembre, tras las fuertes lluvias del 24 y el 25 de diciembre en Esmeraldas. https://t.co/yyoMF3XYpg https://t.co/PQzUVsIOhX",
+      "category": "Economía",
+      "city": "Esmeraldas",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Primicias/status/2139021445254590791",
+      "image_url": "https://pbs.twimg.com/media/Ha9R9c8WkAA60u6.jpg",
+      "published_at": "2027-01-01T10:30:28-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2139018811236130883",
+      "kind": "sports",
+      "author_name": "MROFF",
+      "author_handle": "@MrOFFSIDER",
+      "verified_official": true,
+      "text": "Mayo entregó el primer título ecuatoriano de la temporada: Independiente del Valle goleó 3-0 a Universidad Católica el 13 en el Estadio Gonzalo Pozo Ripalda y conquistó su segunda Supercopa Ecuador, con goles de Junior Sornoza, Mateo Carabajal y Ronald Briones. En la Copa https://t.co/H4yBpR5voB",
+      "category": "Deportes",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/MrOFFSIDER/status/2139018811236130883",
+      "image_url": "https://pbs.twimg.com/media/Ha5Thr_XoAEwuOK.jpg",
+      "published_at": "2027-01-01T10:20:00-05:00",
       "importance": 2
     },
     {
@@ -189,23 +277,6 @@
       "url": "https://x.com/Primicias/status/2139006293520113842",
       "image_url": "https://pbs.twimg.com/media/Ha9G426XIAAaenZ.jpg",
       "published_at": "2027-01-01T09:30:15-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2138998979316646039",
-      "kind": "trending",
-      "author_name": "El Universo",
-      "author_handle": "@eluniversocom",
-      "verified_official": true,
-      "text": "Resumen 2026: 174 toneladas de droga decomisadas en controles e intervenciones https://t.co/7qs4b2UOmW https://t.co/WnZTrxjlWp",
-      "category": "Seguridad",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/eluniversocom/status/2138998979316646039",
-      "image_url": "https://pbs.twimg.com/media/Ha9APGCWgAA7Gl6.jpg",
-      "published_at": "2027-01-01T09:01:12-05:00",
       "importance": 3
     },
     {
@@ -294,23 +365,6 @@
       "importance": 3
     },
     {
-      "id": "2138996045598101914",
-      "kind": "trending",
-      "author_name": "ATM TRÁNSITO",
-      "author_handle": "@ATM_Transito",
-      "verified_official": true,
-      "text": "🚨 Se registra un #Siniestro de tránsito en la Av. Narcisa de Jesús, cerca de la planta de agua de Interagua, en sentido hacia la Terminal Terrestre.\n\nPersonal de la #ATM coordina la atención y control del tránsito en el sitio.\n\n#CiudadDeTodos https://t.co/pIfMrbF0LV",
-      "category": "Movilidad",
-      "city": "Guayaquil",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/ATM_Transito/status/2138996045598101914",
-      "image_url": "https://pbs.twimg.com/media/Ha89jjQWgAA3isc.jpg",
-      "published_at": "2027-01-01T08:49:32-05:00",
-      "importance": 2
-    },
-    {
       "id": "2138995768564318678",
       "kind": "trending",
       "author_name": "Diario Expreso",
@@ -343,40 +397,6 @@
       "image_url": "https://pbs.twimg.com/media/Ha88jUfXsAE3YQ_.jpg",
       "published_at": "2027-01-01T08:45:06-05:00",
       "importance": 3
-    },
-    {
-      "id": "2138994172933648452",
-      "kind": "trending",
-      "author_name": "El Universo",
-      "author_handle": "@eluniversocom",
-      "verified_official": true,
-      "text": "Ley de Seguridad Social de la Policía Nacional entra en vigencia tras su publicación en el Registro Oficial https://t.co/Fp3pniUV1w https://t.co/v2U3la4H2D",
-      "category": "Política",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/eluniversocom/status/2138994172933648452",
-      "image_url": "https://pbs.twimg.com/media/Ha873UxWcAA7EQT.jpg",
-      "published_at": "2027-01-01T08:42:06-05:00",
-      "importance": 2
-    },
-    {
-      "id": "2138991189214773543",
-      "kind": "trending",
-      "author_name": "Primicias",
-      "author_handle": "@Primicias",
-      "verified_official": true,
-      "text": "Ecuador tendrá 15 acuerdos e instrumentos comerciales vigentes tras sumar a Corea del Sur el 28 de diciembre de 2026. El tratado con Canadá sigue a la espera de ratificación. https://t.co/43Lqk94n1s https://t.co/6cb5xe05YH",
-      "category": "Economía",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/Primicias/status/2138991189214773543",
-      "image_url": "https://pbs.twimg.com/media/Ha85JqHXIAAGpV3.jpg",
-      "published_at": "2027-01-01T08:30:14-05:00",
-      "importance": 2
     },
     {
       "id": "2138984130721300757",
@@ -512,23 +532,6 @@
       "url": "https://x.com/AMT_Quito/status/2138948614600655160",
       "image_url": "https://pbs.twimg.com/media/Ha8SbHyXIAAsmn_.jpg",
       "published_at": "2027-01-01T05:41:04-05:00",
-      "importance": 2
-    },
-    {
-      "id": "2138852716919013864",
-      "kind": "sports",
-      "author_name": "MROFF",
-      "author_handle": "@MrOFFSIDER",
-      "verified_official": true,
-      "text": "Anderson Julio recibió una propuesta económica de Liga Deportiva Universitaria, que analiza mientras está de vacaciones, aunque su prioridad es continuar en la MLS, según Sebastián Aconda Melo [@sebasaconda]. El delantero ecuatoriano de 30 años también despierta interés en https://t.co/KAlX4GaAQv",
-      "category": "Deportes",
-      "city": "Quito",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/MrOFFSIDER/status/2138852716919013864",
-      "image_url": "https://pbs.twimg.com/media/Ha5cGFLWUAEHA_Z.png",
-      "published_at": "2026-12-31T23:20:00-05:00",
       "importance": 2
     }
   ]
