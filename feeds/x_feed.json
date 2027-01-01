@@ -1,13 +1,32 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2027-01-01T16:06:19-05:00",
+  "generated_at": "2027-01-01T17:04:39-05:00",
   "source": "grok_x",
   "pulse": {
     "headline": "Toque de queda del 4 al 10 de enero y Corte IDH frena traslado de Jorge Glas",
     "summary": "El presidente Daniel Noboa decretó un toque de queda del 4 al 10 de enero y la Corte IDH pidió a Ecuador no trasladar a Jorge Glas del Hospital Naval de Guayaquil. Desde este 1 de enero el pasaje en Quito cuesta USD 0,40, mientras Balzar sufre inundaciones y concluyó la búsqueda en la vía Atacames-Súa.",
-    "quito_traffic_summary": "La AMT reporta cierres de carril por siniestros en la Río Amazonas, la Lizardo García y la av. Oswaldo Guayasamín (Cumbayá), mientras el ECU 911 reporta flujo medio en Tambillo y mantiene cerrada la vía Rumisitana – Las Antenas en Nanegalito."
+    "quito_traffic_summary": "La AMT reporta baja afluencia en la av. República de El Salvador y circulación sin novedades en Carapungo y El Tejar, mientras el ECU 911 mantiene cerrada la vía Rumisitana – Las Antenas en Nanegalito."
   },
   "topics": [
+    {
+      "id": "quito_siniestros_feriado",
+      "title": "AMT controla la movilidad del feriado en Quito tras varios siniestros",
+      "summary": "La AMT gestiona la movilidad en Carapungo, El Tejar y la av. República de El Salvador, con baja afluencia, tras atender siniestros en la Lizardo García y habilitar la av. Simón Bolívar y la av. Antonio José de Sucre. El ECU 911 monitorea los ingresos a Quito y reporta cerrada la vía Rumisitana – Las Antenas, en Nanegalito.",
+      "community_pulse": "La AMT publica cada cierre y su habilitación pidiendo conducir con precaución; no se leyeron reacciones en sus respuestas.",
+      "urgency": "alta",
+      "category": "Movilidad",
+      "city": "Quito",
+      "image_url": "https://pbs.twimg.com/media/Ha-sh2SXEAAncv2.jpg",
+      "post_ids": [
+        "2139119412179251487",
+        "2139079925827031397",
+        "2139050769919660531",
+        "2139030892576166205",
+        "2139008946480324929",
+        "2138974734234603884"
+      ],
+      "updated_at": "2027-01-01T16:59:45-05:00"
+    },
     {
       "id": "el_nino_emergencia",
       "title": "Inundación en Balzar y fin de la búsqueda en Atacames-Súa ante la amenaza de El Niño",
@@ -43,26 +62,6 @@
       "updated_at": "2027-01-01T15:12:44-05:00"
     },
     {
-      "id": "quito_siniestros_feriado",
-      "title": "Siniestros cierran carriles en Los Chillos y Cumbayá; AMT habilita otras vías",
-      "summary": "La AMT reporta cierres de carril por siniestros en la Río Amazonas y Río Santiago, la Lizardo García y General Veintimilla y la av. Oswaldo Guayasamín, y ya habilitó la av. Simón Bolívar y la av. Antonio José de Sucre. El ECU 911 monitorea los ingresos a Quito (flujo medio en Tambillo, bajo en Machachi) y reporta cerrada la vía Rumisitana – Las Antenas, en Nanegalito.",
-      "community_pulse": "La AMT publica cada cierre y su habilitación pidiendo conducir con precaución; no se leyeron reacciones en sus respuestas.",
-      "urgency": "alta",
-      "category": "Movilidad",
-      "city": "Quito",
-      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2139079905736339456/img/QGk94zLFmgygW9Fs.jpg",
-      "post_ids": [
-        "2139079925827031397",
-        "2139050769919660531",
-        "2139030892576166205",
-        "2139008946480324929",
-        "2138996343683035498",
-        "2138984130721300757",
-        "2138974734234603884"
-      ],
-      "updated_at": "2027-01-01T14:22:51-05:00"
-    },
-    {
       "id": "glas_corte_idh",
       "title": "Corte IDH pide a Ecuador no trasladar a Jorge Glas del Hospital Naval",
       "summary": "La Corte IDH requirió al Estado abstenerse de trasladar al exvicepresidente Jorge Glas del hospital donde está internado hasta recibir y analizar información sobre su salud, informó Expreso. Glas permanece en el Hospital Naval de Guayaquil desde el 15 de diciembre de 2026, según Primicias.",
@@ -94,25 +93,91 @@
       "updated_at": "2027-01-01T10:45:04-05:00"
     },
     {
-      "id": "futbol_caicedo_repaso",
-      "title": "Caicedo, Jugador de la Jornada en la Premier; BSC se despide de Bryan Carabalí",
-      "summary": "StudioFutbol informa que Moisés Caicedo fue elegido Jugador de la Jornada 18 de la Premier League y que Barcelona SC terminó el vínculo contractual con Bryan Carabalí. MrOFFSIDER repasa el 2026 del fútbol ecuatoriano, con la llegada de Marcelo Gallardo a la Selección.",
-      "community_pulse": "StudioFutbol difunde el reconocimiento a Caicedo y la salida de Carabalí, y MrOFFSIDER publica su repaso en un hilo; no se leyeron reacciones en sus respuestas.",
+      "id": "pato_borja_despedida",
+      "title": "Clubes, colegas y amigos despiden al locutor Patricio 'Pato' Borja",
+      "summary": "Primicias informa que el velorio del comunicador y locutor Patricio 'Pato' Borja se realiza en Quito este 1 de enero. Equipos ecuatorianos y personas vinculadas al fútbol nacional expresaron su pesar por su muerte, según Primicias y El Comercio.",
+      "community_pulse": "Clubes de fútbol, colegas, amigos, vecinos y emisoras publican mensajes de pesar y recuerdos, que Primicias y El Comercio recogen invitando a compartir qué recuerdan del Pato Borja.",
       "urgency": "normal",
-      "category": "Deportes",
-      "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/Ha-J4nlX0AAjjMw.jpg",
+      "category": "Sociedad",
+      "city": "Quito",
+      "image_url": "https://pbs.twimg.com/media/Ha-sfnXXYAAbmcS.jpg",
       "post_ids": [
-        "2139071844204576903",
-        "2139079963563512069",
-        "2139038943878275107",
-        "2139028883060003057",
-        "2139018811236130883"
+        "2139118009440497810",
+        "2139115601184330154",
+        "2139046578140635576"
       ],
-      "updated_at": "2027-01-01T14:23:00-05:00"
+      "updated_at": "2027-01-01T16:54:10-05:00"
     }
   ],
   "posts": [
+    {
+      "id": "2139119412179251487",
+      "kind": "quito_traffic",
+      "author_name": "AMTQuito",
+      "author_handle": "@AMT_Quito",
+      "verified_official": true,
+      "text": "👮‍♂️ #GestiónAMT |  Este 1 de enero, nuestros agentes gestionan la movilidad en distintos puntos de la capital.\n\n📍 Av. Mariscal Sucre y calle Tabiazo (gasolinera Petroecuador)\n📍 Intercambiador de Carapungo\n📍 Sector de El Tejar\n📍 Av. República y av. Eloy Alfaro\n📍 Av. República de El Salvador\n\n🚗 Se registra baja afluencia vehicular en la av. República de El Salvador y circulación sin novedades en Carapungo y El Tejar.\n\n¡Iniciamos el año trabajando por tu seguridad vial! 💙",
+      "category": "Movilidad",
+      "city": "Quito",
+      "corridor": "Av. Mariscal Sucre y Tabiazo, Carapungo, El Tejar, Av. República y Eloy Alfaro, Av. República de El Salvador",
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/AMT_Quito/status/2139119412179251487",
+      "image_url": "https://pbs.twimg.com/media/Ha-sh2SXEAAncv2.jpg",
+      "published_at": "2027-01-01T16:59:45-05:00",
+      "importance": 2
+    },
+    {
+      "id": "2139118009440497810",
+      "kind": "trending",
+      "author_name": "Primicias",
+      "author_handle": "@Primicias",
+      "verified_official": true,
+      "text": "Equipos ecuatorianos y gente relacionada con el fútbol nacional dieron su nota de pesar por la muerte del Pato Borja. https://t.co/nNQFQMoEya https://t.co/EZlBq7lnQe",
+      "category": "Sociedad",
+      "city": "Quito",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Primicias/status/2139118009440497810",
+      "image_url": "https://pbs.twimg.com/media/Ha-sfnXXYAAbmcS.jpg",
+      "published_at": "2027-01-01T16:54:10-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2139115601184330154",
+      "kind": "trending",
+      "author_name": "El Comercio",
+      "author_handle": "@elcomerciocom",
+      "verified_official": true,
+      "text": "👉 https://t.co/35VJnWJoXS A los clubes de fútbol se suman colegas, amigos, vecinos, su expareja, emisoras ¿Qué recuerdas del Pato Borja? https://t.co/axig3mG0iw",
+      "category": "Sociedad",
+      "city": "Quito",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/elcomerciocom/status/2139115601184330154",
+      "image_url": "https://pbs.twimg.com/media/Ha-qTSsXcAAJ2zL.jpg",
+      "published_at": "2027-01-01T16:44:36-05:00",
+      "importance": 2
+    },
+    {
+      "id": "2139115132806439122",
+      "kind": "sports",
+      "author_name": "StudioFutbolEC",
+      "author_handle": "@StudioFutbolEC",
+      "verified_official": true,
+      "text": "Moisés Caicedo y Piero Hincapié, elegidos en el once ideal de la fecha en la Premier League https://t.co/nal6hoCmTz https://t.co/BBdq2sDaCs",
+      "category": "Deportes",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/StudioFutbolEC/status/2139115132806439122",
+      "image_url": "https://pbs.twimg.com/media/Ha-p34pWcAAh7d1.jpg",
+      "published_at": "2027-01-01T16:42:45-05:00",
+      "importance": 3
+    },
     {
       "id": "2139098132105367922",
       "kind": "trending",
@@ -301,21 +366,21 @@
       "importance": 2
     },
     {
-      "id": "2139038943878275107",
-      "kind": "sports",
-      "author_name": "MROFF",
-      "author_handle": "@MrOFFSIDER",
+      "id": "2139046578140635576",
+      "kind": "trending",
+      "author_name": "Primicias",
+      "author_handle": "@Primicias",
       "verified_official": true,
-      "text": "Septiembre abrió una nueva etapa en la Selección Nacional: la FEF oficializó el 13 a Marcelo Gallardo como entrenador hasta el Mundial 2030. El argentino debutó el 24 con una derrota 3-0 ante Corea del Sur en Suwon. En los cuartos de final de la Copa Libertadores se despidieron https://t.co/Tar3Znri9P",
-      "category": "Deportes",
-      "city": "Nacional",
+      "text": "El velorio del reconocido comunicador y locutor Patricio 'Pato' Borja será en Quito, este 1 de enero de 2027. https://t.co/TBnEIsAvyM https://t.co/fi8Na6DGtv",
+      "category": "Sociedad",
+      "city": "Quito",
       "corridor": null,
       "lat": null,
       "lon": null,
-      "url": "https://x.com/MrOFFSIDER/status/2139038943878275107",
-      "image_url": "https://pbs.twimg.com/media/Ha5XbXoXUAIpEpc.jpg",
-      "published_at": "2027-01-01T11:40:00-05:00",
-      "importance": 2
+      "url": "https://x.com/Primicias/status/2139046578140635576",
+      "image_url": "https://pbs.twimg.com/media/Ha9rhwzWcAAMtUJ.jpg",
+      "published_at": "2027-01-01T12:10:20-05:00",
+      "importance": 3
     },
     {
       "id": "2139033829050356174",
@@ -352,23 +417,6 @@
       "importance": 2
     },
     {
-      "id": "2139028883060003057",
-      "kind": "sports",
-      "author_name": "MROFF",
-      "author_handle": "@MrOFFSIDER",
-      "verified_official": true,
-      "text": "Julio comenzó con el fin del ciclo de Sebastián Beccacece en la Selección Nacional: \"No vamos a continuar\", confirmó el entrenador argentino en Ciudad de México tras la eliminación en el Mundial. Con el regreso de la LigaEcuabet, Emelec y Barcelona SC empataron 0-0 el 12 en el https://t.co/YXR4acOwpA",
-      "category": "Deportes",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/MrOFFSIDER/status/2139028883060003057",
-      "image_url": "https://pbs.twimg.com/media/Ha5VUuYXIAAYMQw.jpg",
-      "published_at": "2027-01-01T11:00:01-05:00",
-      "importance": 2
-    },
-    {
       "id": "2139025121859834269",
       "kind": "trending",
       "author_name": "Municipio de Quito",
@@ -384,23 +432,6 @@
       "image_url": "https://pbs.twimg.com/media/Ha9YApxWsAAsXGV.jpg",
       "published_at": "2027-01-01T10:45:04-05:00",
       "importance": 3
-    },
-    {
-      "id": "2139018811236130883",
-      "kind": "sports",
-      "author_name": "MROFF",
-      "author_handle": "@MrOFFSIDER",
-      "verified_official": true,
-      "text": "Mayo entregó el primer título ecuatoriano de la temporada: Independiente del Valle goleó 3-0 a Universidad Católica el 13 en el Estadio Gonzalo Pozo Ripalda y conquistó su segunda Supercopa Ecuador, con goles de Junior Sornoza, Mateo Carabajal y Ronald Briones. En la Copa https://t.co/H4yBpR5voB",
-      "category": "Deportes",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/MrOFFSIDER/status/2139018811236130883",
-      "image_url": "https://pbs.twimg.com/media/Ha5Thr_XoAEwuOK.jpg",
-      "published_at": "2027-01-01T10:20:00-05:00",
-      "importance": 2
     },
     {
       "id": "2139010424917856591",
@@ -454,23 +485,6 @@
       "importance": 4
     },
     {
-      "id": "2138996343683035498",
-      "kind": "quito_traffic",
-      "author_name": "AMTQuito",
-      "author_handle": "@AMT_Quito",
-      "verified_official": true,
-      "text": "🚨 #CierreVialQuito | Por siniestro de tránsito.\n\n📍 Sector: Los Chillos\n🛣️ Dirección: Río Amazonas y Río Santiago\n🚫 Cierre: carril izquierdo sobre Río Amazonas \n🔀 Sentido: norte - sur\n\n⚠️ Conduce con precaución. https://t.co/hpnmjEPPdb",
-      "category": "Movilidad",
-      "city": "Quito",
-      "corridor": "Río Amazonas y Río Santiago (Los Chillos)",
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/AMT_Quito/status/2138996343683035498",
-      "image_url": "https://pbs.twimg.com/media/Ha891PzXcAAGETv.jpg",
-      "published_at": "2027-01-01T08:50:43-05:00",
-      "importance": 3
-    },
-    {
       "id": "2138995768564318678",
       "kind": "trending",
       "author_name": "Diario Expreso",
@@ -485,23 +499,6 @@
       "url": "https://x.com/Expresoec/status/2138995768564318678",
       "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138994926801002496/img/GQOms9KV8gwd59j9.jpg",
       "published_at": "2027-01-01T08:48:26-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2138984130721300757",
-      "kind": "quito_traffic",
-      "author_name": "AMTQuito",
-      "author_handle": "@AMT_Quito",
-      "verified_official": true,
-      "text": "🚨 #CierreVialQuito | Por siniestro de tránsito.\n\n📍 Sector: Cumbayá\n🛣️ Dirección: av. Oswaldo Guayasamín \n🚫 Cierre: carril derecho\n🔀 Sentido: Quito - Aeropuerto \n\n⚠️ Conduce con precaución. https://t.co/20OPt02H2E",
-      "category": "Movilidad",
-      "city": "Quito",
-      "corridor": "Av. Oswaldo Guayasamín, Cumbayá (Quito - Aeropuerto)",
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/AMT_Quito/status/2138984130721300757",
-      "image_url": "https://pbs.twimg.com/media/Ha8yue3WwAA8rGX.jpg",
-      "published_at": "2027-01-01T08:02:11-05:00",
       "importance": 3
     },
     {
