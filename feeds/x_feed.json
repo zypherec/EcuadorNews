@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-31T22:12:20-05:00",
+  "generated_at": "2026-12-31T23:11:45-05:00",
   "source": "grok_x",
   "pulse": {
     "headline": "El Niño suma 112 fallecidos y la muerte del Pato Borja marca el cierre de 2026",
@@ -12,11 +12,11 @@
       "id": "el_nino_emergencia",
       "title": "El Niño deja 112 fallecidos en 2026; Manabí en emergencia provincial",
       "summary": "Según el reporte citado por El Comercio, al 31 de diciembre las lluvias de El Niño dejan 112 fallecidos y 395.728 personas afectadas en las 24 provincias, y Manabí está en emergencia provincial. En Guayaquil, el río Aneta se desbordó a la altura del km 22 de la vía a la Costa, y familias damnificadas en San Vicente pasarán el fin de año en albergues.",
-      "community_pulse": "Cuentas oficiales como @EcuadorMAE y @DefensaEc difunden la declaratoria y la entrega de ayuda humanitaria a familias afectadas en Manabí y Los Ríos, y medios locales replican el despliegue de maquinaria en frentes de riesgo.",
+      "community_pulse": "Cuentas oficiales como @EcuadorMAE y @DefensaEc difunden la entrega de ayuda humanitaria en Manabí y Los Ríos, y la Fundación LigaPro llevó donaciones al centro de acopio de La California, en Portoviejo.",
       "urgency": "urgente",
       "category": "Sociedad",
       "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/Ha6lmHoWwAAFbbo.jpg",
+      "image_url": "https://pbs.twimg.com/media/Ha5GyHDXoAAsXJl.png",
       "post_ids": [
         "2138696957115691512",
         "2138759392451342369",
@@ -24,9 +24,10 @@
         "2138773947839820042",
         "2138806433697194155",
         "2138814934708314565",
-        "2138828954068791324"
+        "2138828954068791324",
+        "2138842650362958073"
       ],
-      "updated_at": "2026-12-31T21:45:34-05:00"
+      "updated_at": "2026-12-31T22:40:00-05:00"
     },
     {
       "id": "quito_movilidad_anio_viejo",
@@ -50,18 +51,17 @@
       "id": "muere_pato_borja",
       "title": "Fallece Patricio 'Pato' Borja, emblemática voz de la radio ecuatoriana",
       "summary": "Teleamazonas, Ecuavisa, Primicias y otros medios confirmaron la muerte del locutor quiteño Patricio 'Pato' Borja Reyes este 31 de diciembre en Quito. Su hijo Stefano Borja recordó su legado en una emotiva carta.",
-      "community_pulse": "Usuarios y periodistas llenan X de mensajes de condolencia y lo recuerdan como un maestro de la radio que marcó una época, y clubes como Independiente del Valle expresaron su pesar.",
+      "community_pulse": "Usuarios y periodistas llenan X de mensajes de condolencia y lo recuerdan como un maestro de la radio que marcó una época.",
       "urgency": "alta",
       "category": "Sociedad",
       "city": "Quito",
-      "image_url": "https://pbs.twimg.com/media/Ha6NwFjW4AAkkYR.jpg",
+      "image_url": "https://pbs.twimg.com/media/Ha6GoGIWsAAqdOj.jpg",
       "post_ids": [
         "2138772514000269475",
         "2138780928289685571",
-        "2138794899260490206",
-        "2138802741527068987"
+        "2138794899260490206"
       ],
-      "updated_at": "2026-12-31T20:01:25-05:00"
+      "updated_at": "2026-12-31T19:30:15-05:00"
     },
     {
       "id": "escasez_combustible",
@@ -113,6 +113,23 @@
     }
   ],
   "posts": [
+    {
+      "id": "2138842650362958073",
+      "kind": "trending",
+      "author_name": "MROFF",
+      "author_handle": "@MrOFFSIDER",
+      "verified_official": true,
+      "text": "La Fundación LigaPro entregó donaciones para las familias damnificadas por el fenómeno de El Niño en Manabí. La ayuda llegó al centro de acopio de La California, en Portoviejo, donde las autoridades la distribuirán según las necesidades de los ciudadanos. La organización se pronunció en un video sobre la emergencia: \"La Fundación LigaPro siempre estará atenta a las necesidades que tengan los ecuatorianos, Manabí y el resto de provincias del país\". La provincia registra 72.080 personas afectadas, según el balance de la Secretaría Nacional de Gestión de Riesgos con corte al 28 de diciembre.",
+      "category": "Sociedad",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/MrOFFSIDER/status/2138842650362958073",
+      "image_url": "https://pbs.twimg.com/media/Ha5GyHDXoAAsXJl.png",
+      "published_at": "2026-12-31T22:40:00-05:00",
+      "importance": 2
+    },
     {
       "id": "2138832607785722223",
       "kind": "sports",
@@ -265,23 +282,6 @@
       "image_url": "https://pbs.twimg.com/media/Ha6OKBUWMAA9UM6.jpg",
       "published_at": "2026-12-31T20:03:10-05:00",
       "importance": 3
-    },
-    {
-      "id": "2138802741527068987",
-      "kind": "trending",
-      "author_name": "Independiente del Valle",
-      "author_handle": "@IDV_EC",
-      "verified_official": true,
-      "text": "La familia #IDV expresa su nota de pesar ante el sensible fallecimiento de Pato Borja  reconocido locutor y comunicador, mucha fuerza y paz a su flia. 💐 https://t.co/N3ulevxIUJ",
-      "category": "Sociedad",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/IDV_EC/status/2138802741527068987",
-      "image_url": "https://pbs.twimg.com/media/Ha6NwFjW4AAkkYR.jpg",
-      "published_at": "2026-12-31T20:01:25-05:00",
-      "importance": 2
     },
     {
       "id": "2138802610991689965",
