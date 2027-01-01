@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2027-01-01T17:04:39-05:00",
+  "generated_at": "2027-01-01T18:06:29-05:00",
   "source": "grok_x",
   "pulse": {
     "headline": "Toque de queda del 4 al 10 de enero y Corte IDH frena traslado de Jorge Glas",
@@ -9,9 +9,44 @@
   },
   "topics": [
     {
+      "id": "el_nino_emergencia",
+      "title": "Inundación en Balzar y cierres viales por lluvias ante la amenaza de El Niño",
+      "summary": "Teleamazonas reporta agua hasta la cintura en la vía Los Palitos, en Balzar, y El Comercio informa que ocho eventos naturales obligaron a cerrar una carretera entre la Sierra y la Costa durante el feriado. Concluyó la búsqueda de desaparecidos en la vía Atacames-Súa y Primicias advierte que 2027 pone a Ecuador frente a la amenaza de El Niño.",
+      "community_pulse": "Teleamazonas, El Comercio, El Universo y Primicias difunden imágenes de la inundación, rutas alternas y el llamado de expertos a prepararse para El Niño.",
+      "urgency": "alta",
+      "category": "Sociedad",
+      "city": "Nacional",
+      "image_url": "https://pbs.twimg.com/media/Ha-xY4jXoAAJvcT.jpg",
+      "post_ids": [
+        "2139076069424594970",
+        "2139123398496108952",
+        "2139098132105367922",
+        "2139033829050356174",
+        "2138998972618309749"
+      ],
+      "updated_at": "2027-01-01T17:15:35-05:00"
+    },
+    {
+      "id": "toque_de_queda",
+      "title": "Noboa decreta toque de queda del 4 al 10 de enero",
+      "summary": "El presidente Daniel Noboa emitió el decreto que dispone un toque de queda del 4 al 10 de enero, informó El Universo. Según Expreso, la medida rige en la provincia del Guayas y los terminales terrestres de Guayaquil, Pascuales y Costa ajustarán sus horarios.",
+      "community_pulse": "Expreso, Teleamazonas y El Universo piden a los viajeros consultar los nuevos horarios de las terminales de Guayaquil y planificar sus viajes con anticipación.",
+      "urgency": "alta",
+      "category": "Seguridad",
+      "city": "Nacional",
+      "image_url": "https://pbs.twimg.com/media/Ha-xAN7WgAAgfTB.jpg",
+      "post_ids": [
+        "2139123003443253437",
+        "2139092482075791799",
+        "2139085555283395003",
+        "2139056679425610112"
+      ],
+      "updated_at": "2027-01-01T17:14:01-05:00"
+    },
+    {
       "id": "quito_siniestros_feriado",
       "title": "AMT controla la movilidad del feriado en Quito tras varios siniestros",
-      "summary": "La AMT gestiona la movilidad en Carapungo, El Tejar y la av. República de El Salvador, con baja afluencia, tras atender siniestros en la Lizardo García y habilitar la av. Simón Bolívar y la av. Antonio José de Sucre. El ECU 911 monitorea los ingresos a Quito y reporta cerrada la vía Rumisitana – Las Antenas, en Nanegalito.",
+      "summary": "La AMT gestiona la movilidad del feriado en Carapungo, El Tejar y la av. República de El Salvador, con baja afluencia, tras atender un siniestro en la Lizardo García y General Veintimilla. El ECU 911 monitorea los ingresos a Quito y reporta cerrada la vía Rumisitana – Las Antenas, en Nanegalito.",
       "community_pulse": "La AMT publica cada cierre y su habilitación pidiendo conducir con precaución; no se leyeron reacciones en sus respuestas.",
       "urgency": "alta",
       "category": "Movilidad",
@@ -20,46 +55,10 @@
       "post_ids": [
         "2139119412179251487",
         "2139079925827031397",
-        "2139050769919660531",
-        "2139030892576166205",
         "2139008946480324929",
         "2138974734234603884"
       ],
       "updated_at": "2027-01-01T16:59:45-05:00"
-    },
-    {
-      "id": "el_nino_emergencia",
-      "title": "Inundación en Balzar y fin de la búsqueda en Atacames-Súa ante la amenaza de El Niño",
-      "summary": "Teleamazonas reporta agua hasta la cintura en la vía Los Palitos, en Balzar, y El Universo informó que concluyó la búsqueda de desaparecidos en la vía Atacames-Súa. Primicias advierte que las inundaciones de 2026 anticipan los desafíos de 2027, con 460 centros de salud en zonas de riesgo.",
-      "community_pulse": "Teleamazonas, El Universo y Primicias difunden imágenes de la inundación en Balzar, el cierre de la búsqueda y el llamado de expertos a preparar contingencias.",
-      "urgency": "alta",
-      "category": "Sociedad",
-      "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/Ha-aamAWEAARKoz.jpg",
-      "post_ids": [
-        "2139076069424594970",
-        "2139098132105367922",
-        "2139033829050356174",
-        "2139010424917856591",
-        "2138998972618309749"
-      ],
-      "updated_at": "2027-01-01T15:35:11-05:00"
-    },
-    {
-      "id": "toque_de_queda",
-      "title": "Noboa decreta toque de queda del 4 al 10 de enero",
-      "summary": "El presidente Daniel Noboa emitió el decreto que dispone un toque de queda del 4 al 10 de enero, informó El Universo. Teleamazonas y El Universo reportan que las terminales terrestres de Guayaquil ajustan sus horarios durante la medida.",
-      "community_pulse": "Medios verificados y cuentas informativas difunden horarios del toque de queda; los detalles de provincias difundidos por cuentas no verificadas aún no aparecen en cuentas oficiales.",
-      "urgency": "alta",
-      "category": "Seguridad",
-      "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/Ha-VRlvWIAAUgGp.jpg",
-      "post_ids": [
-        "2139092482075791799",
-        "2139085555283395003",
-        "2139056679425610112"
-      ],
-      "updated_at": "2027-01-01T15:12:44-05:00"
     },
     {
       "id": "glas_corte_idh",
@@ -111,12 +110,97 @@
   ],
   "posts": [
     {
+      "id": "2139134633941901663",
+      "kind": "breaking",
+      "author_name": "Primicias",
+      "author_handle": "@Primicias",
+      "verified_official": true,
+      "text": "El Plan Nacional de Reconstrucción Vial en Ecuador incluye el aumento de las tarifas en los peajes ubicados en las vías concesionadas desde el 11 de enero de 2027. https://t.co/RQk9o61ogh https://t.co/gMvFX5Wmw8",
+      "category": "Economía",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Primicias/status/2139134633941901663",
+      "image_url": "https://pbs.twimg.com/media/Ha-7nSnWIAELpML.jpg",
+      "published_at": "2027-01-01T18:00:14-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2139134585044877760",
+      "kind": "sports",
+      "author_name": "MROFF",
+      "author_handle": "@MrOFFSIDER",
+      "verified_official": true,
+      "text": "Aucas oficializó a cuatro refuerzos para 2027: Jorge Ordóñez, extremo procedente de Deportivo Cuenca; John Ontaneda, zaguero que regresa a préstamo desde Águilas Doradas de Colombia, tras su salida en julio; Tomson Minda, delantero de 26 años, autor de cinco goles en 35 partidos con Mushuc Runa; y Agustín Gómez, central argentino que llega libre luego de su paso por Garcilaso de Perú y firmó hasta 2029. El equipo de Norberto Araujo disputará la segunda fase preliminar de Copa Libertadores ante Montevideo City Torque, con la ida el 18 de febrero en el Estadio Gonzalo Pozo Ripalda.",
+      "category": "Deportes",
+      "city": "Quito",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/MrOFFSIDER/status/2139134585044877760",
+      "image_url": "https://pbs.twimg.com/media/Ha-6-0YW4AAH7ME.png",
+      "published_at": "2027-01-01T18:00:02-05:00",
+      "importance": 2
+    },
+    {
+      "id": "2139130314995765333",
+      "kind": "sports",
+      "author_name": "StudioFutbolEC",
+      "author_handle": "@StudioFutbolEC",
+      "verified_official": true,
+      "text": "BSC confirmó la fecha de la llegada de Larriera, su cuerpo técnico y el director deportivo https://t.co/EhtGGFnvhy https://t.co/NxiyVgHeXp",
+      "category": "Deportes",
+      "city": "Guayaquil",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/StudioFutbolEC/status/2139130314995765333",
+      "image_url": "https://pbs.twimg.com/media/Ha-3rPoXEAEFp_N.jpg",
+      "published_at": "2027-01-01T17:43:04-05:00",
+      "importance": 2
+    },
+    {
+      "id": "2139123398496108952",
+      "kind": "breaking",
+      "author_name": "El Comercio",
+      "author_handle": "@elcomerciocom",
+      "verified_official": true,
+      "text": "Ocho eventos naturales obligaron al cierre de una carretera que conecta la Sierra con la Costa durante el feriado. Conozca las rutas alternas.👉 https://t.co/fdmuEC4dsQ https://t.co/RBu6xODZOI",
+      "category": "Movilidad",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/elcomerciocom/status/2139123398496108952",
+      "image_url": "https://pbs.twimg.com/media/Ha-xY4jXoAAJvcT.jpg",
+      "published_at": "2027-01-01T17:15:35-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2139123003443253437",
+      "kind": "breaking",
+      "author_name": "Diario Expreso",
+      "author_handle": "@Expresoec",
+      "verified_official": true,
+      "text": "🚍 ATENCIÓN | Ajustes en los horarios de los terminales terrestres de Guayaquil.\n\nEn cumplimiento de las disposiciones del Gobierno Nacional por el toque de queda vigente en la provincia del Guayas, del 4 al 10 de enero de 2027, los terminales terrestres de Guayaquil, Pascuales y Costa, así como el Terminal de Carga y Encomiendas, tendrán modificaciones en sus horarios de atención.\n\nLa ciudadanía puede consultar los horarios establecidos y planificar sus viajes con anticipación para evitar inconvenientes.",
+      "category": "Seguridad",
+      "city": "Guayaquil",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Expresoec/status/2139123003443253437",
+      "image_url": "https://pbs.twimg.com/media/Ha-xAN7WgAAgfTB.jpg",
+      "published_at": "2027-01-01T17:14:01-05:00",
+      "importance": 4
+    },
+    {
       "id": "2139119412179251487",
       "kind": "quito_traffic",
       "author_name": "AMTQuito",
       "author_handle": "@AMT_Quito",
       "verified_official": true,
-      "text": "👮‍♂️ #GestiónAMT |  Este 1 de enero, nuestros agentes gestionan la movilidad en distintos puntos de la capital.\n\n📍 Av. Mariscal Sucre y calle Tabiazo (gasolinera Petroecuador)\n📍 Intercambiador de Carapungo\n📍 Sector de El Tejar\n📍 Av. República y av. Eloy Alfaro\n📍 Av. República de El Salvador\n\n🚗 Se registra baja afluencia vehicular en la av. República de El Salvador y circulación sin novedades en Carapungo y El Tejar.\n\n¡Iniciamos el año trabajando por tu seguridad vial! 💙",
+      "text": "👮‍♂️ #GestiónAMT |  Este 1 de enero, nuestros agentes gestionan la movilidad en distintos puntos de la capital.\n\n📍 Av. Mariscal Sucre y calle Tabiazo (gasolinera Petroecuador)\n📍 Intercambiador de Carapungo\n📍 Sector de El Tejar\n📍 Av. República y av. Eloy Alfaro\n📍 Av. República https://t.co/8SNEGsQgzO",
       "category": "Movilidad",
       "city": "Quito",
       "corridor": "Av. Mariscal Sucre y Tabiazo, Carapungo, El Tejar, Av. República y Eloy Alfaro, Av. República de El Salvador",
@@ -230,23 +314,6 @@
       "importance": 4
     },
     {
-      "id": "2139079963563512069",
-      "kind": "sports",
-      "author_name": "StudioFutbolEC",
-      "author_handle": "@StudioFutbolEC",
-      "verified_official": true,
-      "text": "Oficial: BSC anunció la terminación del vínculo contractual con Bryan Carabalí https://t.co/J13RLkWd1v https://t.co/ldvwUbra0S",
-      "category": "Deportes",
-      "city": "Guayaquil",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/StudioFutbolEC/status/2139079963563512069",
-      "image_url": "https://pbs.twimg.com/media/Ha-J4nlX0AAjjMw.jpg",
-      "published_at": "2027-01-01T14:23:00-05:00",
-      "importance": 2
-    },
-    {
       "id": "2139079925827031397",
       "kind": "quito_traffic",
       "author_name": "Coordinación Zonal 2-9 ECU 911 Quito",
@@ -298,23 +365,6 @@
       "importance": 4
     },
     {
-      "id": "2139071844204576903",
-      "kind": "sports",
-      "author_name": "StudioFutbolEC",
-      "author_handle": "@StudioFutbolEC",
-      "verified_official": true,
-      "text": "¡Brillando en Inglaterra! Moisés Caicedo fue elegido el Jugador de la Jornada 18 de la Premier League https://t.co/WqPCm1g2tV\n\nPresentado por @TIAEC https://t.co/oY1VIvZJcv",
-      "category": "Deportes",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/StudioFutbolEC/status/2139071844204576903",
-      "image_url": "https://pbs.twimg.com/media/Ha-CfVbWQAAFWhy.jpg",
-      "published_at": "2027-01-01T13:50:44-05:00",
-      "importance": 3
-    },
-    {
       "id": "2139065420791353699",
       "kind": "breaking",
       "author_name": "Primicias",
@@ -347,23 +397,6 @@
       "image_url": "https://pbs.twimg.com/media/Ha90ttiWkAARhG5.jpg",
       "published_at": "2027-01-01T12:50:28-05:00",
       "importance": 5
-    },
-    {
-      "id": "2139050769919660531",
-      "kind": "quito_traffic",
-      "author_name": "AMTQuito",
-      "author_handle": "@AMT_Quito",
-      "verified_official": true,
-      "text": "🚨 #Actualización | ¡Vía habilitada!\n\n📍 Sector: San José del Condado \n🛣️ Lugar: av. Antonio José de Sucre y La Prensa https://t.co/ZRIt31Jh4O https://t.co/9JXllvm0qu",
-      "category": "Movilidad",
-      "city": "Quito",
-      "corridor": "av. Antonio José de Sucre y La Prensa",
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/AMT_Quito/status/2139050769919660531",
-      "image_url": "https://pbs.twimg.com/media/Ha9vVoTXAAAh-Qw.jpg",
-      "published_at": "2027-01-01T12:26:59-05:00",
-      "importance": 2
     },
     {
       "id": "2139046578140635576",
@@ -400,23 +433,6 @@
       "importance": 4
     },
     {
-      "id": "2139030892576166205",
-      "kind": "quito_traffic",
-      "author_name": "AMTQuito",
-      "author_handle": "@AMT_Quito",
-      "verified_official": true,
-      "text": "🚨 #Actualización | ¡Vía habilitada!\n\n📍 Sector: Calderón \n🛣️ Lugar: av. Simón Bolívar ( Portal Shopping) https://t.co/oqGzVVOU4S https://t.co/7vdQnmZ8rY",
-      "category": "Movilidad",
-      "city": "Quito",
-      "corridor": "av. Simón Bolívar (Portal Shopping)",
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/AMT_Quito/status/2139030892576166205",
-      "image_url": "https://pbs.twimg.com/media/Ha9dQemWcAAfKxC.jpg",
-      "published_at": "2027-01-01T11:08:00-05:00",
-      "importance": 2
-    },
-    {
       "id": "2139025121859834269",
       "kind": "trending",
       "author_name": "Municipio de Quito",
@@ -432,23 +448,6 @@
       "image_url": "https://pbs.twimg.com/media/Ha9YApxWsAAsXGV.jpg",
       "published_at": "2027-01-01T10:45:04-05:00",
       "importance": 3
-    },
-    {
-      "id": "2139010424917856591",
-      "kind": "trending",
-      "author_name": "El Universo",
-      "author_handle": "@eluniversocom",
-      "verified_official": true,
-      "text": "Lluvias y chubascos se esperan en Quito y Pichincha para el primer día del año 2027 https://t.co/f8pCXfNf1Y https://t.co/KR96z2bauZ",
-      "category": "Sociedad",
-      "city": "Quito",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/eluniversocom/status/2139010424917856591",
-      "image_url": "https://pbs.twimg.com/ext_tw_video_thumb/2139010345469423616/pu/img/_ZOAA9gK6jK6qNhX.jpg",
-      "published_at": "2027-01-01T09:46:40-05:00",
-      "importance": 2
     },
     {
       "id": "2139008946480324929",
