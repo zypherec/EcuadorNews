@@ -1,13 +1,48 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2027-01-01T14:14:24-05:00",
+  "generated_at": "2027-01-01T15:13:21-05:00",
   "source": "grok_x",
   "pulse": {
     "headline": "Toque de queda del 4 al 10 de enero y Corte IDH frena traslado de Jorge Glas",
     "summary": "El presidente Daniel Noboa decretó un toque de queda del 4 al 10 de enero y la Corte IDH pidió a Ecuador no trasladar a Jorge Glas del Hospital Naval de Guayaquil. Desde este 1 de enero el pasaje en Quito cuesta USD 0,40, mientras Balzar sufre inundaciones y concluyó la búsqueda en la vía Atacames-Súa.",
-    "quito_traffic_summary": "La AMT reporta cierres de carril por siniestros en la Río Amazonas, la Lizardo García y la av. Oswaldo Guayasamín (Cumbayá), y ya habilitó la av. Simón Bolívar y la av. Antonio José de Sucre, mientras el ECU 911 mantiene cerrada la vía Rumisitana – Las Antenas en Nanegalito."
+    "quito_traffic_summary": "La AMT reporta cierres de carril por siniestros en la Río Amazonas, la Lizardo García y la av. Oswaldo Guayasamín (Cumbayá), mientras el ECU 911 reporta flujo medio en Tambillo y mantiene cerrada la vía Rumisitana – Las Antenas en Nanegalito."
   },
   "topics": [
+    {
+      "id": "toque_de_queda",
+      "title": "Noboa decreta toque de queda del 4 al 10 de enero",
+      "summary": "El presidente Daniel Noboa emitió el decreto que dispone un toque de queda del 4 al 10 de enero, informó El Universo, que también publicó los horarios de las terminales terrestres de Guayaquil durante la medida.",
+      "community_pulse": "Medios verificados y cuentas informativas difunden horarios del toque de queda; los detalles de provincias difundidos por cuentas no verificadas aún no aparecen en cuentas oficiales.",
+      "urgency": "alta",
+      "category": "Seguridad",
+      "city": "Nacional",
+      "image_url": "https://pbs.twimg.com/media/Ha-O-i8XcAAX0c0.jpg",
+      "post_ids": [
+        "2139085555283395003",
+        "2139056679425610112"
+      ],
+      "updated_at": "2027-01-01T14:45:13-05:00"
+    },
+    {
+      "id": "quito_siniestros_feriado",
+      "title": "Siniestros cierran carriles en Los Chillos y Cumbayá; AMT habilita otras vías",
+      "summary": "La AMT reporta cierres de carril por siniestros en la Río Amazonas y Río Santiago, la Lizardo García y General Veintimilla y la av. Oswaldo Guayasamín, y ya habilitó la av. Simón Bolívar y la av. Antonio José de Sucre. El ECU 911 monitorea los ingresos a Quito (flujo medio en Tambillo, bajo en Machachi) y reporta cerrada la vía Rumisitana – Las Antenas, en Nanegalito.",
+      "community_pulse": "La AMT publica cada cierre y su habilitación pidiendo conducir con precaución; no se leyeron reacciones en sus respuestas.",
+      "urgency": "alta",
+      "category": "Movilidad",
+      "city": "Quito",
+      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2139079905736339456/img/QGk94zLFmgygW9Fs.jpg",
+      "post_ids": [
+        "2139079925827031397",
+        "2139050769919660531",
+        "2139030892576166205",
+        "2139008946480324929",
+        "2138996343683035498",
+        "2138984130721300757",
+        "2138974734234603884"
+      ],
+      "updated_at": "2027-01-01T14:22:51-05:00"
+    },
     {
       "id": "el_nino_emergencia",
       "title": "Inundación en Balzar y fin de la búsqueda en Atacames-Súa ante la amenaza de El Niño",
@@ -41,40 +76,6 @@
       "updated_at": "2027-01-01T14:00:14-05:00"
     },
     {
-      "id": "toque_de_queda",
-      "title": "Noboa decreta toque de queda del 4 al 10 de enero",
-      "summary": "El presidente Daniel Noboa emitió el decreto que dispone un toque de queda del 4 al 10 de enero, informó El Universo.",
-      "community_pulse": "Cuentas informativas no verificadas difunden horarios y provincias del toque de queda, detalles que aún no aparecen en cuentas oficiales ni en medios verificados en X.",
-      "urgency": "alta",
-      "category": "Seguridad",
-      "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/Ha90ttiWkAARhG5.jpg",
-      "post_ids": [
-        "2139056679425610112"
-      ],
-      "updated_at": "2027-01-01T12:50:28-05:00"
-    },
-    {
-      "id": "quito_siniestros_feriado",
-      "title": "Siniestros cierran carriles en Los Chillos y Cumbayá; AMT habilita otras vías",
-      "summary": "La AMT reporta cierres de carril por siniestros en la Río Amazonas y Río Santiago, la Lizardo García y General Veintimilla y la av. Oswaldo Guayasamín, y ya habilitó la av. Simón Bolívar en Calderón y la av. Antonio José de Sucre y La Prensa. El ECU 911 informa que la vía Rumisitana – Las Antenas, en Nanegalito, está cerrada por deslizamiento de tierra.",
-      "community_pulse": "La AMT publica cada cierre y su habilitación pidiendo conducir con precaución; no se leyeron reacciones en sus respuestas.",
-      "urgency": "alta",
-      "category": "Movilidad",
-      "city": "Quito",
-      "image_url": "https://pbs.twimg.com/media/Ha9vVoTXAAAh-Qw.jpg",
-      "post_ids": [
-        "2139050769919660531",
-        "2139030892576166205",
-        "2139008946480324929",
-        "2138996343683035498",
-        "2138984130721300757",
-        "2138974734234603884",
-        "2138971292258726195"
-      ],
-      "updated_at": "2027-01-01T12:26:59-05:00"
-    },
-    {
       "id": "pasaje_quito_040",
       "title": "El pasaje en Quito sube a USD 0,40 desde este 1 de enero",
       "summary": "Desde el 1 de enero de 2027 el pasaje urbano en Quito cuesta USD 0,40 y en parroquias rurales llega hasta USD 2,45. El Municipio informa que desde hoy supervisa con herramientas tecnológicas a los 2.896 buses de la flota, mientras Expreso recoge cuestionamientos por la falta de controles.",
@@ -92,23 +93,75 @@
     },
     {
       "id": "futbol_caicedo_repaso",
-      "title": "Moisés Caicedo, Jugador de la Jornada 18 en la Premier; repaso del fútbol 2026",
-      "summary": "StudioFutbol informa que Moisés Caicedo fue elegido Jugador de la Jornada 18 de la Premier League. MrOFFSIDER repasa el 2026 del fútbol ecuatoriano: la Supercopa de Independiente del Valle, el fin del ciclo Beccacece y la llegada de Marcelo Gallardo a la Selección.",
-      "community_pulse": "StudioFutbol celebra el reconocimiento a Caicedo y MrOFFSIDER publica su repaso en un hilo mes a mes; no se leyeron reacciones en sus respuestas.",
+      "title": "Caicedo, Jugador de la Jornada en la Premier; BSC se despide de Bryan Carabalí",
+      "summary": "StudioFutbol informa que Moisés Caicedo fue elegido Jugador de la Jornada 18 de la Premier League y que Barcelona SC terminó el vínculo contractual con Bryan Carabalí. MrOFFSIDER repasa el 2026 del fútbol ecuatoriano, con la llegada de Marcelo Gallardo a la Selección.",
+      "community_pulse": "StudioFutbol difunde el reconocimiento a Caicedo y la salida de Carabalí, y MrOFFSIDER publica su repaso en un hilo; no se leyeron reacciones en sus respuestas.",
       "urgency": "normal",
       "category": "Deportes",
       "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/Ha-CfVbWQAAFWhy.jpg",
+      "image_url": "https://pbs.twimg.com/media/Ha-J4nlX0AAjjMw.jpg",
       "post_ids": [
         "2139071844204576903",
+        "2139079963563512069",
         "2139038943878275107",
         "2139028883060003057",
         "2139018811236130883"
       ],
-      "updated_at": "2027-01-01T13:50:44-05:00"
+      "updated_at": "2027-01-01T14:23:00-05:00"
     }
   ],
   "posts": [
+    {
+      "id": "2139085555283395003",
+      "kind": "breaking",
+      "author_name": "El Universo",
+      "author_handle": "@eluniversocom",
+      "verified_official": true,
+      "text": "Estos son los horarios de las terminales terrestres de #Guayaquil durante el nuevo toque de queda https://t.co/6wY3UOiq29 https://t.co/Bga1tpFRlj",
+      "category": "Seguridad",
+      "city": "Guayaquil",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/eluniversocom/status/2139085555283395003",
+      "image_url": "https://pbs.twimg.com/media/Ha-O-i8XcAAX0c0.jpg",
+      "published_at": "2027-01-01T14:45:13-05:00",
+      "importance": 4
+    },
+    {
+      "id": "2139079963563512069",
+      "kind": "sports",
+      "author_name": "StudioFutbolEC",
+      "author_handle": "@StudioFutbolEC",
+      "verified_official": true,
+      "text": "Oficial: BSC anunció la terminación del vínculo contractual con Bryan Carabalí https://t.co/J13RLkWd1v https://t.co/ldvwUbra0S",
+      "category": "Deportes",
+      "city": "Guayaquil",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/StudioFutbolEC/status/2139079963563512069",
+      "image_url": "https://pbs.twimg.com/media/Ha-J4nlX0AAjjMw.jpg",
+      "published_at": "2027-01-01T14:23:00-05:00",
+      "importance": 2
+    },
+    {
+      "id": "2139079925827031397",
+      "kind": "quito_traffic",
+      "author_name": "Coordinación Zonal 2-9 ECU 911 Quito",
+      "author_handle": "@ECU911Quito",
+      "verified_official": true,
+      "text": "#Quito | A través del sistema de #VideovigilanciaECU911 se monitorea el flujo vehicular en los principales ingresos al Distrito Metropolitano de Quito.\n\n📍 Ingreso Sur: Tambillo (flujo medio) y Machachi (flujo bajo). 📍 Ingreso por los Valles de Los Chillos: Monjas y El https://t.co/ksuPfQH25h",
+      "category": "Movilidad",
+      "city": "Quito",
+      "corridor": "Ingresos a Quito: Tambillo, Machachi y Los Chillos (Monjas)",
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/ECU911Quito/status/2139079925827031397",
+      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2139079905736339456/img/QGk94zLFmgygW9Fs.jpg",
+      "published_at": "2027-01-01T14:22:51-05:00",
+      "importance": 2
+    },
     {
       "id": "2139076069424594970",
       "kind": "breaking",
@@ -227,40 +280,6 @@
       "image_url": "https://pbs.twimg.com/media/Ha9vVoTXAAAh-Qw.jpg",
       "published_at": "2027-01-01T12:26:59-05:00",
       "importance": 2
-    },
-    {
-      "id": "2139049039345992136",
-      "kind": "breaking",
-      "author_name": "Fuerzas Armadas del Ecuador",
-      "author_handle": "@FFAAECUADOR",
-      "verified_official": false,
-      "text": "#Quito | Operaciones militares en el Centro Histórico permitieron la aprehensión de un ciudadano presuntamente vinculado al GAO “Los Lobos” y el hallazgo de sustancias sujetas a fiscalización.\n\n#FFAAContigo https://t.co/VIP0qAhWvt",
-      "category": "Seguridad",
-      "city": "Quito",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/FFAAECUADOR/status/2139049039345992136",
-      "image_url": "https://pbs.twimg.com/media/Ha9tu5KX0AALtfq.jpg",
-      "published_at": "2027-01-01T12:20:07-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2139041494841315744",
-      "kind": "trending",
-      "author_name": "Diario Expreso",
-      "author_handle": "@Expresoec",
-      "verified_official": true,
-      "text": "🚫 Un total de 12 conductores fueron aprehendidos durante la mañana de este viernes 1 de enero en Guayaquil, tras dar positivo en las pruebas de alcoholemia realizadas por uniformados de la Agencia de Tránsito y Movilidad (ATM). \n\nEn los controles, efectuados en dos puntos de la ciudad, se aplicaron 51 exámenes en total.\n\nEn la avenida Pedro Menéndez Gilbert, en el norte, se ejecutaron 35 verificaciones que derivaron en la aprehensión de 5 personas, mientras que en la vía a la costa, en el oeste, se registraron 16 controles con 7 conductores detenidos.\n\nLa dependencia municipal mantendrá los controles durante el feriado para evitar accidentes en las vías.",
-      "category": "Seguridad",
-      "city": "Guayaquil",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/Expresoec/status/2139041494841315744",
-      "image_url": "https://pbs.twimg.com/media/Ha9mabmXwAAVfOw.jpg",
-      "published_at": "2027-01-01T11:50:08-05:00",
-      "importance": 3
     },
     {
       "id": "2139038943878275107",
@@ -515,23 +534,6 @@
       "url": "https://x.com/ECU911Quito/status/2138974734234603884",
       "image_url": "https://pbs.twimg.com/media/Ha8qLyiWYAAeeGm.jpg",
       "published_at": "2027-01-01T07:24:51-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2138971292258726195",
-      "kind": "quito_traffic",
-      "author_name": "AMTQuito",
-      "author_handle": "@AMT_Quito",
-      "verified_official": true,
-      "text": "🚨 #CierreVialQuito | Por siniestro de tránsito.\n\n📍 Sector: Calderón \n🛣️ Dirección: av. Simón Bolívar ( Portal Shopping)\n🚫 Cierre: carril izquierdo y central \n🔀 Sentido: sur - norte\n\n⚠️ Conduce con precaución. https://t.co/fC7zD9vVsM",
-      "category": "Movilidad",
-      "city": "Quito",
-      "corridor": "Av. Simón Bolívar, Portal Shopping, Calderón (sur-norte)",
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/AMT_Quito/status/2138971292258726195",
-      "image_url": "https://pbs.twimg.com/media/Ha8nDEXWoAEYzlg.jpg",
-      "published_at": "2027-01-01T07:11:10-05:00",
       "importance": 3
     }
   ]
