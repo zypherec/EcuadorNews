@@ -1,31 +1,33 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2027-01-02T12:04:44-05:00",
+  "generated_at": "2027-01-02T13:09:56-05:00",
   "source": "grok_x",
   "pulse": {
     "headline": "Luto por la esposa de Jordy Alcívar, lluvias de El Niño y alerta por Irán",
-    "summary": "La Policía investiga el asesinato en Manta de Georka Martínez, esposa del futbolista de IDV Jordy Alcívar, y el fútbol ecuatoriano se solidariza con su familia. Las lluvias de El Niño suman 116 fallecidos y la Cancillería amplió su alerta de viaje a siete países de Medio Oriente por la escalada con Irán.",
-    "quito_traffic_summary": "La AMT cerró la calle Oe14C y S33A en Chillogallo por un deslave y reporta cierres por obras en la av. Carapungo y en Pifo y una procesión en Cumbayá, y el ECU 911 mantiene cerrada la vía a Las Antenas en Nanegalito."
+    "summary": "La Policía investiga el asesinato en Manta de Georka Martínez, esposa del futbolista de IDV Jordy Alcívar, y el fútbol ecuatoriano se solidariza con su familia. El temporal de El Niño, que suma 116 fallecidos, mantiene inundaciones en Guayas y Los Ríos, y la Cancillería amplió su alerta de viaje a siete países de Medio Oriente.",
+    "quito_traffic_summary": "La AMT cerró vías por un socavón en San Patricio de Cumbayá y por un deslave en Chillogallo, y mantiene cierres por obras en la av. Carapungo y en Pifo y por una procesión en Cumbayá."
   },
   "topics": [
     {
       "id": "lluvias_el_nino",
-      "title": "Lluvias de El Niño suman 116 fallecidos y 40.000 hectáreas de cultivos perdidas",
-      "summary": "Las lluvias asociadas a El Niño dejan 116 fallecidos, más de 103.000 viviendas afectadas y al menos 40.000 hectáreas de cultivos perdidas, y el Inamhi prevé que las lluvias fuertes persistan en la Costa, Sierra y Amazonía. El ECU 911 monitorea el desbordamiento del río Balao y la ATM reporta acumulación de agua en la Vía a la Costa en Guayaquil.",
-      "community_pulse": "Medios y el ECU 911 publican el balance y los reportes de lluvias en la Costa, y cuentas de monitoreo recogen reportes de vecinos sobre calles anegadas en Guayaquil y Manta.",
+      "title": "Temporal de El Niño: 116 fallecidos e inundaciones en Guayas y Los Ríos",
+      "summary": "Las lluvias asociadas a El Niño dejan 116 fallecidos, más de 103.000 viviendas afectadas y al menos 40.000 hectáreas de cultivos perdidas, y el temporal del 1 y 2 de enero alcanzó la Costa, Sierra y Amazonía. El ECU 911 reporta inundaciones persistentes en la vía Babahoyo – Montalvo y sigue la emergencia por el desbordamiento de los ríos Los Amarillos, en Jujan, y Balao.",
+      "community_pulse": "El ECU 911, la ATM y medios publican reportes de vías anegadas y ríos desbordados, mientras la cuenta de Comunicación del Gobierno pide no compartir información sin verificar sobre El Niño.",
       "urgency": "alta",
       "category": "Sociedad",
       "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2139403532436414464/img/5cCSVRA0zxEjctuu.jpg",
+      "image_url": "https://pbs.twimg.com/media/HbDARBPXcAAN_kS.jpg",
       "post_ids": [
+        "2139421225763967366",
+        "2139417830185460008",
+        "2139414154314179004",
+        "2139413406385946944",
         "2139403670286422175",
-        "2139394285338288502",
-        "2139396314093822373",
         "2139391271059788052",
         "2139371590681055717",
         "2139357936296001537"
       ],
-      "updated_at": "2027-01-02T11:49:17-05:00"
+      "updated_at": "2027-01-02T12:59:03-05:00"
     },
     {
       "id": "alcivar_esposa_manta",
@@ -41,7 +43,6 @@
         "2139384996787806506",
         "2139380094250504425",
         "2139357366399189367",
-        "2139351148758769890",
         "2139359745429352560"
       ],
       "updated_at": "2027-01-02T11:10:11-05:00"
@@ -75,44 +76,145 @@
       "updated_at": "2027-01-02T05:00:02-05:00"
     },
     {
-      "id": "iran_cancilleria",
-      "title": "Cancillería pide postergar viajes a siete países de Medio Oriente por ataques a Irán",
-      "summary": "La Cancillería de Ecuador amplió su alerta consular y recomendó postergar los viajes a siete países del Golfo Pérsico y Medio Oriente tras los nuevos bombardeos de Estados Unidos e Israel contra Irán, que según el Ministerio de Salud iraní dejan al menos 97 muertos. Donald Trump dijo que la ofensiva continuará y Primicias advierte presión sobre los mercados energéticos y la inflación.",
-      "community_pulse": "Medios ecuatorianos replican la alerta de la Cancillería y el impacto en el petróleo, y en respuestas a la Cancillería hay usuarios que preguntan por los ecuatorianos en la región.",
-      "urgency": "normal",
-      "category": "Política",
-      "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/HbCr73xWsAAf2Zj.jpg",
-      "post_ids": [
-        "2139396912574853504",
-        "2139398870408757474",
-        "2139390024907157584",
-        "2139389573658481049",
-        "2139365907268829380"
-      ],
-      "updated_at": "2027-01-02T11:30:13-05:00"
-    },
-    {
       "id": "quito_cierres_viales",
-      "title": "Deslave cierra una vía en Chillogallo; cierres por obras y procesiones en Quito",
-      "summary": "La AMT cerró por completo la calle Oe14C y S33A en Chillogallo por un deslave, y reporta cierres por trabajos en la av. Carapungo y en la Gonzalo Pizarro en Pifo, además de una procesión en San Marcos - Cumbayá. El ECU 911 mantiene cerrada la vía Rumisitana – Las Antenas en Nanegalito por un deslizamiento.",
+      "title": "Socavón y deslave cierran vías en Cumbayá y Chillogallo; más cierres en Quito",
+      "summary": "La AMT cerró por completo la vía en Olivos y Línea Férrea, en San Patricio de Cumbayá, por un socavón, y la calle Oe14C y S33A en Chillogallo por un deslave. También reporta cierres por trabajos en la av. Carapungo y en la Gonzalo Pizarro en Pifo, y por una procesión en San Marcos - Cumbayá.",
       "community_pulse": "La AMT, el ECU 911 y Bomberos Quito publican las novedades viales con vías alternas y piden precaución; no se leyeron reacciones en sus respuestas.",
       "urgency": "normal",
       "category": "Movilidad",
       "city": "Quito",
-      "image_url": "https://pbs.twimg.com/media/HbCi4VOWgAANIuY.jpg",
+      "image_url": "https://pbs.twimg.com/media/HbC3Pr0XgAAX1-H.jpg",
       "post_ids": [
+        "2139411311838556337",
         "2139388916897640704",
         "2139387824583381129",
         "2139385507482042501",
-        "2139367786132455616",
-        "2139363041317728751",
-        "2139324208261845253"
+        "2139363041317728751"
       ],
-      "updated_at": "2027-01-02T10:50:40-05:00"
+      "updated_at": "2027-01-02T12:19:39-05:00"
+    },
+    {
+      "id": "iran_cancilleria",
+      "title": "Cancillería pide postergar viajes a siete países de Medio Oriente por ataques a Irán",
+      "summary": "La Cancillería de Ecuador amplió su alerta consular y recomendó postergar los viajes a siete países del Golfo Pérsico y Medio Oriente tras los nuevos bombardeos de Estados Unidos e Israel contra Irán, que según el Ministerio de Salud iraní dejan al menos 97 muertos. Irán respondió con ataques en la región que alcanzaron al menos cinco embajadas de Estados Unidos.",
+      "community_pulse": "Medios ecuatorianos replican la alerta de la Cancillería y el impacto en el petróleo, y en respuestas a la Cancillería hay usuarios que preguntan por los ecuatorianos en la región.",
+      "urgency": "normal",
+      "category": "Política",
+      "city": "Nacional",
+      "image_url": "https://pbs.twimg.com/ext_tw_video_thumb/2139411214883045377/pu/img/pF-kuC2QtJIoviYX.jpg",
+      "post_ids": [
+        "2139411300300017691",
+        "2139396912574853504",
+        "2139398870408757474",
+        "2139390024907157584",
+        "2139365907268829380"
+      ],
+      "updated_at": "2027-01-02T12:19:36-05:00"
     }
   ],
   "posts": [
+    {
+      "id": "2139421225763967366",
+      "kind": "breaking",
+      "author_name": "El Universo",
+      "author_handle": "@eluniversocom",
+      "verified_official": true,
+      "text": "Agua alcanza hasta 30 centímetros en tramos de vías de Guayas y Los Ríos durante el feriado de Año Nuevo | https://t.co/nCBYiGC6tI https://t.co/cxqJaJvGca",
+      "category": "Movilidad",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/eluniversocom/status/2139421225763967366",
+      "image_url": "https://pbs.twimg.com/media/HbDARBPXcAAN_kS.jpg",
+      "published_at": "2027-01-02T12:59:03-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2139417830185460008",
+      "kind": "breaking",
+      "author_name": "El Comercio",
+      "author_handle": "@elcomerciocom",
+      "verified_official": true,
+      "text": "https://t.co/KFP7bilqud 👉 El temporal del 1 y 2 de enero alcanzó a Costa, Sierra y Amazonía https://t.co/spdItTotMu",
+      "category": "Sociedad",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/elcomerciocom/status/2139417830185460008",
+      "image_url": "https://pbs.twimg.com/media/HbC9LYgXgAAVtYv.jpg",
+      "published_at": "2027-01-02T12:45:33-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2139414154314179004",
+      "kind": "breaking",
+      "author_name": "ECU 911",
+      "author_handle": "@ECU911_",
+      "verified_official": true,
+      "text": "Persisten las inundaciones en la vía Babahoyo – Montalvo. https://t.co/LQLy8wqBg5",
+      "category": "Movilidad",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/ECU911_/status/2139414154314179004",
+      "image_url": null,
+      "published_at": "2027-01-02T12:30:57-05:00",
+      "importance": 4
+    },
+    {
+      "id": "2139413406385946944",
+      "kind": "breaking",
+      "author_name": "ECU 911",
+      "author_handle": "@ECU911_",
+      "verified_official": true,
+      "text": "ECU 911 mantiene el seguimiento de la emergencia por el desbordamiento del río Los Amarillos en Jujan https://t.co/AdhuhpIA0E",
+      "category": "Sociedad",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/ECU911_/status/2139413406385946944",
+      "image_url": null,
+      "published_at": "2027-01-02T12:27:59-05:00",
+      "importance": 4
+    },
+    {
+      "id": "2139411311838556337",
+      "kind": "quito_traffic",
+      "author_name": "AMTQuito",
+      "author_handle": "@AMT_Quito",
+      "verified_official": true,
+      "text": "🚨 #CierreVialQuito | ¡Por socavón!\n\n📍Sector: San Patricio de Cumbayá\n🛣️ Dirección: Olivos y Línea Férrea\n🚧 Cierre: total de la vía\n\n👮‍♂️ Personal operativo de la AMT gestiona la movilidad en el sector.\n\n⚠️ Reduce la velocidad y conduce con precaución. https://t.co/gW7Ne6VaoD",
+      "category": "Movilidad",
+      "city": "Quito",
+      "corridor": "Olivos y Línea Férrea, San Patricio de Cumbayá (cierre total por socavón)",
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/AMT_Quito/status/2139411311838556337",
+      "image_url": "https://pbs.twimg.com/media/HbC3Pr0XgAAX1-H.jpg",
+      "published_at": "2027-01-02T12:19:39-05:00",
+      "importance": 4
+    },
+    {
+      "id": "2139411300300017691",
+      "kind": "breaking",
+      "author_name": "El Universo",
+      "author_handle": "@eluniversocom",
+      "verified_official": true,
+      "text": "Irán respondió a los bombardeos de Estados Unidos e Israel con ataques contra países de la región: al menos cinco embajadas de Estados Unidos en Oriente Medio fueron atacadas, según fuentes diplomáticas y autoridades.\n\n #Irán #OrienteMedio #EstadosUnidos #ConflictoInternacional https://t.co/Eo16xqHWZC",
+      "category": "Política",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/eluniversocom/status/2139411300300017691",
+      "image_url": "https://pbs.twimg.com/ext_tw_video_thumb/2139411214883045377/pu/img/pF-kuC2QtJIoviYX.jpg",
+      "published_at": "2027-01-02T12:19:36-05:00",
+      "importance": 3
+    },
     {
       "id": "2139403670286422175",
       "kind": "breaking",
@@ -163,40 +265,6 @@
       "image_url": "https://pbs.twimg.com/media/HbCqJsXXIAAN3jl.jpg",
       "published_at": "2027-01-02T11:22:26-05:00",
       "importance": 4
-    },
-    {
-      "id": "2139396314093822373",
-      "kind": "trending",
-      "author_name": "El Universo",
-      "author_handle": "@eluniversocom",
-      "verified_official": true,
-      "text": "Lluvias moderadas y leves se espera para Quito y Pichincha este 2 de enero | https://t.co/FbLHrX6aUT https://t.co/2z0wg15ZXy",
-      "category": "Sociedad",
-      "city": "Quito",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/eluniversocom/status/2139396314093822373",
-      "image_url": "https://pbs.twimg.com/ext_tw_video_thumb/2139395093542907904/pu/img/gYOCsYJXdoAZFJ5U.jpg",
-      "published_at": "2027-01-02T11:20:03-05:00",
-      "importance": 2
-    },
-    {
-      "id": "2139394285338288502",
-      "kind": "trending",
-      "author_name": "ATM TRÁNSITO",
-      "author_handle": "@ATM_Transito",
-      "verified_official": true,
-      "text": "📢Se registra acumulación de agua en la Vía a la Costa, a la altura del segundo retorno, sentido hacia el peaje.\n\nSe recomienda reducir la velocidad y circular con precaución. Personal de la #ATM brinda apoyo en el sitio.\n\n#CiudadDeTodos https://t.co/7Vfj0epajv",
-      "category": "Movilidad",
-      "city": "Guayaquil",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/ATM_Transito/status/2139394285338288502",
-      "image_url": "https://pbs.twimg.com/media/HbCnwmLWEAEiQDT.jpg",
-      "published_at": "2027-01-02T11:12:00-05:00",
-      "importance": 3
     },
     {
       "id": "2139393830906384567",
@@ -264,23 +332,6 @@
       "url": "https://x.com/lahoraecuador/status/2139390024907157584",
       "image_url": "https://pbs.twimg.com/media/HbCjbGNXkAA1NWZ.jpg",
       "published_at": "2027-01-02T10:55:04-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2139389573658481049",
-      "kind": "breaking",
-      "author_name": "Primicias",
-      "author_handle": "@Primicias",
-      "verified_official": true,
-      "text": "Mientras Donald Trump afirma que la nueva ofensiva contra Irán se extenderá \"lo que sea necesario\", su contraparte y nuevo primer ministro de Israel, Gadi Eisenkot, quiere \"lograr los mejores resultados posibles en el menor tiempo posible\".  https://t.co/wJok97xcoE https://t.co/1Avbea0D5Z",
-      "category": "Política",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/Primicias/status/2139389573658481049",
-      "image_url": "https://pbs.twimg.com/media/HbCjet0XkAAsW6S.jpg",
-      "published_at": "2027-01-02T10:53:16-05:00",
       "importance": 3
     },
     {
@@ -386,23 +437,6 @@
       "importance": 3
     },
     {
-      "id": "2139367786132455616",
-      "kind": "quito_traffic",
-      "author_name": "AMTQuito",
-      "author_handle": "@AMT_Quito",
-      "verified_official": true,
-      "text": "📢 #AMTInforma | ¡Atención!\n\n🚘🛣️ A esta hora se habilita el carril central del Túnel Guayasamín para liberar la congestión vehicular. https://t.co/KzXWkZLU1x",
-      "category": "Movilidad",
-      "city": "Quito",
-      "corridor": "Túnel Guayasamín (carril central habilitado)",
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/AMT_Quito/status/2139367786132455616",
-      "image_url": "https://pbs.twimg.com/media/HbCPqHLWIAAQM_e.jpg",
-      "published_at": "2027-01-02T09:26:42-05:00",
-      "importance": 3
-    },
-    {
       "id": "2139365907268829380",
       "kind": "breaking",
       "author_name": "Diario Expreso",
@@ -486,40 +520,6 @@
       "image_url": "https://pbs.twimg.com/media/HbCGH_8XIAAMLlh.jpg",
       "published_at": "2027-01-02T08:45:18-05:00",
       "importance": 4
-    },
-    {
-      "id": "2139351148758769890",
-      "kind": "breaking",
-      "author_name": "El Comercio",
-      "author_handle": "@elcomerciocom",
-      "verified_official": true,
-      "text": "https://t.co/OmyDm8tljK ⚽ (Video) La Policía Nacional investiga el ataque armado contra la esposa de Jordy Alcívar https://t.co/s8gRacJrjL",
-      "category": "Seguridad",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/elcomerciocom/status/2139351148758769890",
-      "image_url": "https://pbs.twimg.com/media/HbCAiAeXkAABP79.jpg",
-      "published_at": "2027-01-02T08:20:35-05:00",
-      "importance": 4
-    },
-    {
-      "id": "2139324208261845253",
-      "kind": "quito_traffic",
-      "author_name": "Coordinación Zonal 2-9 ECU 911 Quito",
-      "author_handle": "@ECU911Quito",
-      "verified_official": true,
-      "text": "#VíasECU911 Infórmate sobre el estado vial de Pichincha, Napo y Orellana.\n\nSábado 02 de enero de 2027\n\n⚠️ Vías cerradas:\n  \n🚧 Nanegalito: Vía Rumisitana – Las Antenas, deslizamiento de tierra.\n\n🚧 Vías habilitadas con precaución: Coca – Joya de los Sachas, variante provisional en el km 15. \n\nSe recomienda circular con precaución al ingreso de San José de Guayusa, debido a la pérdida de mesa vial por erosión del río Coca.\n\nRevisa el estado de vías que presentan novedades a escala nacional:\nhttps://t.co/fM47DMbOEg",
-      "category": "Movilidad",
-      "city": "Quito",
-      "corridor": "Vía Rumisitana – Las Antenas, Nanegalito",
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/ECU911Quito/status/2139324208261845253",
-      "image_url": "https://pbs.twimg.com/media/HbBoBoaWQAEg7mA.jpg",
-      "published_at": "2027-01-02T06:33:32-05:00",
-      "importance": 3
     },
     {
       "id": "2139300676249542719",
