@@ -1,29 +1,29 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2027-01-02T06:12:31-05:00",
+  "generated_at": "2027-01-02T07:04:59-05:00",
   "source": "grok_x",
   "pulse": {
     "headline": "Luto por la esposa de Jordy Alcívar, lluvias en la Costa y toque de queda",
     "summary": "La esposa del futbolista de Independiente del Valle Jordy Alcívar murió en un ataque armado en Manta, y el fútbol ecuatoriano se solidarizó con su familia. Fuertes lluvias y una tormenta eléctrica golpearon Guayaquil y Manta en la madrugada, mientras las terminales de Guayaquil se preparan para el toque de queda del 4 al 10 de enero.",
-    "quito_traffic_summary": "La AMT recuerda que este fin de semana hay libre circulación en Quito, tras cierres de carril por siniestros en San Bartolo y El Batán y la caída de una furgoneta a una quebrada en Solanda."
+    "quito_traffic_summary": "El ECU 911 reporta cerrada la vía Rumisitana – Las Antenas en Nanegalito por un deslizamiento, y la AMT recuerda que este fin de semana hay libre circulación en Quito."
   },
   "topics": [
     {
       "id": "lluvias_costa",
       "title": "Lluvias y tormenta eléctrica anegan calles en Guayaquil y Manta",
-      "summary": "El Inamhi previó lluvias fuertes en nueve provincias entre el 1 y 2 de enero; una tormenta eléctrica sorprendió a Manta en la madrugada. La ATM reportó acumulación de agua en la Vía Perimetral y la Isla Trinitaria, ya superada.",
+      "summary": "Una tormenta eléctrica sorprendió a Manta en la madrugada y la ATM reportó acumulación de agua en la Vía Perimetral y la Isla Trinitaria, ya superada. Expreso prevé más lluvias en varias ciudades durante la noche.",
       "community_pulse": "Cuentas de monitoreo como @amarualertas recogen reportes de vecinos sobre truenos, lluvia fuerte y calles anegadas en el sur de Guayaquil, Durán y Manta.",
       "urgency": "alta",
       "category": "Sociedad",
       "city": "Guayaquil",
-      "image_url": "https://pbs.twimg.com/media/HbBJjrjXEAAEz06.jpg",
+      "image_url": "https://pbs.twimg.com/media/HbBqJKNWkAAPp0P.jpg",
       "post_ids": [
         "2139312197180272747",
         "2139290704937418771",
         "2139269887788790248",
-        "2139212530543177848"
+        "2139326543851630855"
       ],
-      "updated_at": "2027-01-02T05:45:48-05:00"
+      "updated_at": "2027-01-02T06:42:49-05:00"
     },
     {
       "id": "violencia_anio_nuevo",
@@ -42,15 +42,14 @@
     {
       "id": "toque_de_queda",
       "title": "Terminales de Guayaquil tendrán horario especial por el toque de queda",
-      "summary": "Noboa señaló que el toque de queda del 4 al 10 de enero debe aplicarse en compatibilidad con la respuesta a El Niño. Las terminales terrestres de Guayaquil operarán con horario especial.",
+      "summary": "Las terminales terrestres de Guayaquil operarán con horario especial durante el toque de queda decretado del 4 al 10 de enero.",
       "community_pulse": "Usuarios comparten los horarios del toque de queda y otros cuestionan en las respuestas si la medida realmente frenará la violencia.",
       "urgency": "alta",
       "category": "Seguridad",
       "city": "Guayaquil",
-      "image_url": "https://pbs.twimg.com/media/Ha_F6ECWMAEgaDb.jpg",
+      "image_url": null,
       "post_ids": [
-        "2139240892049330272",
-        "2139145951705022841"
+        "2139240892049330272"
       ],
       "updated_at": "2027-01-02T01:02:28-05:00"
     },
@@ -73,6 +72,23 @@
       "updated_at": "2027-01-02T00:45:45-05:00"
     },
     {
+      "id": "quito_movilidad_feriado",
+      "title": "Deslizamiento cierra vía en Nanegalito y rige libre circulación en Quito",
+      "summary": "El ECU 911 Quito reporta cerrada la vía Rumisitana – Las Antenas en Nanegalito por un deslizamiento de tierra, y la AMT recuerda que este fin de semana hay libre circulación. En el feriado una furgoneta cayó a una quebrada en Solanda.",
+      "community_pulse": "El ECU 911, la AMT y Bomberos Quito publican las novedades viales pidiendo precaución; no se leyeron reacciones en sus respuestas.",
+      "urgency": "normal",
+      "category": "Movilidad",
+      "city": "Quito",
+      "image_url": "https://pbs.twimg.com/media/HbBoBoaWQAEg7mA.jpg",
+      "post_ids": [
+        "2139324208261845253",
+        "2139300416500179111",
+        "2139203079190782399",
+        "2139323672733090211"
+      ],
+      "updated_at": "2027-01-02T06:33:32-05:00"
+    },
+    {
       "id": "iran_cancilleria",
       "title": "Cancillería pide a ecuatorianos evitar viajes a Israel por ataques a Irán",
       "summary": "La Cancillería de Ecuador pidió evitar viajes a Israel ante el lanzamiento de misiles, tras la ofensiva de EE.UU. e Israel contra Irán. Los ataques alteran vuelos y suspenden rutas en Oriente Medio.",
@@ -86,27 +102,77 @@
         "2139306535389909350"
       ],
       "updated_at": "2027-01-02T05:23:19-05:00"
-    },
-    {
-      "id": "quito_movilidad_feriado",
-      "title": "Libre circulación en Quito tras siniestros del feriado",
-      "summary": "La AMT recuerda que este fin de semana hay libre circulación vehicular en Quito y mantuvo un operativo de 1.010 funcionarios en el feriado. Se registraron cierres de carril en San Bartolo y El Batán y una furgoneta cayó a una quebrada en Solanda.",
-      "community_pulse": "La AMT y Bomberos Quito publican las novedades viales pidiendo respetar las normas; no se leyeron reacciones en sus respuestas.",
-      "urgency": "normal",
-      "category": "Movilidad",
-      "city": "Quito",
-      "image_url": "https://pbs.twimg.com/media/Ha_aIRsWcAEeWrA.jpg",
-      "post_ids": [
-        "2139300416500179111",
-        "2139203079190782399",
-        "2139172479205515646",
-        "2139151988919054784",
-        "2139150753847517695"
-      ],
-      "updated_at": "2027-01-02T04:59:00-05:00"
     }
   ],
   "posts": [
+    {
+      "id": "2139326543851630855",
+      "kind": "breaking",
+      "author_name": "Diario Expreso",
+      "author_handle": "@Expresoec",
+      "verified_official": true,
+      "text": "#PRONOSTICO | 🌦️ ¿Cómo estará el clima este viernes 2 de enero?\n\nSe prevé lluvias en varias ciudades del país, especialmente durante la noche. En Guayaquil, Manta, Salinas, Quevedo y Machala se esperan temperaturas máximas de hasta 34 °C.\n\nEn la Sierra, las temperaturas oscilarán https://t.co/hx6rwYcKf2",
+      "category": "Sociedad",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Expresoec/status/2139326543851630855",
+      "image_url": "https://pbs.twimg.com/media/HbBqJKNWkAAPp0P.jpg",
+      "published_at": "2027-01-02T06:42:49-05:00",
+      "importance": 2
+    },
+    {
+      "id": "2139324208261845253",
+      "kind": "quito_traffic",
+      "author_name": "Coordinación Zonal 2-9 ECU 911 Quito",
+      "author_handle": "@ECU911Quito",
+      "verified_official": true,
+      "text": "#VíasECU911 Infórmate sobre el estado vial de Pichincha, Napo y Orellana.\n\nSábado 02 de enero de 2027\n\n⚠️ Vías cerradas:\n  \n🚧 Nanegalito: Vía Rumisitana – Las Antenas, deslizamiento de tierra.\n\n🚧 Vías habilitadas con precaución: Coca – Joya de los Sachas, variante provisional en el km 15. \n\nSe recomienda circular con precaución al ingreso de San José de Guayusa, debido a la pérdida de mesa vial por erosión del río Coca.\n\nRevisa el estado de vías que presentan novedades a escala nacional:\nhttps://t.co/fM47DMbOEg",
+      "category": "Movilidad",
+      "city": "Quito",
+      "corridor": "Vía Rumisitana – Las Antenas, Nanegalito",
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/ECU911Quito/status/2139324208261845253",
+      "image_url": "https://pbs.twimg.com/media/HbBoBoaWQAEg7mA.jpg",
+      "published_at": "2027-01-02T06:33:32-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2139324053131296987",
+      "kind": "breaking",
+      "author_name": "Fuerzas Armadas del Ecuador",
+      "author_handle": "@FFAAECUADOR",
+      "verified_official": false,
+      "text": "#Quito | Operaciones militares en el Mercado Mayorista, Chillogallo y Ajaví permitieron la aprehensión de dos ciudadanos y la localización de aproximadamente 1 kg de presunta marihuana y otras dosis de sustancias sujetas a fiscalización.\n\n#FFAAContigo https://t.co/tQhyt2LJMH",
+      "category": "Seguridad",
+      "city": "Quito",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/FFAAECUADOR/status/2139324053131296987",
+      "image_url": "https://pbs.twimg.com/media/HbBn1ElXgAAhT6V.jpg",
+      "published_at": "2027-01-02T06:32:55-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2139323672733090211",
+      "kind": "trending",
+      "author_name": "Teleamazonas",
+      "author_handle": "@teleamazonasec",
+      "verified_official": true,
+      "text": "Balance vial de Quito en 2026: bajaron las cifras de fallecidos y heridos en siniestros de tránsito\nhttps://t.co/nLUbryioWw",
+      "category": "Movilidad",
+      "city": "Quito",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/teleamazonasec/status/2139323672733090211",
+      "image_url": null,
+      "published_at": "2027-01-02T06:31:24-05:00",
+      "importance": 2
+    },
     {
       "id": "2139314166036901946",
       "kind": "trending",
@@ -295,23 +361,6 @@
       "importance": 3
     },
     {
-      "id": "2139212530543177848",
-      "kind": "breaking",
-      "author_name": "Teleamazonas",
-      "author_handle": "@teleamazonasec",
-      "verified_official": true,
-      "text": "El #Inamhi prevé lluvias fuertes en nueve provincias entre el 1 y 2 de enero. Lee aquí: https://t.co/sOlcHpxpJs https://t.co/IKdqsCOJ7n",
-      "category": "Sociedad",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/teleamazonasec/status/2139212530543177848",
-      "image_url": "https://pbs.twimg.com/media/HbACdUjWEAAd578.jpg",
-      "published_at": "2027-01-01T23:09:46-05:00",
-      "importance": 3
-    },
-    {
       "id": "2139212323634270443",
       "kind": "sports",
       "author_name": "StudioFutbolEC",
@@ -414,40 +463,6 @@
       "importance": 4
     },
     {
-      "id": "2139182541433172058",
-      "kind": "breaking",
-      "author_name": "Fuerzas Armadas del Ecuador",
-      "author_handle": "@FFAAECUADOR",
-      "verified_official": false,
-      "text": "#Quito | Operaciones militares en Quitumbe, Solanda, Mercado Mayorista y Chillogallo permitieron la aprehensión de tres ciudadanos y la localización de presunta droga y otros indicios.\n\n#FFAAContigo https://t.co/CWLWSHWWbt",
-      "category": "Seguridad",
-      "city": "Quito",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/FFAAECUADOR/status/2139182541433172058",
-      "image_url": "https://pbs.twimg.com/media/Ha_nJnLXcAA1H8f.jpg",
-      "published_at": "2027-01-01T21:10:36-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2139172479205515646",
-      "kind": "quito_traffic",
-      "author_name": "AMTQuito",
-      "author_handle": "@AMT_Quito",
-      "verified_official": true,
-      "text": "🗞️ #BoletínAMT | Con 1.010 funcionarios y 843 elementos logísticos, la AMT refuerza la seguridad vial durante el feriado de fin de año. 🚔\n\n👮‍♂️ El operativo se mantendrá hasta el 4 de enero de 2027, con controles en ingresos y salidas de Quito, terminales terrestres y 68 puntos de https://t.co/YmI1BHdwTe",
-      "category": "Movilidad",
-      "city": "Quito",
-      "corridor": "Ingresos y salidas de Quito, terminales terrestres",
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/AMT_Quito/status/2139172479205515646",
-      "image_url": "https://pbs.twimg.com/media/Ha_eByzWkAAZmKM.jpg",
-      "published_at": "2027-01-01T20:30:37-05:00",
-      "importance": 2
-    },
-    {
       "id": "2139169551988425059",
       "kind": "breaking",
       "author_name": "Policía Ecuador",
@@ -463,57 +478,6 @@
       "image_url": "https://pbs.twimg.com/media/Ha_bXkGXsAMNsxA.jpg",
       "published_at": "2027-01-01T20:18:59-05:00",
       "importance": 3
-    },
-    {
-      "id": "2139151988919054784",
-      "kind": "quito_traffic",
-      "author_name": "AMTQuito",
-      "author_handle": "@AMT_Quito",
-      "verified_official": true,
-      "text": "🚨 #CierreVialQuito | Por siniestro de tránsito.\n\n📍 Sector: San Bartolo\n🛣️ Dirección: Manglaralto y Guanazán\n🚫 Cierre: carril derecho sobre la Manglaralto\n🔀 Sentido: norte-sur\n\n⚠️ Conduce con precaución y facilita el paso de los vehículos de emergencia. https://t.co/Y7sSvi32UL",
-      "category": "Movilidad",
-      "city": "Quito",
-      "corridor": "Calle Manglaralto y Guanazán, San Bartolo",
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/AMT_Quito/status/2139151988919054784",
-      "image_url": "https://pbs.twimg.com/media/Ha_LYP7XkAAoB4_.jpg",
-      "published_at": "2027-01-01T19:09:12-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2139150753847517695",
-      "kind": "quito_traffic",
-      "author_name": "AMTQuito",
-      "author_handle": "@AMT_Quito",
-      "verified_official": true,
-      "text": "🚨 #CierreVialQuito | Por siniestro de tránsito.\n\n📍 Sector: El Batán\n🛣️ Dirección: calles José Queri y De los Motilones\n🚫 Cierre: carril derecho de la calle De los Motilones\n🔀 Sentido: sur - norte\n\n⚠️ Conduce con precaución. https://t.co/XRtuvhQ2IZ",
-      "category": "Movilidad",
-      "city": "Quito",
-      "corridor": "Calle De los Motilones y José Queri, El Batán",
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/AMT_Quito/status/2139150753847517695",
-      "image_url": "https://pbs.twimg.com/media/Ha_KO6xWgAEc7m8.jpg",
-      "published_at": "2027-01-01T19:04:17-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2139145951705022841",
-      "kind": "breaking",
-      "author_name": "Primicias",
-      "author_handle": "@Primicias",
-      "verified_official": true,
-      "text": "El presidente Daniel Noboa señaló que el nuevo toque de queda debe aplicarse en compatibilidad con el \"desarrollo y actividades de respuesta y recuperación frente a los efectos del fenómeno de El Niño\". Es la primera medida de seguridad para 2027. https://t.co/igzXr8Fbef https://t.co/9M6VwxP4Nb",
-      "category": "Seguridad",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/Primicias/status/2139145951705022841",
-      "image_url": "https://pbs.twimg.com/media/Ha_F6ECWMAEgaDb.jpg",
-      "published_at": "2027-01-01T18:45:12-05:00",
-      "importance": 4
     }
   ]
 }
