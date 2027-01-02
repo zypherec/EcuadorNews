@@ -1,11 +1,11 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2027-01-02T07:04:59-05:00",
+  "generated_at": "2027-01-02T08:11:39-05:00",
   "source": "grok_x",
   "pulse": {
     "headline": "Luto por la esposa de Jordy Alcívar, lluvias en la Costa y toque de queda",
     "summary": "La esposa del futbolista de Independiente del Valle Jordy Alcívar murió en un ataque armado en Manta, y el fútbol ecuatoriano se solidarizó con su familia. Fuertes lluvias y una tormenta eléctrica golpearon Guayaquil y Manta en la madrugada, mientras las terminales de Guayaquil se preparan para el toque de queda del 4 al 10 de enero.",
-    "quito_traffic_summary": "El ECU 911 reporta cerrada la vía Rumisitana – Las Antenas en Nanegalito por un deslizamiento, y la AMT recuerda que este fin de semana hay libre circulación en Quito."
+    "quito_traffic_summary": "La AMT cerró carriles por obras en la av. Galo Plaza Lasso y en Comité del Pueblo (vía alterna av. Carlos Fortines), y el ECU 911 reporta cerrada la vía Rumisitana – Las Antenas en Nanegalito por un deslizamiento."
   },
   "topics": [
     {
@@ -73,20 +73,22 @@
     },
     {
       "id": "quito_movilidad_feriado",
-      "title": "Deslizamiento cierra vía en Nanegalito y rige libre circulación en Quito",
-      "summary": "El ECU 911 Quito reporta cerrada la vía Rumisitana – Las Antenas en Nanegalito por un deslizamiento de tierra, y la AMT recuerda que este fin de semana hay libre circulación. En el feriado una furgoneta cayó a una quebrada en Solanda.",
-      "community_pulse": "El ECU 911, la AMT y Bomberos Quito publican las novedades viales pidiendo precaución; no se leyeron reacciones en sus respuestas.",
+      "title": "Cierres por obras en Quito y vía cerrada en Nanegalito por deslizamiento",
+      "summary": "La AMT cerró carriles por trabajos en la av. Galo Plaza Lasso y en Comité del Pueblo, y el ECU 911 reporta cerrada la vía Rumisitana – Las Antenas en Nanegalito por un deslizamiento. La AMT recuerda que este fin de semana hay libre circulación.",
+      "community_pulse": "La AMT, el ECU 911 y Bomberos Quito publican las novedades viales con vías alternas y piden precaución; no se leyeron reacciones en sus respuestas.",
       "urgency": "normal",
       "category": "Movilidad",
       "city": "Quito",
-      "image_url": "https://pbs.twimg.com/media/HbBoBoaWQAEg7mA.jpg",
+      "image_url": "https://pbs.twimg.com/media/HbByZWdX0AAdrST.jpg",
       "post_ids": [
+        "2139335612209520824",
+        "2139333777025343665",
         "2139324208261845253",
         "2139300416500179111",
         "2139203079190782399",
         "2139323672733090211"
       ],
-      "updated_at": "2027-01-02T06:33:32-05:00"
+      "updated_at": "2027-01-02T07:18:51-05:00"
     },
     {
       "id": "iran_cancilleria",
@@ -96,15 +98,84 @@
       "urgency": "normal",
       "category": "Política",
       "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/HbBX9G5WgAAISCk.jpg",
+      "image_url": "https://pbs.twimg.com/media/HbByAt1WYAADPah.jpg",
       "post_ids": [
+        "2139335181685203327",
         "2139220965896728813",
         "2139306535389909350"
       ],
-      "updated_at": "2027-01-02T05:23:19-05:00"
+      "updated_at": "2027-01-02T07:17:08-05:00"
     }
   ],
   "posts": [
+    {
+      "id": "2139342245572624799",
+      "kind": "trending",
+      "author_name": "Primicias",
+      "author_handle": "@Primicias",
+      "verified_official": true,
+      "text": "La Ley de Alivio Financiero contempla cambios en los aportes al IESS, diferimientos de créditos, facilidades para pagar impuestos y protección frente a cortes de servicios básicos y desalojos. https://t.co/IBwgQeSIMk https://t.co/VH8zY4aMvt",
+      "category": "Economía",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Primicias/status/2139342245572624799",
+      "image_url": "https://pbs.twimg.com/media/HbB4b3zXYAAWFdB.jpg",
+      "published_at": "2027-01-02T07:45:13-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2139335612209520824",
+      "kind": "quito_traffic",
+      "author_name": "AMTQuito",
+      "author_handle": "@AMT_Quito",
+      "verified_official": true,
+      "text": "🚨 #CierreVialQuito | ¡Por trabajos en la vía!\n\n📍Sector: Comité del Pueblo\n🛣️ Dirección: Rafael de la Torre e Ignacio Endara\n🚧 Cierre: 2 carriles\n🔀 Sentido: sur - norte\n🔄 Vía alterna: av. Carlos Fortines\n\n⚠️ Reduce la velocidad y conduce con precaución. https://t.co/oAzPxyGmTm",
+      "category": "Movilidad",
+      "city": "Quito",
+      "corridor": "Rafael de la Torre e Ignacio Endara, Comité del Pueblo",
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/AMT_Quito/status/2139335612209520824",
+      "image_url": "https://pbs.twimg.com/media/HbByZWdX0AAdrST.jpg",
+      "published_at": "2027-01-02T07:18:51-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2139335181685203327",
+      "kind": "breaking",
+      "author_name": "El Universo",
+      "author_handle": "@eluniversocom",
+      "verified_official": true,
+      "text": "#Internacional - Cancillería recomienda a ecuatorianos postergar viajes a Israel | https://t.co/id2c4hw6cJ https://t.co/3z5cMmkECl",
+      "category": "Política",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/eluniversocom/status/2139335181685203327",
+      "image_url": "https://pbs.twimg.com/media/HbByAt1WYAADPah.jpg",
+      "published_at": "2027-01-02T07:17:08-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2139333777025343665",
+      "kind": "quito_traffic",
+      "author_name": "AMTQuito",
+      "author_handle": "@AMT_Quito",
+      "verified_official": true,
+      "text": "🚨 #CierreVialQuito | ¡Por trabajos en vía!\n\n🛣️ Dirección: av. Galo Plaza Lasso, desde la calle De Los Arupos hasta la av. Eloy Alfaro\n🚧 Cierre: av. Galo Plaza Lasso y 74C\n🔀 Sentido: sur - norte\n\n👮‍♂️ Personal operativo de la AMT gestiona la movilidad en el sector.\n\n⚠️ Reduce la https://t.co/FC3sOjdRto",
+      "category": "Movilidad",
+      "city": "Quito",
+      "corridor": "Av. Galo Plaza Lasso, entre De Los Arupos y av. Eloy Alfaro",
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/AMT_Quito/status/2139333777025343665",
+      "image_url": "https://pbs.twimg.com/media/HbBwup1WoAAKzUx.jpg",
+      "published_at": "2027-01-02T07:11:33-05:00",
+      "importance": 3
+    },
     {
       "id": "2139326543851630855",
       "kind": "breaking",
@@ -461,23 +532,6 @@
       "image_url": "https://pbs.twimg.com/media/Ha_1It0WEAAbJ-U.jpg",
       "published_at": "2027-01-01T22:11:33-05:00",
       "importance": 4
-    },
-    {
-      "id": "2139169551988425059",
-      "kind": "breaking",
-      "author_name": "Policía Ecuador",
-      "author_handle": "@PoliciaEcuador",
-      "verified_official": true,
-      "text": "DESARTICULAMOS PRESUNTA BANDA DE EXTORSIONADORES EN #BABAHOYO \n\nEjecutamos 3 allanamientos en #Babahoyo que permitieron aprehender a 4 sujetos y aislar a 3 adolescentes que habrían estado exigiendo pagos mensuales de $300 a un conductor.\n\nIndicios:\n-02 armas de fuego\n-08 terminales móviles\n-Dinero en efectivo\n-01 motocicleta retenida\n\n#Control\n#PolicíaEcuador\n#ServirYProtegerConFirmeza",
-      "category": "Seguridad",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/PoliciaEcuador/status/2139169551988425059",
-      "image_url": "https://pbs.twimg.com/media/Ha_bXkGXsAMNsxA.jpg",
-      "published_at": "2027-01-01T20:18:59-05:00",
-      "importance": 3
     }
   ]
 }
