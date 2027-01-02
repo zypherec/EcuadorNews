@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2027-01-01T21:12:14-05:00",
+  "generated_at": "2027-01-01T22:08:08-05:00",
   "source": "grok_x",
   "pulse": {
     "headline": "Toque de queda del 4 al 10 de enero y sentencias al alcalde de Guayaquil",
@@ -105,6 +105,23 @@
     }
   ],
   "posts": [
+    {
+      "id": "2139194985215897688",
+      "kind": "sports",
+      "author_name": "MROFF",
+      "author_handle": "@MrOFFSIDER",
+      "verified_official": true,
+      "text": "Liga Deportiva Universitaria iniciará la temporada 2027 este sábado 2 de enero, a las 08h00, con los exámenes médicos y funcionales del primer plantel en el CAR Edgardo Bauza, según Michael Rosero [@michaelroseroX]. La dirección médica estará a cargo de estas actividades, previas https://t.co/MfZprkDMyi",
+      "category": "Deportes",
+      "city": "Quito",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/MrOFFSIDER/status/2139194985215897688",
+      "image_url": "https://pbs.twimg.com/media/Ha_CZijWEAETgd6.png",
+      "published_at": "2027-01-01T22:00:03-05:00",
+      "importance": 2
+    },
     {
       "id": "2139182541433172058",
       "kind": "breaking",
@@ -325,23 +342,6 @@
       "image_url": "https://pbs.twimg.com/media/Ha-7nSnWIAELpML.jpg",
       "published_at": "2027-01-01T18:00:14-05:00",
       "importance": 3
-    },
-    {
-      "id": "2139134585044877760",
-      "kind": "sports",
-      "author_name": "MROFF",
-      "author_handle": "@MrOFFSIDER",
-      "verified_official": true,
-      "text": "Aucas oficializó a cuatro refuerzos para 2027: Jorge Ordóñez, extremo procedente de Deportivo Cuenca; John Ontaneda, zaguero que regresa a préstamo desde Águilas Doradas de Colombia, tras su salida en julio; Tomson Minda, delantero de 26 años, autor de cinco goles en 35 partidos https://t.co/9S0BzJlyqH",
-      "category": "Deportes",
-      "city": "Quito",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/MrOFFSIDER/status/2139134585044877760",
-      "image_url": "https://pbs.twimg.com/media/Ha-6-0YW4AAH7ME.png",
-      "published_at": "2027-01-01T18:00:02-05:00",
-      "importance": 2
     },
     {
       "id": "2139123398496108952",
