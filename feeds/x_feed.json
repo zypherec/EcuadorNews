@@ -1,45 +1,31 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2027-01-02T11:09:04-05:00",
+  "generated_at": "2027-01-02T12:04:44-05:00",
   "source": "grok_x",
   "pulse": {
-    "headline": "Luto por la esposa de Jordy Alcívar, lluvias de El Niño y toque de queda",
-    "summary": "La Policía investiga el asesinato en Manta de Georka Martínez, esposa del futbolista de IDV Jordy Alcívar, y el fútbol ecuatoriano se solidariza con su familia. Las lluvias de El Niño suman 116 fallecidos mientras Esmeraldas y otras cinco provincias se preparan para el toque de queda desde el lunes 4 de enero.",
+    "headline": "Luto por la esposa de Jordy Alcívar, lluvias de El Niño y alerta por Irán",
+    "summary": "La Policía investiga el asesinato en Manta de Georka Martínez, esposa del futbolista de IDV Jordy Alcívar, y el fútbol ecuatoriano se solidariza con su familia. Las lluvias de El Niño suman 116 fallecidos y la Cancillería amplió su alerta de viaje a siete países de Medio Oriente por la escalada con Irán.",
     "quito_traffic_summary": "La AMT cerró la calle Oe14C y S33A en Chillogallo por un deslave y reporta cierres por obras en la av. Carapungo y en Pifo y una procesión en Cumbayá, y el ECU 911 mantiene cerrada la vía a Las Antenas en Nanegalito."
   },
   "topics": [
     {
-      "id": "toque_de_queda",
-      "title": "Toque de queda en Esmeraldas y otras cinco provincias desde el lunes 4 de enero",
-      "summary": "Esmeraldas y otras cinco provincias entran en toque de queda desde el lunes 4 de enero, según El Comercio. Las terminales terrestres de Guayaquil operarán con horario especial durante la medida, vigente hasta el 10 de enero.",
-      "community_pulse": "Usuarios comparten los horarios del toque de queda y otros cuestionan en las respuestas si la medida realmente frenará la violencia.",
-      "urgency": "alta",
-      "category": "Seguridad",
-      "city": "Guayaquil",
-      "image_url": "https://pbs.twimg.com/media/HbCmMeQWsAA07Sp.jpg",
-      "post_ids": [
-        "2139392562393722899",
-        "2139240892049330272"
-      ],
-      "updated_at": "2027-01-02T11:05:09-05:00"
-    },
-    {
       "id": "lluvias_el_nino",
-      "title": "Lluvias de El Niño suman 116 fallecidos; Guayaquil amanece con calles anegadas",
-      "summary": "Las lluvias asociadas a El Niño dejan 116 fallecidos, más de 103.000 viviendas afectadas y 25 puentes destruidos en Ecuador, y el Inamhi prevé que las lluvias fuertes persistan en la Costa, Sierra y Amazonía. El ECU 911 monitorea sectores afectados por el desbordamiento del río Balao y lluvias nocturnas anegaron sectores de Guayaquil.",
+      "title": "Lluvias de El Niño suman 116 fallecidos y 40.000 hectáreas de cultivos perdidas",
+      "summary": "Las lluvias asociadas a El Niño dejan 116 fallecidos, más de 103.000 viviendas afectadas y al menos 40.000 hectáreas de cultivos perdidas, y el Inamhi prevé que las lluvias fuertes persistan en la Costa, Sierra y Amazonía. El ECU 911 monitorea el desbordamiento del río Balao y la ATM reporta acumulación de agua en la Vía a la Costa en Guayaquil.",
       "community_pulse": "Medios y el ECU 911 publican el balance y los reportes de lluvias en la Costa, y cuentas de monitoreo recogen reportes de vecinos sobre calles anegadas en Guayaquil y Manta.",
       "urgency": "alta",
       "category": "Sociedad",
       "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/HbCTHudXcAA0CXj.jpg",
+      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2139403532436414464/img/5cCSVRA0zxEjctuu.jpg",
       "post_ids": [
+        "2139403670286422175",
+        "2139394285338288502",
+        "2139396314093822373",
         "2139391271059788052",
         "2139371590681055717",
-        "2139357936296001537",
-        "2139359470509588891",
-        "2139290704937418771"
+        "2139357936296001537"
       ],
-      "updated_at": "2027-01-02T11:00:01-05:00"
+      "updated_at": "2027-01-02T11:49:17-05:00"
     },
     {
       "id": "alcivar_esposa_manta",
@@ -49,16 +35,30 @@
       "urgency": "alta",
       "category": "Seguridad",
       "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/HbCfPv0W4AAXOh9.jpg",
+      "image_url": "https://pbs.twimg.com/media/HbCnWhrWgAQqDu0.jpg",
       "post_ids": [
+        "2139393830906384567",
         "2139384996787806506",
         "2139380094250504425",
         "2139357366399189367",
         "2139351148758769890",
-        "2139363415214690797",
         "2139359745429352560"
       ],
-      "updated_at": "2027-01-02T10:35:05-05:00"
+      "updated_at": "2027-01-02T11:10:11-05:00"
+    },
+    {
+      "id": "toque_de_queda",
+      "title": "Toque de queda en Esmeraldas y otras cinco provincias desde el lunes 4 de enero",
+      "summary": "Esmeraldas y otras cinco provincias entran en toque de queda desde el lunes 4 de enero, según El Comercio, que recuerda que solo el 25 de diciembre murieron 24 personas en seis deslizamientos en Esmeraldas.",
+      "community_pulse": "El Comercio pregunta a sus lectores en cuál de las seis provincias viven, y usuarios comparten los horarios de la medida.",
+      "urgency": "alta",
+      "category": "Seguridad",
+      "city": "Guayaquil",
+      "image_url": "https://pbs.twimg.com/media/HbCmMeQWsAA07Sp.jpg",
+      "post_ids": [
+        "2139392562393722899"
+      ],
+      "updated_at": "2027-01-02T11:05:09-05:00"
     },
     {
       "id": "violencia_anio_nuevo",
@@ -76,21 +76,21 @@
     },
     {
       "id": "iran_cancilleria",
-      "title": "Cancillería recomienda postergar viajes a Israel por la escalada con Irán",
-      "summary": "La Cancillería de Ecuador recomendó no viajar a Israel tras los nuevos bombardeos de Estados Unidos e Israel contra Irán, que según el Ministerio de Salud iraní dejan al menos 97 muertos. Donald Trump defendió la ofensiva y dijo que se extenderá lo que sea necesario, mientras se prevé que el petróleo supere los 100 dólares.",
+      "title": "Cancillería pide postergar viajes a siete países de Medio Oriente por ataques a Irán",
+      "summary": "La Cancillería de Ecuador amplió su alerta consular y recomendó postergar los viajes a siete países del Golfo Pérsico y Medio Oriente tras los nuevos bombardeos de Estados Unidos e Israel contra Irán, que según el Ministerio de Salud iraní dejan al menos 97 muertos. Donald Trump dijo que la ofensiva continuará y Primicias advierte presión sobre los mercados energéticos y la inflación.",
       "community_pulse": "Medios ecuatorianos replican la alerta de la Cancillería y el impacto en el petróleo, y en respuestas a la Cancillería hay usuarios que preguntan por los ecuatorianos en la región.",
       "urgency": "normal",
       "category": "Política",
       "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/HbCjbGNXkAA1NWZ.jpg",
+      "image_url": "https://pbs.twimg.com/media/HbCr73xWsAAf2Zj.jpg",
       "post_ids": [
+        "2139396912574853504",
+        "2139398870408757474",
         "2139390024907157584",
         "2139389573658481049",
-        "2139365907268829380",
-        "2139366032133214472",
-        "2139369645811363899"
+        "2139365907268829380"
       ],
-      "updated_at": "2027-01-02T10:55:04-05:00"
+      "updated_at": "2027-01-02T11:30:13-05:00"
     },
     {
       "id": "quito_cierres_viales",
@@ -113,6 +113,108 @@
     }
   ],
   "posts": [
+    {
+      "id": "2139403670286422175",
+      "kind": "breaking",
+      "author_name": "Diario Expreso",
+      "author_handle": "@Expresoec",
+      "verified_official": true,
+      "text": "El fenómeno de El Niño ya ha provocado la pérdida de al menos 40.000 hectáreas de cultivos en Ecuador. Ante las inundaciones y el deterioro de las plantaciones, el sector advierte que la producción agrícola de 2027 también está en riesgo.\n\nMerlyn Casanova, directora ejecutiva de https://t.co/dKwT4DDb6r",
+      "category": "Economía",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Expresoec/status/2139403670286422175",
+      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2139403532436414464/img/5cCSVRA0zxEjctuu.jpg",
+      "published_at": "2027-01-02T11:49:17-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2139398870408757474",
+      "kind": "trending",
+      "author_name": "Primicias",
+      "author_handle": "@Primicias",
+      "verified_official": true,
+      "text": "Los nuevos ataques de Estados Unidos e Israel contra Irán añaden presión a los mercados energéticos, el posible impacto sobre la inflación y un probable encarecimiento del gas también. https://t.co/tdZxmpsgll https://t.co/UE3hcQZaqV",
+      "category": "Economía",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Primicias/status/2139398870408757474",
+      "image_url": "https://pbs.twimg.com/media/HbCr73xWsAAf2Zj.jpg",
+      "published_at": "2027-01-02T11:30:13-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2139396912574853504",
+      "kind": "breaking",
+      "author_name": "Teleamazonas",
+      "author_handle": "@teleamazonasec",
+      "verified_official": true,
+      "text": "https://t.co/USAaiUEp2U La Cancillería de Ecuador amplió su alerta consular y recomendó postergar los viajes a siete países del Golfo Pérsico y Medio Oriente ante el deterioro de la situación de seguridad. Conozca las recomendaciones y los contactos de emergencia. https://t.co/yTlNwbGBl3",
+      "category": "Política",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/teleamazonasec/status/2139396912574853504",
+      "image_url": "https://pbs.twimg.com/media/HbCqJsXXIAAN3jl.jpg",
+      "published_at": "2027-01-02T11:22:26-05:00",
+      "importance": 4
+    },
+    {
+      "id": "2139396314093822373",
+      "kind": "trending",
+      "author_name": "El Universo",
+      "author_handle": "@eluniversocom",
+      "verified_official": true,
+      "text": "Lluvias moderadas y leves se espera para Quito y Pichincha este 2 de enero | https://t.co/FbLHrX6aUT https://t.co/2z0wg15ZXy",
+      "category": "Sociedad",
+      "city": "Quito",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/eluniversocom/status/2139396314093822373",
+      "image_url": "https://pbs.twimg.com/ext_tw_video_thumb/2139395093542907904/pu/img/gYOCsYJXdoAZFJ5U.jpg",
+      "published_at": "2027-01-02T11:20:03-05:00",
+      "importance": 2
+    },
+    {
+      "id": "2139394285338288502",
+      "kind": "trending",
+      "author_name": "ATM TRÁNSITO",
+      "author_handle": "@ATM_Transito",
+      "verified_official": true,
+      "text": "📢Se registra acumulación de agua en la Vía a la Costa, a la altura del segundo retorno, sentido hacia el peaje.\n\nSe recomienda reducir la velocidad y circular con precaución. Personal de la #ATM brinda apoyo en el sitio.\n\n#CiudadDeTodos https://t.co/7Vfj0epajv",
+      "category": "Movilidad",
+      "city": "Guayaquil",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/ATM_Transito/status/2139394285338288502",
+      "image_url": "https://pbs.twimg.com/media/HbCnwmLWEAEiQDT.jpg",
+      "published_at": "2027-01-02T11:12:00-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2139393830906384567",
+      "kind": "breaking",
+      "author_name": "Primicias",
+      "author_handle": "@Primicias",
+      "verified_official": true,
+      "text": "Georca Heilyn Martínez Ortiz, de 24 años y recién casada con el futbolista Jordy Alcívar, fue asesinada a tiros en el sur de Manta, Manabí, apenas 15 días después de su boda. La Dinased revisa cámaras y busca móviles mientras el fútbol ecuatoriano expresa su luto. https://t.co/n8YCZlu50a",
+      "category": "Seguridad",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Primicias/status/2139393830906384567",
+      "image_url": "https://pbs.twimg.com/media/HbCnWhrWgAQqDu0.jpg",
+      "published_at": "2027-01-02T11:10:11-05:00",
+      "importance": 4
+    },
     {
       "id": "2139392562393722899",
       "kind": "breaking",
@@ -284,23 +386,6 @@
       "importance": 3
     },
     {
-      "id": "2139369645811363899",
-      "kind": "trending",
-      "author_name": "El Universo",
-      "author_handle": "@eluniversocom",
-      "verified_official": true,
-      "text": "Petróleo podría superar los 100 dólares por barril ante la escalada militar en Irán | https://t.co/PoXgCBStQh https://t.co/FJABAECvLh",
-      "category": "Economía",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/eluniversocom/status/2139369645811363899",
-      "image_url": "https://pbs.twimg.com/media/HbCRWyuXIAAr1Z0.jpg",
-      "published_at": "2027-01-02T09:34:05-05:00",
-      "importance": 3
-    },
-    {
       "id": "2139367786132455616",
       "kind": "quito_traffic",
       "author_name": "AMTQuito",
@@ -315,23 +400,6 @@
       "url": "https://x.com/AMT_Quito/status/2139367786132455616",
       "image_url": "https://pbs.twimg.com/media/HbCPqHLWIAAQM_e.jpg",
       "published_at": "2027-01-02T09:26:42-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2139366032133214472",
-      "kind": "breaking",
-      "author_name": "Primicias",
-      "author_handle": "@Primicias",
-      "verified_official": true,
-      "text": "Ecuador recomienda no viajar a Israel tras nuevos ataques de Estados Unidos e Israel contra Irán\n\nhttps://t.co/ihx3a5FePl",
-      "category": "Política",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/Primicias/status/2139366032133214472",
-      "image_url": null,
-      "published_at": "2027-01-02T09:19:44-05:00",
       "importance": 3
     },
     {
@@ -350,23 +418,6 @@
       "image_url": "https://pbs.twimg.com/media/HbCNpSjX0AAR9rl.jpg",
       "published_at": "2027-01-02T09:19:14-05:00",
       "importance": 3
-    },
-    {
-      "id": "2139363415214690797",
-      "kind": "sports",
-      "author_name": "BARCELONA S.C.",
-      "author_handle": "@BarcelonaSC",
-      "verified_official": true,
-      "text": "Barcelona Sporting Club expresa su solidaridad con Jordy Alcívar, sus hijos y toda su familia ante la irreparable pérdida de su esposa. https://t.co/a44zQdKWoO",
-      "category": "Deportes",
-      "city": "Guayaquil",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/BarcelonaSC/status/2139363415214690797",
-      "image_url": "https://pbs.twimg.com/media/HbCLsAOXAAAQ9Ti.jpg",
-      "published_at": "2027-01-02T09:09:20-05:00",
-      "importance": 2
     },
     {
       "id": "2139363041317728751",
@@ -400,23 +451,6 @@
       "url": "https://x.com/teleamazonasec/status/2139359745429352560",
       "image_url": "https://pbs.twimg.com/media/HbCIWPgW4AABjWr.jpg",
       "published_at": "2027-01-02T08:54:45-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2139359470509588891",
-      "kind": "breaking",
-      "author_name": "El Universo",
-      "author_handle": "@eluniversocom",
-      "verified_official": true,
-      "text": "Lluvias nocturnas provocaron acumulación de agua en varios sectores de Guayaquil | https://t.co/Hw4Kbxvp21 https://t.co/hiAkbW83yZ",
-      "category": "Sociedad",
-      "city": "Guayaquil",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/eluniversocom/status/2139359470509588891",
-      "image_url": "https://pbs.twimg.com/media/HbCIGhZWgAA-2Ye.jpg",
-      "published_at": "2027-01-02T08:53:39-05:00",
       "importance": 3
     },
     {
@@ -503,40 +537,6 @@
       "image_url": "https://pbs.twimg.com/media/Ha_aETVXgAI8zkh.jpg",
       "published_at": "2027-01-02T05:00:02-05:00",
       "importance": 4
-    },
-    {
-      "id": "2139290704937418771",
-      "kind": "breaking",
-      "author_name": "Teleamazonas",
-      "author_handle": "@teleamazonasec",
-      "verified_official": true,
-      "text": "Una fuerte tormenta eléctrica sorprendió a #Manta la madrugada de este 2 de enero; revisa los detalles en la nota web. https://t.co/6TMat9O2PI https://t.co/4gySWHDjSn",
-      "category": "Sociedad",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/teleamazonasec/status/2139290704937418771",
-      "image_url": "https://pbs.twimg.com/media/HbBJjrjXEAAEz06.jpg",
-      "published_at": "2027-01-02T04:20:24-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2139240892049330272",
-      "kind": "breaking",
-      "author_name": "Teleamazonas",
-      "author_handle": "@teleamazonasec",
-      "verified_official": true,
-      "text": "Terminales terrestres de Guayaquil operarán con horario especial por toque de queda\nhttps://t.co/AdxkbD3DOD",
-      "category": "Seguridad",
-      "city": "Guayaquil",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/teleamazonasec/status/2139240892049330272",
-      "image_url": null,
-      "published_at": "2027-01-02T01:02:28-05:00",
-      "importance": 3
     }
   ]
 }
