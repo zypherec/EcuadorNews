@@ -1,13 +1,31 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2027-01-02T09:17:52-05:00",
+  "generated_at": "2027-01-02T10:11:51-05:00",
   "source": "grok_x",
   "pulse": {
     "headline": "Luto por la esposa de Jordy Alcívar y lluvias de El Niño con 116 fallecidos",
-    "summary": "La Policía investiga el asesinato en Manta de Georka Martínez, esposa del futbolista de IDV Jordy Alcívar, mientras clubes del país se solidarizan con la familia. Las lluvias de El Niño suman 116 fallecidos en Ecuador y nuevas lluvias anegaron sectores de Guayaquil, a días del toque de queda del 4 al 10 de enero.",
-    "quito_traffic_summary": "La AMT reporta cierre total en la av. Carapungo, cierres de carril en la av. Mariscal Sucre y la av. Maldonado y semáforos apagados en la av. Mariscal Sucre, y el ECU 911 mantiene cerrada la vía a Las Antenas en Nanegalito."
+    "summary": "La Policía investiga el asesinato en Manta de Georka Martínez, esposa del futbolista de IDV Jordy Alcívar, mientras clubes del país se solidarizan con la familia. Las lluvias de El Niño suman 116 fallecidos y el Inamhi prevé más lluvias fuertes, mientras Ecuador pide no viajar a Israel por la escalada con Irán.",
+    "quito_traffic_summary": "La AMT reporta cierre total en la av. Carapungo, cierres de carril en la av. Mariscal Sucre y la av. Maldonado y habilitó el carril central del Túnel Guayasamín por congestión, y el ECU 911 mantiene cerrada la vía a Las Antenas en Nanegalito."
   },
   "topics": [
+    {
+      "id": "lluvias_el_nino",
+      "title": "Lluvias de El Niño suman 116 fallecidos; Guayaquil amanece con calles anegadas",
+      "summary": "Las lluvias asociadas a El Niño dejan 116 fallecidos, más de 103.000 viviendas afectadas y 25 puentes destruidos en Ecuador, según La Hora, y el Inamhi prevé que las lluvias fuertes persistan en la Costa, Sierra y Amazonía. Lluvias nocturnas acumularon agua en varios sectores de Guayaquil y hubo tormenta eléctrica en Manta.",
+      "community_pulse": "Medios y el ECU 911 publican el balance y los reportes de lluvias en la Costa, y cuentas de monitoreo recogen reportes de vecinos sobre calles anegadas en Guayaquil y Manta.",
+      "urgency": "alta",
+      "category": "Sociedad",
+      "city": "Nacional",
+      "image_url": "https://pbs.twimg.com/media/HbCTHudXcAA0CXj.jpg",
+      "post_ids": [
+        "2139371590681055717",
+        "2139357936296001537",
+        "2139359470509588891",
+        "2139326543851630855",
+        "2139290704937418771"
+      ],
+      "updated_at": "2027-01-02T09:41:49-05:00"
+    },
     {
       "id": "alcivar_esposa_manta",
       "title": "Asesinan en Manta a la esposa del futbolista Jordy Alcívar",
@@ -21,29 +39,10 @@
         "2139357366399189367",
         "2139351148758769890",
         "2139363415214690797",
-        "2139197880711713080",
         "2139206737978679557",
-        "2139207249859915891"
+        "2139359745429352560"
       ],
       "updated_at": "2027-01-02T09:09:20-05:00"
-    },
-    {
-      "id": "lluvias_el_nino",
-      "title": "Lluvias de El Niño suman 116 fallecidos; Guayaquil amanece con calles anegadas",
-      "summary": "Las lluvias asociadas a El Niño dejan 116 fallecidos, más de 103.000 viviendas afectadas y 25 puentes destruidos en Ecuador, según La Hora. Lluvias nocturnas acumularon agua en varios sectores de Guayaquil, hubo tormenta eléctrica en Manta y el ECU 911 reporta lluvias en Salinas.",
-      "community_pulse": "Medios y el ECU 911 publican el balance y los reportes de lluvias en la Costa, y cuentas de monitoreo recogen reportes de vecinos sobre calles anegadas en Guayaquil y Manta.",
-      "urgency": "alta",
-      "category": "Sociedad",
-      "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/HbCIGhZWgAA-2Ye.jpg",
-      "post_ids": [
-        "2139357936296001537",
-        "2139359470509588891",
-        "2139362954919149996",
-        "2139326543851630855",
-        "2139290704937418771"
-      ],
-      "updated_at": "2027-01-02T09:07:30-05:00"
     },
     {
       "id": "violencia_anio_nuevo",
@@ -74,43 +73,130 @@
       "updated_at": "2027-01-02T01:02:28-05:00"
     },
     {
+      "id": "iran_cancilleria",
+      "title": "Cancillería recomienda postergar viajes a Israel por la escalada con Irán",
+      "summary": "La Cancillería de Ecuador recomendó no viajar a Israel tras los nuevos bombardeos de Estados Unidos e Israel contra Irán, que según el Ministerio de Salud iraní dejan al menos 97 muertos. El Universo señala que el petróleo podría superar los 100 dólares por barril por la escalada.",
+      "community_pulse": "Medios ecuatorianos replican la alerta de la Cancillería y el impacto en el petróleo, y en respuestas a la Cancillería hay usuarios que preguntan por los ecuatorianos en la región.",
+      "urgency": "normal",
+      "category": "Política",
+      "city": "Nacional",
+      "image_url": "https://pbs.twimg.com/media/HbCRWyuXIAAr1Z0.jpg",
+      "post_ids": [
+        "2139365907268829380",
+        "2139366032133214472",
+        "2139369645811363899",
+        "2139361505921421435",
+        "2139353401234428321"
+      ],
+      "updated_at": "2027-01-02T09:34:05-05:00"
+    },
+    {
       "id": "quito_cierres_viales",
       "title": "Cierres por obras y abastecimiento de combustible en Quito; semáforos apagados",
-      "summary": "La AMT reporta cierre total en la av. Carapungo por trabajos, cierres de carril por abastecimiento de combustible en la av. Mariscal Sucre y la av. Maldonado, y semáforos apagados en tres intersecciones de la av. Mariscal Sucre. El ECU 911 mantiene cerrada la vía Rumisitana – Las Antenas en Nanegalito por un deslizamiento.",
+      "summary": "La AMT reporta cierre total en la av. Carapungo por trabajos, cierres de carril por abastecimiento de combustible en la av. Mariscal Sucre y la av. Maldonado, semáforos apagados en la av. Mariscal Sucre y habilitó el carril central del Túnel Guayasamín por congestión. El ECU 911 mantiene cerrada la vía Rumisitana – Las Antenas en Nanegalito por un deslizamiento.",
       "community_pulse": "La AMT, el ECU 911 y Bomberos Quito publican las novedades viales con vías alternas y piden precaución; no se leyeron reacciones en sus respuestas.",
       "urgency": "normal",
       "category": "Movilidad",
       "city": "Quito",
-      "image_url": "https://pbs.twimg.com/media/HbCMSLxXMAAc1cX.jpg",
+      "image_url": "https://pbs.twimg.com/media/HbCPqHLWIAAQM_e.jpg",
       "post_ids": [
+        "2139367786132455616",
         "2139364089818165285",
         "2139363041317728751",
         "2139357295490297931",
         "2139353392468132087",
         "2139335612209520824",
-        "2139333777025343665",
         "2139324208261845253"
       ],
-      "updated_at": "2027-01-02T09:12:01-05:00"
-    },
-    {
-      "id": "iran_cancilleria",
-      "title": "Cancillería recomienda postergar viajes a Israel por la escalada con Irán",
-      "summary": "La Cancillería de Ecuador recomendó postergar los viajes a Israel tras la reanudación de los bombardeos de Estados Unidos e Israel contra Irán. Irán afirma haber atacado la sede de Defensa de Israel y bases estadounidenses en cuatro países.",
-      "community_pulse": "En respuestas a la Cancillería hay usuarios que preguntan por los ecuatorianos en Irán, y medios de la región replican alertas similares de Argentina y Colombia.",
-      "urgency": "normal",
-      "category": "Política",
-      "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2139352351144128512/img/3RUvDjfIPZhZnKfL.jpg",
-      "post_ids": [
-        "2139361505921421435",
-        "2139353401234428321",
-        "2139335181685203327"
-      ],
-      "updated_at": "2027-01-02T09:01:45-05:00"
+      "updated_at": "2027-01-02T09:26:42-05:00"
     }
   ],
   "posts": [
+    {
+      "id": "2139371590681055717",
+      "kind": "breaking",
+      "author_name": "La Hora Ecuador",
+      "author_handle": "@lahoraecuador",
+      "verified_official": true,
+      "text": "⛈️ Las lluvias fuertes persistirán en sectores de la Costa, Sierra y Amazonía, según el Inamhi. Conoce las provincias afectadas👇 https://t.co/iNGYm4cPhM https://t.co/ty6jbUK2JE",
+      "category": "Sociedad",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/lahoraecuador/status/2139371590681055717",
+      "image_url": "https://pbs.twimg.com/media/HbCTHudXcAA0CXj.jpg",
+      "published_at": "2027-01-02T09:41:49-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2139369645811363899",
+      "kind": "trending",
+      "author_name": "El Universo",
+      "author_handle": "@eluniversocom",
+      "verified_official": true,
+      "text": "Petróleo podría superar los 100 dólares por barril ante la escalada militar en Irán | https://t.co/PoXgCBStQh https://t.co/FJABAECvLh",
+      "category": "Economía",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/eluniversocom/status/2139369645811363899",
+      "image_url": "https://pbs.twimg.com/media/HbCRWyuXIAAr1Z0.jpg",
+      "published_at": "2027-01-02T09:34:05-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2139367786132455616",
+      "kind": "quito_traffic",
+      "author_name": "AMTQuito",
+      "author_handle": "@AMT_Quito",
+      "verified_official": true,
+      "text": "📢 #AMTInforma | ¡Atención!\n\n🚘🛣️ A esta hora se habilita el carril central del Túnel Guayasamín para liberar la congestión vehicular. https://t.co/KzXWkZLU1x",
+      "category": "Movilidad",
+      "city": "Quito",
+      "corridor": "Túnel Guayasamín (carril central habilitado)",
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/AMT_Quito/status/2139367786132455616",
+      "image_url": "https://pbs.twimg.com/media/HbCPqHLWIAAQM_e.jpg",
+      "published_at": "2027-01-02T09:26:42-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2139366032133214472",
+      "kind": "breaking",
+      "author_name": "Primicias",
+      "author_handle": "@Primicias",
+      "verified_official": true,
+      "text": "Ecuador recomienda no viajar a Israel tras nuevos ataques de Estados Unidos e Israel contra Irán\n\nhttps://t.co/ihx3a5FePl",
+      "category": "Política",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Primicias/status/2139366032133214472",
+      "image_url": null,
+      "published_at": "2027-01-02T09:19:44-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2139365907268829380",
+      "kind": "breaking",
+      "author_name": "Diario Expreso",
+      "author_handle": "@Expresoec",
+      "verified_official": true,
+      "text": "Al menos 97 personas murieron y 389 resultaron heridas este sábado 2 de enero en los nuevos bombardeos de Estados Unidos e Israel contra Irán, informó el Ministerio de Salud iraní en un primer balance nacional de víctimas de la ofensiva, informó la agencia EFE.\n\nEntre los heridos figuran 91 mujeres y 25 menores de edad, mientras que la víctima mortal de menor edad tenía un año y medio y falleció en la provincia sureña de Hormozgán, indicó el ministerio en un comunicado recogido por la televisión estatal.\n\nDe los heridos, 215 permanecen hospitalizados, 163 han recibido el alta y 11 fueron atendidos en el lugar de los ataques, según el balance actualizado a las 12:45 hora local (09:15 GMT).",
+      "category": "Política",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Expresoec/status/2139365907268829380",
+      "image_url": "https://pbs.twimg.com/media/HbCNpSjX0AAR9rl.jpg",
+      "published_at": "2027-01-02T09:19:14-05:00",
+      "importance": 3
+    },
     {
       "id": "2139364089818165285",
       "kind": "quito_traffic",
@@ -163,23 +249,6 @@
       "importance": 3
     },
     {
-      "id": "2139362954919149996",
-      "kind": "breaking",
-      "author_name": "ECU 911",
-      "author_handle": "@ECU911_",
-      "verified_official": true,
-      "text": "Presencia de lluvias en Salinas https://t.co/TVrkK5X5Xo",
-      "category": "Sociedad",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/ECU911_/status/2139362954919149996",
-      "image_url": null,
-      "published_at": "2027-01-02T09:07:30-05:00",
-      "importance": 2
-    },
-    {
       "id": "2139361505921421435",
       "kind": "breaking",
       "author_name": "Primicias",
@@ -194,6 +263,23 @@
       "url": "https://x.com/Primicias/status/2139361505921421435",
       "image_url": null,
       "published_at": "2027-01-02T09:01:45-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2139359745429352560",
+      "kind": "breaking",
+      "author_name": "Teleamazonas",
+      "author_handle": "@teleamazonasec",
+      "verified_official": true,
+      "text": "https://t.co/p3mdwMefhL Tenía 24 años, era madre de dos niños pequeños y apenas 15 días antes había celebrado su matrimonio por la Iglesia con el futbolista Jordy Alcívar. https://t.co/yvmMYWRXK6",
+      "category": "Seguridad",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/teleamazonasec/status/2139359745429352560",
+      "image_url": "https://pbs.twimg.com/media/HbCIWPgW4AABjWr.jpg",
+      "published_at": "2027-01-02T08:54:45-05:00",
       "importance": 3
     },
     {
@@ -263,23 +349,6 @@
       "image_url": "https://pbs.twimg.com/amplify_video_thumb/2139357274904604672/img/vPa7Y2uaxFvw811c.jpg",
       "published_at": "2027-01-02T08:45:01-05:00",
       "importance": 2
-    },
-    {
-      "id": "2139356879184711718",
-      "kind": "sports",
-      "author_name": "StudioFutbolEC",
-      "author_handle": "@StudioFutbolEC",
-      "verified_official": true,
-      "text": "🚨🫂🙏 Aparece el periodista deportivo Paolo Delgado tras ser reportado desaparecido el 1 de enero \nhttps://t.co/ZDeSbGdB8X https://t.co/aYSPhKnRyk",
-      "category": "Sociedad",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/StudioFutbolEC/status/2139356879184711718",
-      "image_url": "https://pbs.twimg.com/media/HbCFvfKXkAAtRN6.jpg",
-      "published_at": "2027-01-02T08:43:21-05:00",
-      "importance": 3
     },
     {
       "id": "2139356034237977011",
@@ -364,40 +433,6 @@
       "url": "https://x.com/AMT_Quito/status/2139335612209520824",
       "image_url": "https://pbs.twimg.com/media/HbByZWdX0AAdrST.jpg",
       "published_at": "2027-01-02T07:18:51-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2139335181685203327",
-      "kind": "breaking",
-      "author_name": "El Universo",
-      "author_handle": "@eluniversocom",
-      "verified_official": true,
-      "text": "#Internacional - Cancillería recomienda a ecuatorianos postergar viajes a Israel | https://t.co/id2c4hw6cJ https://t.co/3z5cMmkECl",
-      "category": "Política",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/eluniversocom/status/2139335181685203327",
-      "image_url": "https://pbs.twimg.com/media/HbByAt1WYAADPah.jpg",
-      "published_at": "2027-01-02T07:17:08-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2139333777025343665",
-      "kind": "quito_traffic",
-      "author_name": "AMTQuito",
-      "author_handle": "@AMT_Quito",
-      "verified_official": true,
-      "text": "🚨 #CierreVialQuito | ¡Por trabajos en vía!\n\n🛣️ Dirección: av. Galo Plaza Lasso, desde la calle De Los Arupos hasta la av. Eloy Alfaro\n🚧 Cierre: av. Galo Plaza Lasso y 74C\n🔀 Sentido: sur - norte\n\n👮‍♂️ Personal operativo de la AMT gestiona la movilidad en el sector.\n\n⚠️ Reduce la https://t.co/FC3sOjdRto",
-      "category": "Movilidad",
-      "city": "Quito",
-      "corridor": "Av. Galo Plaza Lasso, entre De Los Arupos y av. Eloy Alfaro",
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/AMT_Quito/status/2139333777025343665",
-      "image_url": "https://pbs.twimg.com/media/HbBwup1WoAAKzUx.jpg",
-      "published_at": "2027-01-02T07:11:33-05:00",
       "importance": 3
     },
     {
@@ -486,23 +521,6 @@
       "importance": 3
     },
     {
-      "id": "2139207249859915891",
-      "kind": "sports",
-      "author_name": "StudioFutbolEC",
-      "author_handle": "@StudioFutbolEC",
-      "verified_official": true,
-      "text": "IDV, FEF, LigaPro y más expresan su sentido mensaje por el fallecimiento de la esposa de Jordy Alcívar https://t.co/SdAGpBvLKx https://t.co/WPzPKLoOF4",
-      "category": "Deportes",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/StudioFutbolEC/status/2139207249859915891",
-      "image_url": "https://pbs.twimg.com/media/Ha_9o0JXoAAS7V_.jpg",
-      "published_at": "2027-01-01T22:48:47-05:00",
-      "importance": 3
-    },
-    {
       "id": "2139206737978679557",
       "kind": "sports",
       "author_name": "Independiente del Valle",
@@ -518,23 +536,6 @@
       "image_url": "https://pbs.twimg.com/media/Ha_7dTOXQAAqrfx.jpg",
       "published_at": "2027-01-01T22:46:45-05:00",
       "importance": 3
-    },
-    {
-      "id": "2139197880711713080",
-      "kind": "breaking",
-      "author_name": "Primicias",
-      "author_handle": "@Primicias",
-      "verified_official": true,
-      "text": "Georka Martínez, esposa del futbolista Jordy Alcívar, falleció en un ataque armado este viernes 1 de enero de 2027 en Manabí. https://t.co/mBKniKguRL https://t.co/OF6FWKdDrw",
-      "category": "Seguridad",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/Primicias/status/2139197880711713080",
-      "image_url": "https://pbs.twimg.com/media/Ha_1It0WEAAbJ-U.jpg",
-      "published_at": "2027-01-01T22:11:33-05:00",
-      "importance": 4
     }
   ]
 }
