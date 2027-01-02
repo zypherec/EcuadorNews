@@ -1,29 +1,46 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2027-01-01T19:06:52-05:00",
+  "generated_at": "2027-01-01T20:06:58-05:00",
   "source": "grok_x",
   "pulse": {
     "headline": "Toque de queda del 4 al 10 de enero y Corte IDH frena traslado de Jorge Glas",
-    "summary": "El presidente Daniel Noboa decretó un toque de queda del 4 al 10 de enero y la Corte IDH pidió a Ecuador no trasladar a Jorge Glas del Hospital Naval de Guayaquil. Desde este 1 de enero el pasaje en Quito cuesta USD 0,40, mientras Balzar sufre inundaciones y concluyó la búsqueda en la vía Atacames-Súa.",
-    "quito_traffic_summary": "La AMT reporta un cierre de carril en la calle De los Motilones, en El Batán, por un siniestro de tránsito, y gestiona la movilidad en Carapungo y El Tejar."
+    "summary": "El presidente Daniel Noboa decretó un toque de queda del 4 al 10 de enero y la Corte IDH pidió a Ecuador no trasladar a Jorge Glas del Hospital Naval de Guayaquil. Las lluvias desbordaron un río en la vía Progreso-Cerecita y anegaron Balzar, mientras crece la alerta por El Niño.",
+    "quito_traffic_summary": "La AMT reporta cierres de carril por siniestros en la calle Manglaralto, en San Bartolo, y en la calle De los Motilones, en El Batán."
   },
   "topics": [
     {
+      "id": "el_nino_emergencia",
+      "title": "Inundaciones y cierres viales por lluvias ante la amenaza de El Niño",
+      "summary": "El desbordamiento de un río afectó la vía Progreso-Cerecita, en Guayas, y Teleamazonas reporta agua hasta la cintura en la vía Los Palitos, en Balzar. El Comercio informa que ocho eventos naturales obligaron a cerrar una carretera entre la Sierra y la Costa, y Primicias advierte que 2027 pone a Ecuador frente a la amenaza de El Niño.",
+      "community_pulse": "Expreso, Teleamazonas, El Comercio y Primicias difunden imágenes de las inundaciones, rutas alternas y el llamado de expertos a prepararse para El Niño.",
+      "urgency": "alta",
+      "category": "Sociedad",
+      "city": "Nacional",
+      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2139163206161510400/img/ofrjzthjmUlgNa7K.jpg",
+      "post_ids": [
+        "2139163250335920328",
+        "2139076069424594970",
+        "2139123398496108952",
+        "2139098132105367922"
+      ],
+      "updated_at": "2027-01-01T19:53:57-05:00"
+    },
+    {
       "id": "quito_siniestros_feriado",
       "title": "Siniestros y control de movilidad en Quito durante el feriado",
-      "summary": "La AMT reporta el cierre del carril derecho de la calle De los Motilones, en El Batán, por un siniestro de tránsito, tras otro en la Lizardo García y General Veintimilla. Sus agentes gestionan la movilidad en Carapungo y El Tejar, y el ECU 911 monitorea los ingresos a Quito.",
+      "summary": "La AMT reporta cierres de carril por siniestros de tránsito en la calle Manglaralto, en San Bartolo, y en la calle De los Motilones, en El Batán. Sus agentes gestionan la movilidad en Carapungo y El Tejar, y el ECU 911 monitorea los ingresos a Quito.",
       "community_pulse": "La AMT publica cada cierre y su habilitación pidiendo conducir con precaución; no se leyeron reacciones en sus respuestas.",
       "urgency": "alta",
       "category": "Movilidad",
       "city": "Quito",
-      "image_url": "https://pbs.twimg.com/media/Ha_KO6xWgAEc7m8.jpg",
+      "image_url": "https://pbs.twimg.com/media/Ha_LYP7XkAAoB4_.jpg",
       "post_ids": [
+        "2139151988919054784",
         "2139150753847517695",
         "2139119412179251487",
-        "2139079925827031397",
-        "2139008946480324929"
+        "2139079925827031397"
       ],
-      "updated_at": "2027-01-01T19:04:17-05:00"
+      "updated_at": "2027-01-01T19:09:12-05:00"
     },
     {
       "id": "toque_de_queda",
@@ -44,23 +61,6 @@
       "updated_at": "2027-01-01T18:45:12-05:00"
     },
     {
-      "id": "el_nino_emergencia",
-      "title": "Inundación en Balzar y cierres viales por lluvias ante la amenaza de El Niño",
-      "summary": "Teleamazonas reporta agua hasta la cintura en la vía Los Palitos, en Balzar, y El Comercio informa que ocho eventos naturales obligaron a cerrar una carretera entre la Sierra y la Costa durante el feriado. Concluyó la búsqueda de desaparecidos en la vía Atacames-Súa y Primicias advierte que 2027 pone a Ecuador frente a la amenaza de El Niño.",
-      "community_pulse": "Teleamazonas, El Comercio, El Universo y Primicias difunden imágenes de la inundación, rutas alternas y el llamado de expertos a prepararse para El Niño.",
-      "urgency": "alta",
-      "category": "Sociedad",
-      "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/Ha-xY4jXoAAJvcT.jpg",
-      "post_ids": [
-        "2139076069424594970",
-        "2139123398496108952",
-        "2139098132105367922",
-        "2139033829050356174"
-      ],
-      "updated_at": "2027-01-01T17:15:35-05:00"
-    },
-    {
       "id": "glas_corte_idh",
       "title": "Corte IDH pide a Ecuador no trasladar a Jorge Glas del Hospital Naval",
       "summary": "La Corte IDH requirió al Estado abstenerse de trasladar al exvicepresidente Jorge Glas del hospital donde está internado hasta recibir y analizar información sobre su salud, informó Expreso. Glas permanece en el Hospital Naval de Guayaquil desde el 15 de diciembre de 2026, según Primicias.",
@@ -76,24 +76,23 @@
       "updated_at": "2027-01-01T14:00:14-05:00"
     },
     {
-      "id": "pasaje_quito_040",
-      "title": "El pasaje en Quito sube a USD 0,40 desde este 1 de enero",
-      "summary": "Desde el 1 de enero de 2027 el pasaje urbano en Quito cuesta USD 0,40 y en parroquias rurales llega hasta USD 2,45. El Municipio informa que desde hoy supervisa con herramientas tecnológicas a los 2.896 buses de la flota, mientras Expreso recoge cuestionamientos por la falta de controles.",
-      "community_pulse": "Primicias, El Universo, Teleamazonas y Expreso difunden la nueva tarifa; Expreso recoge las quejas de pasajeros por infracciones y buses contaminantes, y el Municipio responde con su plan de supervisión.",
+      "id": "quito_buses_supervision",
+      "title": "Quito supervisa con nuevas herramientas tecnológicas a sus 2.896 buses",
+      "summary": "El Municipio de Quito informa que desde este 1 de enero cuenta con nuevas herramientas tecnológicas para supervisar la operación del transporte público convencional, que abarcan a los 2.896 buses de la flota.",
+      "community_pulse": "El Municipio difunde la medida como parte de la modernización obligatoria del transporte en la capital; no se leyeron reacciones en sus respuestas.",
       "urgency": "alta",
       "category": "Economía",
       "city": "Quito",
       "image_url": "https://pbs.twimg.com/media/Ha9YApxWsAAsXGV.jpg",
       "post_ids": [
-        "2139025121859834269",
-        "2138976095466664402"
+        "2139025121859834269"
       ],
       "updated_at": "2027-01-01T10:45:04-05:00"
     },
     {
       "id": "pato_borja_despedida",
       "title": "Clubes, colegas y amigos despiden al locutor Patricio 'Pato' Borja",
-      "summary": "Primicias informa que el velorio del comunicador y locutor Patricio 'Pato' Borja se realiza en Quito este 1 de enero. Equipos ecuatorianos y personas vinculadas al fútbol nacional expresaron su pesar por su muerte, según Primicias y El Comercio.",
+      "summary": "Equipos ecuatorianos y personas vinculadas al fútbol nacional expresaron su pesar por la muerte del comunicador y locutor Patricio 'Pato' Borja, según Primicias y El Comercio.",
       "community_pulse": "Clubes de fútbol, colegas, amigos, vecinos y emisoras publican mensajes de pesar y recuerdos, que Primicias y El Comercio recogen invitando a compartir qué recuerdan del Pato Borja.",
       "urgency": "normal",
       "category": "Sociedad",
@@ -101,13 +100,80 @@
       "image_url": "https://pbs.twimg.com/media/Ha-sfnXXYAAbmcS.jpg",
       "post_ids": [
         "2139118009440497810",
-        "2139115601184330154",
-        "2139046578140635576"
+        "2139115601184330154"
       ],
       "updated_at": "2027-01-01T16:54:10-05:00"
     }
   ],
   "posts": [
+    {
+      "id": "2139163250335920328",
+      "kind": "breaking",
+      "author_name": "Diario Expreso",
+      "author_handle": "@Expresoec",
+      "verified_official": true,
+      "text": "El desbordamiento de un río afectó la circulación vehicular en la vía Progreso-Cerecita (Guayas), a la altura del kilómetro 86, durante la tarde de este jueves 1 de enero. Debido a esta situación, inicialmente se habilitó un solo carril para el tránsito vehicular, mientras personal de la Comisión de Tránsito del Ecuador (CTE) gestionaba la circulación en el sector.\n\nPor su parte, la empresa Pública Municipal para la Gestión de Riesgos y Control de Seguridad de Guayaquil (Segura EP), a través de su cuenta institucional de X, informó de la apertura de los dos carriles en sentido Progreso-Cerecita. No obstante, los agentes de tránsito permanecen en el punto para regular la circulación.\n\nSe recomienda a los conductores transitar con precaución debido a que la calzada permanece mojada y respetar las indicaciones del personal de tránsito.",
+      "category": "Sociedad",
+      "city": "Guayaquil",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Expresoec/status/2139163250335920328",
+      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2139163206161510400/img/ofrjzthjmUlgNa7K.jpg",
+      "published_at": "2027-01-01T19:53:57-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2139155606116176317",
+      "kind": "trending",
+      "author_name": "Teleamazonas",
+      "author_handle": "@teleamazonasec",
+      "verified_official": true,
+      "text": "El balance vial 2026 en #Quito de la AMT indica una baja en la cifra de fallecidos y heridos en siniestros de tránsito. Más información aquí: https://t.co/3Aqr5HHUZi https://t.co/HOXTFGFH1j",
+      "category": "Movilidad",
+      "city": "Quito",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/teleamazonasec/status/2139155606116176317",
+      "image_url": "https://pbs.twimg.com/media/Ha_OrzfXgAAMKNr.jpg",
+      "published_at": "2027-01-01T19:23:34-05:00",
+      "importance": 2
+    },
+    {
+      "id": "2139154706547241237",
+      "kind": "sports",
+      "author_name": "MROFF",
+      "author_handle": "@MrOFFSIDER",
+      "verified_official": true,
+      "text": "Piero Hincapié es candidato a Jugador del Mes de diciembre en Arsenal, premio que definen los aficionados mediante una votación en el sitio web del club. El defensor ecuatoriano compite con Kai Havertz, Martin Ødegaard y Ben White, después de marcar dos goles: uno en la victoria https://t.co/CMvwWTop48",
+      "category": "Deportes",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/MrOFFSIDER/status/2139154706547241237",
+      "image_url": "https://pbs.twimg.com/media/Ha-92JNXAAABAhT.png",
+      "published_at": "2027-01-01T19:20:00-05:00",
+      "importance": 2
+    },
+    {
+      "id": "2139151988919054784",
+      "kind": "quito_traffic",
+      "author_name": "AMTQuito",
+      "author_handle": "@AMT_Quito",
+      "verified_official": true,
+      "text": "🚨 #CierreVialQuito | Por siniestro de tránsito.\n\n📍 Sector: San Bartolo\n🛣️ Dirección: Manglaralto y Guanazán\n🚫 Cierre: carril derecho sobre la Manglaralto\n🔀 Sentido: norte-sur\n\n⚠️ Conduce con precaución y facilita el paso de los vehículos de emergencia. https://t.co/Y7sSvi32UL",
+      "category": "Movilidad",
+      "city": "Quito",
+      "corridor": "Calle Manglaralto y Guanazán, San Bartolo",
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/AMT_Quito/status/2139151988919054784",
+      "image_url": "https://pbs.twimg.com/media/Ha_LYP7XkAAoB4_.jpg",
+      "published_at": "2027-01-01T19:09:12-05:00",
+      "importance": 3
+    },
     {
       "id": "2139150753847517695",
       "kind": "quito_traffic",
@@ -449,40 +515,6 @@
       "importance": 5
     },
     {
-      "id": "2139046578140635576",
-      "kind": "trending",
-      "author_name": "Primicias",
-      "author_handle": "@Primicias",
-      "verified_official": true,
-      "text": "El velorio del reconocido comunicador y locutor Patricio 'Pato' Borja será en Quito, este 1 de enero de 2027. https://t.co/TBnEIsAvyM https://t.co/fi8Na6DGtv",
-      "category": "Sociedad",
-      "city": "Quito",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/Primicias/status/2139046578140635576",
-      "image_url": "https://pbs.twimg.com/media/Ha9rhwzWcAAMtUJ.jpg",
-      "published_at": "2027-01-01T12:10:20-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2139033829050356174",
-      "kind": "breaking",
-      "author_name": "El Universo",
-      "author_handle": "@eluniversocom",
-      "verified_official": true,
-      "text": "Con la recuperación de los últimos cuerpos concluye la búsqueda de desaparecidos en la vía Atacames-Súa https://t.co/nKhCW4dQYT https://t.co/TfKfzyGQZw",
-      "category": "Sociedad",
-      "city": "Esmeraldas",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/eluniversocom/status/2139033829050356174",
-      "image_url": "https://pbs.twimg.com/media/Ha9f7qiXwAAq4NC.jpg",
-      "published_at": "2027-01-01T11:19:40-05:00",
-      "importance": 4
-    },
-    {
       "id": "2139025121859834269",
       "kind": "trending",
       "author_name": "Municipio de Quito",
@@ -498,40 +530,6 @@
       "image_url": "https://pbs.twimg.com/media/Ha9YApxWsAAsXGV.jpg",
       "published_at": "2027-01-01T10:45:04-05:00",
       "importance": 3
-    },
-    {
-      "id": "2139008946480324929",
-      "kind": "quito_traffic",
-      "author_name": "AMTQuito",
-      "author_handle": "@AMT_Quito",
-      "verified_official": true,
-      "text": "🚨 #CierreVialQuito | Por siniestro de tránsito.\n\n📍 Sector: Los Chillos\n🛣️ Dirección: Lizardo García y General Veintimilla\n🚫 Cierre: un carril sobre Lizardo García \n\n⚠️ Conduce con precaución. https://t.co/stODlgYgDQ",
-      "category": "Movilidad",
-      "city": "Quito",
-      "corridor": "Lizardo García y General Veintimilla",
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/AMT_Quito/status/2139008946480324929",
-      "image_url": "https://pbs.twimg.com/media/Ha9JS-WXoAAzooe.jpg",
-      "published_at": "2027-01-01T09:40:48-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2138976095466664402",
-      "kind": "breaking",
-      "author_name": "Primicias",
-      "author_handle": "@Primicias",
-      "verified_official": true,
-      "text": "El pasaje en Quito costará USD 0,40 a partir del 1 de enero de 2027. En las parroquias rurales, la tarifa llegará hasta USD 2,45 por trayecto. https://t.co/gU1xeT7Xy1 https://t.co/H2t9QS0Es2",
-      "category": "Economía",
-      "city": "Quito",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/Primicias/status/2138976095466664402",
-      "image_url": "https://pbs.twimg.com/media/Ha8rbFvXsAAI3PN.jpg",
-      "published_at": "2027-01-01T07:30:16-05:00",
-      "importance": 4
     }
   ]
 }
