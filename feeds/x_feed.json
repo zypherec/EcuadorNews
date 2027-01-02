@@ -1,13 +1,48 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2027-01-01T18:06:29-05:00",
+  "generated_at": "2027-01-01T19:06:52-05:00",
   "source": "grok_x",
   "pulse": {
     "headline": "Toque de queda del 4 al 10 de enero y Corte IDH frena traslado de Jorge Glas",
     "summary": "El presidente Daniel Noboa decretó un toque de queda del 4 al 10 de enero y la Corte IDH pidió a Ecuador no trasladar a Jorge Glas del Hospital Naval de Guayaquil. Desde este 1 de enero el pasaje en Quito cuesta USD 0,40, mientras Balzar sufre inundaciones y concluyó la búsqueda en la vía Atacames-Súa.",
-    "quito_traffic_summary": "La AMT reporta baja afluencia en la av. República de El Salvador y circulación sin novedades en Carapungo y El Tejar, mientras el ECU 911 mantiene cerrada la vía Rumisitana – Las Antenas en Nanegalito."
+    "quito_traffic_summary": "La AMT reporta un cierre de carril en la calle De los Motilones, en El Batán, por un siniestro de tránsito, y gestiona la movilidad en Carapungo y El Tejar."
   },
   "topics": [
+    {
+      "id": "quito_siniestros_feriado",
+      "title": "Siniestros y control de movilidad en Quito durante el feriado",
+      "summary": "La AMT reporta el cierre del carril derecho de la calle De los Motilones, en El Batán, por un siniestro de tránsito, tras otro en la Lizardo García y General Veintimilla. Sus agentes gestionan la movilidad en Carapungo y El Tejar, y el ECU 911 monitorea los ingresos a Quito.",
+      "community_pulse": "La AMT publica cada cierre y su habilitación pidiendo conducir con precaución; no se leyeron reacciones en sus respuestas.",
+      "urgency": "alta",
+      "category": "Movilidad",
+      "city": "Quito",
+      "image_url": "https://pbs.twimg.com/media/Ha_KO6xWgAEc7m8.jpg",
+      "post_ids": [
+        "2139150753847517695",
+        "2139119412179251487",
+        "2139079925827031397",
+        "2139008946480324929"
+      ],
+      "updated_at": "2027-01-01T19:04:17-05:00"
+    },
+    {
+      "id": "toque_de_queda",
+      "title": "Noboa decreta toque de queda del 4 al 10 de enero",
+      "summary": "El presidente Daniel Noboa decretó un toque de queda del 4 al 10 de enero, que según Primicias debe aplicarse en compatibilidad con la respuesta al fenómeno de El Niño. Los terminales terrestres de Guayaquil, Pascuales y Costa ajustarán sus horarios.",
+      "community_pulse": "Expreso, Teleamazonas y El Universo piden a los viajeros consultar los nuevos horarios de las terminales de Guayaquil y planificar sus viajes con anticipación.",
+      "urgency": "alta",
+      "category": "Seguridad",
+      "city": "Nacional",
+      "image_url": "https://pbs.twimg.com/media/Ha_F6ECWMAEgaDb.jpg",
+      "post_ids": [
+        "2139145951705022841",
+        "2139123003443253437",
+        "2139092482075791799",
+        "2139085555283395003",
+        "2139056679425610112"
+      ],
+      "updated_at": "2027-01-01T18:45:12-05:00"
+    },
     {
       "id": "el_nino_emergencia",
       "title": "Inundación en Balzar y cierres viales por lluvias ante la amenaza de El Niño",
@@ -21,44 +56,9 @@
         "2139076069424594970",
         "2139123398496108952",
         "2139098132105367922",
-        "2139033829050356174",
-        "2138998972618309749"
+        "2139033829050356174"
       ],
       "updated_at": "2027-01-01T17:15:35-05:00"
-    },
-    {
-      "id": "toque_de_queda",
-      "title": "Noboa decreta toque de queda del 4 al 10 de enero",
-      "summary": "El presidente Daniel Noboa emitió el decreto que dispone un toque de queda del 4 al 10 de enero, informó El Universo. Según Expreso, la medida rige en la provincia del Guayas y los terminales terrestres de Guayaquil, Pascuales y Costa ajustarán sus horarios.",
-      "community_pulse": "Expreso, Teleamazonas y El Universo piden a los viajeros consultar los nuevos horarios de las terminales de Guayaquil y planificar sus viajes con anticipación.",
-      "urgency": "alta",
-      "category": "Seguridad",
-      "city": "Nacional",
-      "image_url": "https://pbs.twimg.com/media/Ha-xAN7WgAAgfTB.jpg",
-      "post_ids": [
-        "2139123003443253437",
-        "2139092482075791799",
-        "2139085555283395003",
-        "2139056679425610112"
-      ],
-      "updated_at": "2027-01-01T17:14:01-05:00"
-    },
-    {
-      "id": "quito_siniestros_feriado",
-      "title": "AMT controla la movilidad del feriado en Quito tras varios siniestros",
-      "summary": "La AMT gestiona la movilidad del feriado en Carapungo, El Tejar y la av. República de El Salvador, con baja afluencia, tras atender un siniestro en la Lizardo García y General Veintimilla. El ECU 911 monitorea los ingresos a Quito y reporta cerrada la vía Rumisitana – Las Antenas, en Nanegalito.",
-      "community_pulse": "La AMT publica cada cierre y su habilitación pidiendo conducir con precaución; no se leyeron reacciones en sus respuestas.",
-      "urgency": "alta",
-      "category": "Movilidad",
-      "city": "Quito",
-      "image_url": "https://pbs.twimg.com/media/Ha-sh2SXEAAncv2.jpg",
-      "post_ids": [
-        "2139119412179251487",
-        "2139079925827031397",
-        "2139008946480324929",
-        "2138974734234603884"
-      ],
-      "updated_at": "2027-01-01T16:59:45-05:00"
     },
     {
       "id": "glas_corte_idh",
@@ -86,7 +86,6 @@
       "image_url": "https://pbs.twimg.com/media/Ha9YApxWsAAsXGV.jpg",
       "post_ids": [
         "2139025121859834269",
-        "2138995768564318678",
         "2138976095466664402"
       ],
       "updated_at": "2027-01-01T10:45:04-05:00"
@@ -110,6 +109,57 @@
   ],
   "posts": [
     {
+      "id": "2139150753847517695",
+      "kind": "quito_traffic",
+      "author_name": "AMTQuito",
+      "author_handle": "@AMT_Quito",
+      "verified_official": true,
+      "text": "🚨 #CierreVialQuito | Por siniestro de tránsito.\n\n📍 Sector: El Batán\n🛣️ Dirección: calles José Queri y De los Motilones\n🚫 Cierre: carril derecho de la calle De los Motilones\n🔀 Sentido: sur - norte\n\n⚠️ Conduce con precaución. https://t.co/XRtuvhQ2IZ",
+      "category": "Movilidad",
+      "city": "Quito",
+      "corridor": "Calle De los Motilones y José Queri, El Batán",
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/AMT_Quito/status/2139150753847517695",
+      "image_url": "https://pbs.twimg.com/media/Ha_KO6xWgAEc7m8.jpg",
+      "published_at": "2027-01-01T19:04:17-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2139145951705022841",
+      "kind": "breaking",
+      "author_name": "Primicias",
+      "author_handle": "@Primicias",
+      "verified_official": true,
+      "text": "El presidente Daniel Noboa señaló que el nuevo toque de queda debe aplicarse en compatibilidad con el \"desarrollo y actividades de respuesta y recuperación frente a los efectos del fenómeno de El Niño\". Es la primera medida de seguridad para 2027. https://t.co/igzXr8Fbef https://t.co/9M6VwxP4Nb",
+      "category": "Seguridad",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/Primicias/status/2139145951705022841",
+      "image_url": "https://pbs.twimg.com/media/Ha_F6ECWMAEgaDb.jpg",
+      "published_at": "2027-01-01T18:45:12-05:00",
+      "importance": 4
+    },
+    {
+      "id": "2139139606947750117",
+      "kind": "sports",
+      "author_name": "MROFF",
+      "author_handle": "@MrOFFSIDER",
+      "verified_official": true,
+      "text": "Rafael Monti es nuevo jugador de Deportivo Cuenca para la temporada 2027. El delantero argentino de 27 años llega desde Aucas, donde disputó 10 partidos de la LigaEcuabet en el segundo semestre de 2026, sin anotar goles. Su mejor registro en Ecuador fue con Vinotinto FC, al que https://t.co/igvjNDlF0i",
+      "category": "Deportes",
+      "city": "Cuenca",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/MrOFFSIDER/status/2139139606947750117",
+      "image_url": "https://pbs.twimg.com/media/Ha-7gEhWEAA8VKG.png",
+      "published_at": "2027-01-01T18:20:00-05:00",
+      "importance": 2
+    },
+    {
       "id": "2139134633941901663",
       "kind": "breaking",
       "author_name": "Primicias",
@@ -132,7 +182,7 @@
       "author_name": "MROFF",
       "author_handle": "@MrOFFSIDER",
       "verified_official": true,
-      "text": "Aucas oficializó a cuatro refuerzos para 2027: Jorge Ordóñez, extremo procedente de Deportivo Cuenca; John Ontaneda, zaguero que regresa a préstamo desde Águilas Doradas de Colombia, tras su salida en julio; Tomson Minda, delantero de 26 años, autor de cinco goles en 35 partidos con Mushuc Runa; y Agustín Gómez, central argentino que llega libre luego de su paso por Garcilaso de Perú y firmó hasta 2029. El equipo de Norberto Araujo disputará la segunda fase preliminar de Copa Libertadores ante Montevideo City Torque, con la ida el 18 de febrero en el Estadio Gonzalo Pozo Ripalda.",
+      "text": "Aucas oficializó a cuatro refuerzos para 2027: Jorge Ordóñez, extremo procedente de Deportivo Cuenca; John Ontaneda, zaguero que regresa a préstamo desde Águilas Doradas de Colombia, tras su salida en julio; Tomson Minda, delantero de 26 años, autor de cinco goles en 35 partidos https://t.co/9S0BzJlyqH",
       "category": "Deportes",
       "city": "Quito",
       "corridor": null,
@@ -467,40 +517,6 @@
       "importance": 3
     },
     {
-      "id": "2138998972618309749",
-      "kind": "breaking",
-      "author_name": "Primicias",
-      "author_handle": "@Primicias",
-      "verified_official": true,
-      "text": "Las inundaciones de 2026 son solo el anticipo de los desafíos que enfrentará Ecuador en 2027 por El Niño. Con 460 centros de salud en zonas de riesgo, una brecha digital que dificulta sostener clases virtuales y cientos de miles de hectáreas de cultivos y piscinas camaroneras expuestas, expertos y empresarios urgen medidas de contingencia antes del primer trimestre del próximo año. https://t.co/B7fvzg0yyJ",
-      "category": "Sociedad",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/Primicias/status/2138998972618309749",
-      "image_url": "https://pbs.twimg.com/media/Ha9AOsWWEAAMQkR.jpg",
-      "published_at": "2027-01-01T09:01:10-05:00",
-      "importance": 4
-    },
-    {
-      "id": "2138995768564318678",
-      "kind": "trending",
-      "author_name": "Diario Expreso",
-      "author_handle": "@Expresoec",
-      "verified_official": true,
-      "text": "Desde el 1 de enero de 2027, los usuarios de buses convencionales en Quito pagarán cinco centavos más por pasaje: la tarifa sube de $ 0,35 a 0,40. \n\nEl incremento llega en medio de cuestionamientos por la falta de controles efectivos a los conductores, los buses que contaminan y circulan en malas condiciones y las infracciones que denuncian los pasajeros.\n\nEl alcalde Pabel Muñoz anunció una transformación del transporte público que incluye monitoreo tecnológico, sanciones a las operadoras que incumplan y la implementación de la tarjeta ciudad. \n\nSin embargo, el Sistema de Ayuda a la Explotación (SAE), que ya está en pruebas, tiene limitaciones: no detecta los correteos, los cambios indebidos de carril ni los semáforos en rojo.\n\nDel lado de los transportistas, Jorge Yánez sostiene que el proceso será gradual y que requiere inversiones y garantías de financiamiento. También hay interrogantes sobre la tarifa reducida para universitarios que el alcalde prevé impulsar y que no ha sido conversado con los operadores.\n\n¿Cuándo los usuarios verán cambios concretos en la calidad y el control del servicio?",
-      "category": "Movilidad",
-      "city": "Quito",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/Expresoec/status/2138995768564318678",
-      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138994926801002496/img/GQOms9KV8gwd59j9.jpg",
-      "published_at": "2027-01-01T08:48:26-05:00",
-      "importance": 3
-    },
-    {
       "id": "2138976095466664402",
       "kind": "breaking",
       "author_name": "Primicias",
@@ -516,23 +532,6 @@
       "image_url": "https://pbs.twimg.com/media/Ha8rbFvXsAAI3PN.jpg",
       "published_at": "2027-01-01T07:30:16-05:00",
       "importance": 4
-    },
-    {
-      "id": "2138974734234603884",
-      "kind": "quito_traffic",
-      "author_name": "Coordinación Zonal 2-9 ECU 911 Quito",
-      "author_handle": "@ECU911Quito",
-      "verified_official": true,
-      "text": "📍 #VíasECU911 | Infórmate sobre el estado vial de #Pichincha, #Napo y #Orellana.\n\nViernes, 1 de enero de 2027.\n\n⚠️ Vías cerradas: Vía Rumisitana – Las Antenas, en el sector de Nanegalito, por deslizamiento de tierra.\n\n🚧 Vías habilitadas con precaución: Coca – Joya de los Sachas, variante provisional en el km 15. \n\nSe recomienda circular con precaución al ingreso de San José de Guayusa, debido a la pérdida de mesa vial por erosión del río Coca.\n\nLas demás vías reportadas se encuentran habilitadas.\n\nRevisa el estado de vías que presentan novedades a escala nacional: https://t.co/N4xJTC0F5q…",
-      "category": "Movilidad",
-      "city": "Quito",
-      "corridor": "Vía Rumisitana – Las Antenas, Nanegalito",
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/ECU911Quito/status/2138974734234603884",
-      "image_url": "https://pbs.twimg.com/media/Ha8qLyiWYAAeeGm.jpg",
-      "published_at": "2027-01-01T07:24:51-05:00",
-      "importance": 3
     }
   ]
 }
