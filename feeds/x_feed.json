@@ -1,13 +1,45 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2027-01-01T20:06:58-05:00",
+  "generated_at": "2027-01-01T21:12:14-05:00",
   "source": "grok_x",
   "pulse": {
-    "headline": "Toque de queda del 4 al 10 de enero y Corte IDH frena traslado de Jorge Glas",
-    "summary": "El presidente Daniel Noboa decretó un toque de queda del 4 al 10 de enero y la Corte IDH pidió a Ecuador no trasladar a Jorge Glas del Hospital Naval de Guayaquil. Las lluvias desbordaron un río en la vía Progreso-Cerecita y anegaron Balzar, mientras crece la alerta por El Niño.",
+    "headline": "Toque de queda del 4 al 10 de enero y sentencias al alcalde de Guayaquil",
+    "summary": "El presidente Daniel Noboa decretó un toque de queda del 4 al 10 de enero y el alcalde de Guayaquil recibió sentencias de primera instancia en los casos Grillete y Triple A. Las lluvias desbordaron un río en la vía Progreso-Cerecita y anegaron Balzar, mientras crece la alerta por El Niño.",
     "quito_traffic_summary": "La AMT reporta cierres de carril por siniestros en la calle Manglaralto, en San Bartolo, y en la calle De los Motilones, en El Batán."
   },
   "topics": [
+    {
+      "id": "quito_siniestros_feriado",
+      "title": "Siniestros y control de movilidad en Quito durante el feriado",
+      "summary": "La AMT reporta cierres de carril por siniestros de tránsito en la calle Manglaralto, en San Bartolo, y en la calle De los Motilones, en El Batán. Su operativo de feriado, con 1.010 funcionarios, se mantendrá hasta el 4 de enero con controles en ingresos y salidas de Quito.",
+      "community_pulse": "La AMT publica cada cierre y su habilitación pidiendo conducir con precaución; no se leyeron reacciones en sus respuestas.",
+      "urgency": "alta",
+      "category": "Movilidad",
+      "city": "Quito",
+      "image_url": "https://pbs.twimg.com/media/Ha_eByzWkAAZmKM.jpg",
+      "post_ids": [
+        "2139172479205515646",
+        "2139151988919054784",
+        "2139150753847517695",
+        "2139119412179251487",
+        "2139079925827031397"
+      ],
+      "updated_at": "2027-01-01T20:30:37-05:00"
+    },
+    {
+      "id": "alcalde_gye_sentencias",
+      "title": "Alcalde de Guayaquil recibe sentencias en los casos Grillete y Triple A",
+      "summary": "El alcalde de Guayaquil recibió sentencias de primera instancia en los casos Grillete y Triple A, que suman nueve años y ocho meses de prisión, informó El Universo.",
+      "community_pulse": "El Universo difunde la noticia con el detalle de ambas sentencias; no se leyeron reacciones en sus respuestas.",
+      "urgency": "alta",
+      "category": "Política",
+      "city": "Guayaquil",
+      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2139165251379601408/img/tCKTPjpM3sO2UmxG.jpg",
+      "post_ids": [
+        "2139170980388069861"
+      ],
+      "updated_at": "2027-01-01T20:24:40-05:00"
+    },
     {
       "id": "el_nino_emergencia",
       "title": "Inundaciones y cierres viales por lluvias ante la amenaza de El Niño",
@@ -26,27 +58,10 @@
       "updated_at": "2027-01-01T19:53:57-05:00"
     },
     {
-      "id": "quito_siniestros_feriado",
-      "title": "Siniestros y control de movilidad en Quito durante el feriado",
-      "summary": "La AMT reporta cierres de carril por siniestros de tránsito en la calle Manglaralto, en San Bartolo, y en la calle De los Motilones, en El Batán. Sus agentes gestionan la movilidad en Carapungo y El Tejar, y el ECU 911 monitorea los ingresos a Quito.",
-      "community_pulse": "La AMT publica cada cierre y su habilitación pidiendo conducir con precaución; no se leyeron reacciones en sus respuestas.",
-      "urgency": "alta",
-      "category": "Movilidad",
-      "city": "Quito",
-      "image_url": "https://pbs.twimg.com/media/Ha_LYP7XkAAoB4_.jpg",
-      "post_ids": [
-        "2139151988919054784",
-        "2139150753847517695",
-        "2139119412179251487",
-        "2139079925827031397"
-      ],
-      "updated_at": "2027-01-01T19:09:12-05:00"
-    },
-    {
       "id": "toque_de_queda",
       "title": "Noboa decreta toque de queda del 4 al 10 de enero",
       "summary": "El presidente Daniel Noboa decretó un toque de queda del 4 al 10 de enero, que según Primicias debe aplicarse en compatibilidad con la respuesta al fenómeno de El Niño. Los terminales terrestres de Guayaquil, Pascuales y Costa ajustarán sus horarios.",
-      "community_pulse": "Expreso, Teleamazonas y El Universo piden a los viajeros consultar los nuevos horarios de las terminales de Guayaquil y planificar sus viajes con anticipación.",
+      "community_pulse": "Expreso, Teleamazonas y Primicias piden a los viajeros consultar los nuevos horarios de las terminales de Guayaquil y planificar sus viajes con anticipación.",
       "urgency": "alta",
       "category": "Seguridad",
       "city": "Nacional",
@@ -54,9 +69,7 @@
       "post_ids": [
         "2139145951705022841",
         "2139123003443253437",
-        "2139092482075791799",
-        "2139085555283395003",
-        "2139056679425610112"
+        "2139092482075791799"
       ],
       "updated_at": "2027-01-01T18:45:12-05:00"
     },
@@ -76,20 +89,6 @@
       "updated_at": "2027-01-01T14:00:14-05:00"
     },
     {
-      "id": "quito_buses_supervision",
-      "title": "Quito supervisa con nuevas herramientas tecnológicas a sus 2.896 buses",
-      "summary": "El Municipio de Quito informa que desde este 1 de enero cuenta con nuevas herramientas tecnológicas para supervisar la operación del transporte público convencional, que abarcan a los 2.896 buses de la flota.",
-      "community_pulse": "El Municipio difunde la medida como parte de la modernización obligatoria del transporte en la capital; no se leyeron reacciones en sus respuestas.",
-      "urgency": "alta",
-      "category": "Economía",
-      "city": "Quito",
-      "image_url": "https://pbs.twimg.com/media/Ha9YApxWsAAsXGV.jpg",
-      "post_ids": [
-        "2139025121859834269"
-      ],
-      "updated_at": "2027-01-01T10:45:04-05:00"
-    },
-    {
       "id": "pato_borja_despedida",
       "title": "Clubes, colegas y amigos despiden al locutor Patricio 'Pato' Borja",
       "summary": "Equipos ecuatorianos y personas vinculadas al fútbol nacional expresaron su pesar por la muerte del comunicador y locutor Patricio 'Pato' Borja, según Primicias y El Comercio.",
@@ -106,6 +105,91 @@
     }
   ],
   "posts": [
+    {
+      "id": "2139182541433172058",
+      "kind": "breaking",
+      "author_name": "Fuerzas Armadas del Ecuador",
+      "author_handle": "@FFAAECUADOR",
+      "verified_official": false,
+      "text": "#Quito | Operaciones militares en Quitumbe, Solanda, Mercado Mayorista y Chillogallo permitieron la aprehensión de tres ciudadanos y la localización de presunta droga y otros indicios.\n\n#FFAAContigo https://t.co/CWLWSHWWbt",
+      "category": "Seguridad",
+      "city": "Quito",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/FFAAECUADOR/status/2139182541433172058",
+      "image_url": "https://pbs.twimg.com/media/Ha_nJnLXcAA1H8f.jpg",
+      "published_at": "2027-01-01T21:10:36-05:00",
+      "importance": 3
+    },
+    {
+      "id": "2139172479205515646",
+      "kind": "quito_traffic",
+      "author_name": "AMTQuito",
+      "author_handle": "@AMT_Quito",
+      "verified_official": true,
+      "text": "🗞️ #BoletínAMT | Con 1.010 funcionarios y 843 elementos logísticos, la AMT refuerza la seguridad vial durante el feriado de fin de año. 🚔\n\n👮‍♂️ El operativo se mantendrá hasta el 4 de enero de 2027, con controles en ingresos y salidas de Quito, terminales terrestres y 68 puntos de https://t.co/YmI1BHdwTe",
+      "category": "Movilidad",
+      "city": "Quito",
+      "corridor": "Ingresos y salidas de Quito, terminales terrestres",
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/AMT_Quito/status/2139172479205515646",
+      "image_url": "https://pbs.twimg.com/media/Ha_eByzWkAAZmKM.jpg",
+      "published_at": "2027-01-01T20:30:37-05:00",
+      "importance": 2
+    },
+    {
+      "id": "2139170980388069861",
+      "kind": "breaking",
+      "author_name": "El Universo",
+      "author_handle": "@eluniversocom",
+      "verified_official": true,
+      "text": "https://t.co/VZQh4mLlgZ ➡️ El alcalde de Guayaquil recibió sentencias de primera instancia en los casos Grillete y Triple A, que suman nueve años y ocho meses de prisión. https://t.co/wesNTwVPrm",
+      "category": "Política",
+      "city": "Guayaquil",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/eluniversocom/status/2139170980388069861",
+      "image_url": "https://pbs.twimg.com/amplify_video_thumb/2139165251379601408/img/tCKTPjpM3sO2UmxG.jpg",
+      "published_at": "2027-01-01T20:24:40-05:00",
+      "importance": 4
+    },
+    {
+      "id": "2139169805987086738",
+      "kind": "sports",
+      "author_name": "MROFF",
+      "author_handle": "@MrOFFSIDER",
+      "verified_official": true,
+      "text": "Bryan Carabalí dejó de ser jugador de Barcelona SC tras acordar la terminación anticipada de su contrato, que vencía en junio de 2027. Representantes de la directiva entrante se acercaron al futbolista de 29 años para extender el vínculo, pero, ante \"los argumentos y decisión\" https://t.co/FM0zjvRPMt",
+      "category": "Deportes",
+      "city": "Guayaquil",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/MrOFFSIDER/status/2139169805987086738",
+      "image_url": "https://pbs.twimg.com/media/Ha-_8ydWoAAfEmb.png",
+      "published_at": "2027-01-01T20:20:00-05:00",
+      "importance": 2
+    },
+    {
+      "id": "2139169551988425059",
+      "kind": "breaking",
+      "author_name": "Policía Ecuador",
+      "author_handle": "@PoliciaEcuador",
+      "verified_official": true,
+      "text": "DESARTICULAMOS PRESUNTA BANDA DE EXTORSIONADORES EN #BABAHOYO \n\nEjecutamos 3 allanamientos en #Babahoyo que permitieron aprehender a 4 sujetos y aislar a 3 adolescentes que habrían estado exigiendo pagos mensuales de $300 a un conductor.\n\nIndicios:\n-02 armas de fuego\n-08 terminales móviles\n-Dinero en efectivo\n-01 motocicleta retenida\n\n#Control\n#PolicíaEcuador\n#ServirYProtegerConFirmeza",
+      "category": "Seguridad",
+      "city": "Nacional",
+      "corridor": null,
+      "lat": null,
+      "lon": null,
+      "url": "https://x.com/PoliciaEcuador/status/2139169551988425059",
+      "image_url": "https://pbs.twimg.com/media/Ha_bXkGXsAMNsxA.jpg",
+      "published_at": "2027-01-01T20:18:59-05:00",
+      "importance": 3
+    },
     {
       "id": "2139163250335920328",
       "kind": "breaking",
@@ -260,23 +344,6 @@
       "importance": 2
     },
     {
-      "id": "2139130314995765333",
-      "kind": "sports",
-      "author_name": "StudioFutbolEC",
-      "author_handle": "@StudioFutbolEC",
-      "verified_official": true,
-      "text": "BSC confirmó la fecha de la llegada de Larriera, su cuerpo técnico y el director deportivo https://t.co/EhtGGFnvhy https://t.co/NxiyVgHeXp",
-      "category": "Deportes",
-      "city": "Guayaquil",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/StudioFutbolEC/status/2139130314995765333",
-      "image_url": "https://pbs.twimg.com/media/Ha-3rPoXEAEFp_N.jpg",
-      "published_at": "2027-01-01T17:43:04-05:00",
-      "importance": 2
-    },
-    {
       "id": "2139123398496108952",
       "kind": "breaking",
       "author_name": "El Comercio",
@@ -362,23 +429,6 @@
       "importance": 2
     },
     {
-      "id": "2139115132806439122",
-      "kind": "sports",
-      "author_name": "StudioFutbolEC",
-      "author_handle": "@StudioFutbolEC",
-      "verified_official": true,
-      "text": "Moisés Caicedo y Piero Hincapié, elegidos en el once ideal de la fecha en la Premier League https://t.co/nal6hoCmTz https://t.co/BBdq2sDaCs",
-      "category": "Deportes",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/StudioFutbolEC/status/2139115132806439122",
-      "image_url": "https://pbs.twimg.com/media/Ha-p34pWcAAh7d1.jpg",
-      "published_at": "2027-01-01T16:42:45-05:00",
-      "importance": 3
-    },
-    {
       "id": "2139098132105367922",
       "kind": "trending",
       "author_name": "Primicias",
@@ -411,23 +461,6 @@
       "image_url": "https://pbs.twimg.com/media/Ha-VRlvWIAAUgGp.jpg",
       "published_at": "2027-01-01T15:12:44-05:00",
       "importance": 3
-    },
-    {
-      "id": "2139085555283395003",
-      "kind": "breaking",
-      "author_name": "El Universo",
-      "author_handle": "@eluniversocom",
-      "verified_official": true,
-      "text": "Estos son los horarios de las terminales terrestres de #Guayaquil durante el nuevo toque de queda https://t.co/6wY3UOiq29 https://t.co/Bga1tpFRlj",
-      "category": "Seguridad",
-      "city": "Guayaquil",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/eluniversocom/status/2139085555283395003",
-      "image_url": "https://pbs.twimg.com/media/Ha-O-i8XcAAX0c0.jpg",
-      "published_at": "2027-01-01T14:45:13-05:00",
-      "importance": 4
     },
     {
       "id": "2139079925827031397",
@@ -495,40 +528,6 @@
       "url": "https://x.com/Primicias/status/2139065420791353699",
       "image_url": "https://pbs.twimg.com/media/Ha98qjVWEAA6hpM.jpg",
       "published_at": "2027-01-01T13:25:12-05:00",
-      "importance": 3
-    },
-    {
-      "id": "2139056679425610112",
-      "kind": "breaking",
-      "author_name": "El Universo",
-      "author_handle": "@eluniversocom",
-      "verified_official": true,
-      "text": "Presidente #DanielNoboa emite el decreto que dispone el toque de queda del 4 al 10 de enero https://t.co/62hKZzLad3 https://t.co/de5edkjXmP",
-      "category": "Seguridad",
-      "city": "Nacional",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/eluniversocom/status/2139056679425610112",
-      "image_url": "https://pbs.twimg.com/media/Ha90ttiWkAARhG5.jpg",
-      "published_at": "2027-01-01T12:50:28-05:00",
-      "importance": 5
-    },
-    {
-      "id": "2139025121859834269",
-      "kind": "trending",
-      "author_name": "Municipio de Quito",
-      "author_handle": "@MunicipioQuito",
-      "verified_official": true,
-      "text": "🚌 #QuitoInforma | La modernización del transporte en la capital es obligatoria. Quito cuenta desde hoy con nuevas herramientas tecnológicas para supervisar la operación del transporte público convencional. Un total de 2.896 buses, que representan la totalidad de la flota, se https://t.co/2R0gMcUQNc",
-      "category": "Movilidad",
-      "city": "Quito",
-      "corridor": null,
-      "lat": null,
-      "lon": null,
-      "url": "https://x.com/MunicipioQuito/status/2139025121859834269",
-      "image_url": "https://pbs.twimg.com/media/Ha9YApxWsAAsXGV.jpg",
-      "published_at": "2027-01-01T10:45:04-05:00",
       "importance": 3
     }
   ]
